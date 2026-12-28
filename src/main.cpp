@@ -1,9 +1,15 @@
 #include <Arduino.h>
 
 #include "console.h"
+#include "store.h"
+
+namespace {
+Settings settings;
+}
 
 void setup() {
-  Console::begin();
+  settings = Store::load();
+  Console::begin(settings);
 }
 
 void loop() {

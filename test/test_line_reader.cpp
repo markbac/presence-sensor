@@ -53,11 +53,19 @@ static void testTooLongIsRefusedOnce() {
   CHECK(seen.lines == std::vector<std::string>{"help"});  // the next line still works
 }
 
+static void testSplitCommand() {
+  Command c = splitCommand("  set  name   my room ");
+  CHECK(c.verb == "set" && c.key == "name" && c.value == "my room");
+  c = splitCommand("get");
+  CHECK(c.verb == "get" && c.key.empty() && c.value.empty());
+}
+
 int main() {
   testLineEndings();
   testArrivesInPieces();
   testBlankLinesIgnored();
   testLongestLine();
   testTooLongIsRefusedOnce();
+  testSplitCommand();
   return checkResult();
 }

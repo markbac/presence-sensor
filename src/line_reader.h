@@ -30,3 +30,28 @@ class LineReader {
   std::string buffer_;
   bool overflowed_ = false;
 };
+
+struct Command {
+  std::string verb, key, value;  // value is everything after the key
+};
+
+// Splits "set name my room" into its three parts. Missing parts are empty.
+inline Command splitCommand(const std::string &line) {
+  std::string rest = line;
+  auto trim = [](std::string &text) {
+    text.erase(0, text.find_first_not_of(' '));
+    text.erase(text.find_last_not_of(' ') + 1);
+  };
+  auto next = [&] {
+    trim(rest);
+    std::string word = rest.substr(0, rest.find(' '));
+    rest.erase(0, word.size());
+    return word;
+  };
+  Command command;
+  command.verb = next();
+  command.key = next();
+  trim(rest);
+  command.value = rest;
+  return command;
+}

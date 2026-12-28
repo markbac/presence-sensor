@@ -82,8 +82,12 @@ Success has `"ok":true`. Failure has `"ok":false`, a code and a message, and cha
 
 ```json
 {"ok":true,"key":"close_cm","value":120,"restart":false}
+{"ok":true,"key":"close_cm","value":120}
+{"ok":true,"settings":{"name":"presence","network":"thread","room_hold_s":30}}
 {"ok":false,"error":"range","message":"close_cm must be 30 to 300"}
 ```
+
+The first line answers `set`, the second `get close_cm`, and the third `get`, which lists every setting. `restart` is true when the change needs a restart.
 
 | Error | Meaning |
 |---|---|
@@ -91,6 +95,7 @@ Success has `"ok":true`. Failure has `"ok":false`, a code and a message, and cha
 | `key` | Unknown setting |
 | `value` | Not a number, or not one of the choices |
 | `range` | Outside the limits |
+| `save` | The setting could not be stored. The old value stays |
 | `busy` | A learn is already running |
 | `spread` | The learn readings varied too much, or there were fewer than 20 |
 | `radar` | The LD2412 is not answering |
