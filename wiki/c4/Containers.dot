@@ -1,0 +1,45 @@
+digraph {
+  compound=true
+  graph [fontname="Arial", rankdir=LR, ranksep=1.0, nodesep=1.0]
+  node [fontname="Arial", shape=box, margin="0.4,0.3"]
+  edge [fontname="Arial"]
+  label=<<br /><font point-size="34">Container View: Presence sensor</font><br /><font point-size="24">The firmware, its store and the plug-in modules.</font>>
+
+  1 [id=1,shape=rect, label=<<font point-size="34">Resident</font><br /><font point-size="19">[Person]</font><br /><br /><font point-size="24">Walks in, sits down, sleeps.<br />Never needs to touch the<br />sensor.</font>>, style=filled, color="#073760", fillcolor="#0b4f8a", fontcolor="#ffffff"]
+  2 [id=2,shape=rect, label=<<font point-size="34">Builder</font><br /><font point-size="19">[Person]</font><br /><br /><font point-size="24">Assembles, flashes, tunes and<br />pairs each unit.</font>>, style=filled, color="#073760", fillcolor="#0b4f8a", fontcolor="#ffffff"]
+  3 [id=3,shape=rect, label=<<font point-size="34">Home Assistant</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Matter controller. Holds the<br />automations that switch the<br />lights.</font>>, style=filled, color="#606060", fillcolor="#8a8a8a", fontcolor="#ffffff"]
+  4 [id=4,shape=rect, label=<<font point-size="34">Thread border routers</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Join the Thread mesh to the<br />home network.</font>>, style=filled, color="#606060", fillcolor="#8a8a8a", fontcolor="#ffffff"]
+
+  subgraph cluster_6 {
+    margin=25
+    label=<<font point-size="24"><br />Presence sensor</font><br /><font point-size="19">[Software System]</font>>
+    labelloc=b
+    color="#444444"
+    fontcolor="#444444"
+    fillcolor="#444444"
+
+    17 [id=17,shape=cylinder, label=<<font point-size="34">Settings store</font><br /><font point-size="19">[Container: NVS partition in flash]</font><br /><br /><font point-size="24">Settings, the saved module<br />list, the Wi-Fi details and<br />the Matter pairing.</font>>, style=filled, color="#2e6295", fillcolor="#438dd5", fontcolor="#ffffff"]
+    18 [id=18,shape=rect, label=<<font point-size="34">LD2412 radar</font><br /><font point-size="19">[Container: 24 GHz radar module]</font><br /><br /><font point-size="24">Room presence and distance,<br />moving or still.</font>>, style=filled, color="#20573f", fillcolor="#2e7d5b", fontcolor="#ffffff"]
+    19 [id=19,shape=rect, label=<<font point-size="34">LD2450 radar</font><br /><font point-size="19">[Container: 24 GHz radar module]</font><br /><br /><font point-size="24">Position of up to three<br />people. Optional.</font>>, style=filled, color="#9aa7a1", fillcolor="#dcefe6", fontcolor="#000000"]
+    20 [id=20,shape=rect, label=<<font point-size="34">SHT41</font><br /><font point-size="19">[Container: I2C 0x44]</font><br /><br /><font point-size="24">Temperature and humidity.</font>>, style=filled, color="#20573f", fillcolor="#2e7d5b", fontcolor="#ffffff"]
+    21 [id=21,shape=rect, label=<<font point-size="34">BH1750</font><br /><font point-size="19">[Container: I2C 0x23]</font><br /><br /><font point-size="24">Light level. Large case only.</font>>, style=filled, color="#9aa7a1", fillcolor="#dcefe6", fontcolor="#000000"]
+    22 [id=22,shape=rect, label=<<font point-size="34">Spare I2C module</font><br /><font point-size="19">[Container: I2C 0x29 or 0x62]</font><br /><br /><font point-size="24">SCD41 CO2 or VL53L1X laser<br />distance. Optional.</font>>, style=filled, color="#9aa7a1", fillcolor="#dcefe6", fontcolor="#000000"]
+    7 [id=7,shape=rect, label=<<font point-size="34">Sensor firmware</font><br /><font point-size="19">[Container: C++17, Arduino-ESP32 3.3.12]</font><br /><br /><font point-size="24">Reads the modules, decides<br />presence and publishes it.</font>>, style=filled, color="#2e6295", fillcolor="#438dd5", fontcolor="#ffffff"]
+  }
+
+  1 -> 18 [id=23, label=<<font point-size="24">Is detected by</font><br /><font point-size="19">[24 GHz]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  1 -> 19 [id=25, label=<<font point-size="24">Is located by</font><br /><font point-size="19">[24 GHz]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  2 -> 7 [id=27, label=<<font point-size="24">Tunes and checks</font><br /><font point-size="19">[USB serial, 115200]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  3 -> 7 [id=31, label=<<font point-size="24">Reads, in Wi-Fi mode</font><br /><font point-size="19">[HTTP API]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  2 -> 3 [id=33, label=<<font point-size="24">Pairs the sensor in</font><br /><font point-size="19">[Home Assistant app]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  18 -> 7 [id=35, label=<<font point-size="24">Sends readings to</font><br /><font point-size="19">[UART 115200 and OUT pin]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  19 -> 7 [id=37, label=<<font point-size="24">Sends positions to</font><br /><font point-size="19">[UART 256000]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  7 -> 18 [id=39, label=<<font point-size="24">Configures</font><br /><font point-size="19">[UART 115200]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  7 -> 20 [id=41, label=<<font point-size="24">Reads</font><br /><font point-size="19">[I2C]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  7 -> 21 [id=43, label=<<font point-size="24">Reads</font><br /><font point-size="19">[I2C]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  7 -> 22 [id=45, label=<<font point-size="24">Looks for</font><br /><font point-size="19">[I2C]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  7 -> 17 [id=60, label=<<font point-size="24">Saves to</font><br /><font point-size="19">[NVS]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  7 -> 4 [id=64, label=<<font point-size="24">Reports through</font><br /><font point-size="19">[Matter over Thread]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  4 -> 3 [id=66, label=<<font point-size="24">Forwards to</font><br /><font point-size="19">[IPv6]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+
+}

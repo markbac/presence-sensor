@@ -1,0 +1,5 @@
+# The defaults. Each can be set under `theme:` in mkdocs.yml.
+locale: en
+static_templates: [404.html]
+search_index_only: true
+app_type: docs

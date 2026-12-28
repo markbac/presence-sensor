@@ -1,0 +1,77 @@
+digraph {
+  compound=true
+  graph [fontname="Arial", rankdir=TB, ranksep=1.0, nodesep=1.0]
+  node [fontname="Arial", shape=box, margin="0.4,0.3"]
+  edge [fontname="Arial"]
+  label=<<br /><font point-size="34">Component View: Presence sensor - Sensor firmware</font><br /><font point-size="24">The parts of the firmware.</font>>
+
+  2 [id=2,shape=rect, label=<<font point-size="34">Builder</font><br /><font point-size="19">[Person]</font><br /><br /><font point-size="24">Assembles, flashes, tunes and<br />pairs each unit.</font>>, style=filled, color="#073760", fillcolor="#0b4f8a", fontcolor="#ffffff"]
+
+  3 [id=3,shape=rect, label=<<font point-size="34">Home Assistant</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Matter controller. Holds the<br />automations that switch the<br />lights.</font>>, style=filled, color="#606060", fillcolor="#8a8a8a", fontcolor="#ffffff"]
+  4 [id=4,shape=rect, label=<<font point-size="34">Thread border routers</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Join the Thread mesh to the<br />home network.</font>>, style=filled, color="#606060", fillcolor="#8a8a8a", fontcolor="#ffffff"]
+
+  subgraph cluster_6 {
+    margin=25
+    label=<<font point-size="24"><br />Presence sensor</font><br /><font point-size="19">[Software System]</font>>
+    labelloc=b
+    color="#444444"
+    fontcolor="#444444"
+    fillcolor="#444444"
+
+    subgraph cluster_7 {
+      margin=25
+      label=<<font point-size="24"><br />Sensor firmware</font><br /><font point-size="19">[Container: C++17, Arduino-ESP32 3.3.12]</font>>
+      labelloc=b
+      color="#444444"
+      fontcolor="#444444"
+      fillcolor="#444444"
+
+      10 [id=10,shape=rect, label=<<font point-size="34">Module list</font><br /><font point-size="19">[Component: C++]</font><br /><br /><font point-size="24">Finds the fitted modules,<br />remembers them, and reports<br />faults.</font>>, style=filled, color="#5d82a8", fillcolor="#85bbf0", fontcolor="#000000"]
+      11 [id=11,shape=rect, label=<<font point-size="34">Presence logic</font><br /><font point-size="19">[Component: C++]</font><br /><br /><font point-size="24">Turns readings into room and<br />close occupancy. No hardware<br />calls, tested on the PC.</font>>, style=filled, color="#5d82a8", fillcolor="#85bbf0", fontcolor="#000000"]
+      12 [id=12,shape=rect, label=<<font point-size="34">Settings</font><br /><font point-size="19">[Component: C++]</font><br /><br /><font point-size="24">Every setting, its limits and<br />its default. Validates before<br />saving.</font>>, style=filled, color="#5d82a8", fillcolor="#85bbf0", fontcolor="#000000"]
+      13 [id=13,shape=rect, label=<<font point-size="34">Matter node</font><br /><font point-size="19">[Component: Arduino Matter library]</font><br /><br /><font point-size="24">Creates the Matter endpoints<br />in a fixed order and publishes<br />changes.</font>>, style=filled, color="#5d82a8", fillcolor="#85bbf0", fontcolor="#000000"]
+      14 [id=14,shape=rect, label=<<font point-size="34">Commands</font><br /><font point-size="19">[Component: C++, USB serial]</font><br /><br /><font point-size="24">Status, settings, learning and<br />pairing, over USB or from the<br />web server. Answers in JSON.</font>>, style=filled, color="#5d82a8", fillcolor="#85bbf0", fontcolor="#000000"]
+      15 [id=15,shape=rect, label=<<font point-size="34">Web server</font><br /><font point-size="19">[Component: ESP-IDF HTTP server]</font><br /><br /><font point-size="24">Wi-Fi mode only: the page, the<br />API, and the home or own<br />Wi-Fi.</font>>, style=filled, color="#5d82a8", fillcolor="#85bbf0", fontcolor="#000000"]
+      16 [id=16,shape=rect, label=<<font point-size="34">App</font><br /><font point-size="19">[Component: C++]</font><br /><br /><font point-size="24">Start-up order, the main loop<br />and the mode button.</font>>, style=filled, color="#5d82a8", fillcolor="#85bbf0", fontcolor="#000000"]
+      8 [id=8,shape=rect, label=<<font point-size="34">Radar link</font><br /><font point-size="19">[Component: UART]</font><br /><br /><font point-size="24">Owns both radar serial ports.<br />Turns bytes into readings and<br />sends settings to the LD2412.</font>>, style=filled, color="#5d82a8", fillcolor="#85bbf0", fontcolor="#000000"]
+      9 [id=9,shape=rect, label=<<font point-size="34">Climate and light</font><br /><font point-size="19">[Component: I2C]</font><br /><br /><font point-size="24">Reads the SHT41 and BH1750 and<br />corrects for the heat of the<br />case.</font>>, style=filled, color="#5d82a8", fillcolor="#85bbf0", fontcolor="#000000"]
+    }
+
+    17 [id=17,shape=cylinder, label=<<font point-size="34">Settings store</font><br /><font point-size="19">[Container: NVS partition in flash]</font><br /><br /><font point-size="24">Settings, the saved module<br />list, the Wi-Fi details and<br />the Matter pairing.</font>>, style=filled, color="#2e6295", fillcolor="#438dd5", fontcolor="#ffffff"]
+    18 [id=18,shape=rect, label=<<font point-size="34">LD2412 radar</font><br /><font point-size="19">[Container: 24 GHz radar module]</font><br /><br /><font point-size="24">Room presence and distance,<br />moving or still.</font>>, style=filled, color="#20573f", fillcolor="#2e7d5b", fontcolor="#ffffff"]
+    19 [id=19,shape=rect, label=<<font point-size="34">LD2450 radar</font><br /><font point-size="19">[Container: 24 GHz radar module]</font><br /><br /><font point-size="24">Position of up to three<br />people. Optional.</font>>, style=filled, color="#9aa7a1", fillcolor="#dcefe6", fontcolor="#000000"]
+    20 [id=20,shape=rect, label=<<font point-size="34">SHT41</font><br /><font point-size="19">[Container: I2C 0x44]</font><br /><br /><font point-size="24">Temperature and humidity.</font>>, style=filled, color="#20573f", fillcolor="#2e7d5b", fontcolor="#ffffff"]
+    21 [id=21,shape=rect, label=<<font point-size="34">BH1750</font><br /><font point-size="19">[Container: I2C 0x23]</font><br /><br /><font point-size="24">Light level. Large case only.</font>>, style=filled, color="#9aa7a1", fillcolor="#dcefe6", fontcolor="#000000"]
+    22 [id=22,shape=rect, label=<<font point-size="34">Spare I2C module</font><br /><font point-size="19">[Container: I2C 0x29 or 0x62]</font><br /><br /><font point-size="24">SCD41 CO2 or VL53L1X laser<br />distance. Optional.</font>>, style=filled, color="#9aa7a1", fillcolor="#dcefe6", fontcolor="#000000"]
+  }
+
+  2 -> 14 [id=26, label=<<font point-size="24">Tunes and checks</font><br /><font point-size="19">[USB serial, 115200]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  2 -> 15 [id=29, label=<<font point-size="24">Tunes and checks</font><br /><font point-size="19">[HTTP, Wi-Fi mode]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  3 -> 15 [id=30, label=<<font point-size="24">Reads, in Wi-Fi mode</font><br /><font point-size="19">[HTTP API]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  2 -> 3 [id=33, label=<<font point-size="24">Pairs the sensor in</font><br /><font point-size="19">[Home Assistant app]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  18 -> 8 [id=34, label=<<font point-size="24">Sends readings to</font><br /><font point-size="19">[UART 115200 and OUT pin]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  19 -> 8 [id=36, label=<<font point-size="24">Sends positions to</font><br /><font point-size="19">[UART 256000]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  8 -> 18 [id=38, label=<<font point-size="24">Configures</font><br /><font point-size="19">[UART 115200]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  9 -> 20 [id=40, label=<<font point-size="24">Reads</font><br /><font point-size="19">[I2C]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  9 -> 21 [id=42, label=<<font point-size="24">Reads</font><br /><font point-size="19">[I2C]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  10 -> 22 [id=44, label=<<font point-size="24">Looks for</font><br /><font point-size="19">[I2C]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  16 -> 10 [id=46, label=<<font point-size="24">Checks what is fitted with</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  16 -> 11 [id=47, label=<<font point-size="24">Feeds readings to</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  16 -> 13 [id=48, label=<<font point-size="24">Publishes through</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  16 -> 8 [id=49, label=<<font point-size="24">Polls</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  16 -> 9 [id=50, label=<<font point-size="24">Polls</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  14 -> 12 [id=51, label=<<font point-size="24">Reads and changes</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  14 -> 10 [id=52, label=<<font point-size="24">Rescans with</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  14 -> 11 [id=53, label=<<font point-size="24">Learns the close distance<br />with</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  14 -> 13 [id=54, label=<<font point-size="24">Shows and clears pairing<br />with</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  15 -> 14 [id=55, label=<<font point-size="24">Runs commands with</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  16 -> 15 [id=56, label=<<font point-size="24">Starts, in Wi-Fi mode</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  11 -> 12 [id=57, label=<<font point-size="24">Reads times and distances<br />from</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  8 -> 12 [id=58, label=<<font point-size="24">Reads range and<br />sensitivity from</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  12 -> 17 [id=59, label=<<font point-size="24">Saves to</font><br /><font point-size="19">[NVS]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  10 -> 17 [id=61, label=<<font point-size="24">Remembers modules in</font><br /><font point-size="19">[NVS]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  13 -> 17 [id=62, label=<<font point-size="24">Keeps the pairing in</font><br /><font point-size="19">[NVS]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  13 -> 4 [id=63, label=<<font point-size="24">Reports through</font><br /><font point-size="19">[Matter over Thread]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  4 -> 3 [id=66, label=<<font point-size="24">Forwards to</font><br /><font point-size="19">[IPv6]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+
+}

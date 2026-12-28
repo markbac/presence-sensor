@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neutralino-mkdocs"
+version = "1.4.0"
+description = "The Neutralino look for MkDocs, with diagrams drawn when the site is built"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mkdocs>=1.6,<2", "pymdown-extensions>=10"]
+
+[project.entry-points."mkdocs.themes"]
+neutralino = "neutralino_mkdocs.theme"
+
+[project.entry-points."mkdocs.plugins"]
+neutralino-diagrams = "neutralino_mkdocs.diagrams:DiagramsPlugin"
+
+[tool.setuptools]
+packages = ["neutralino_mkdocs", "neutralino_mkdocs.theme"]
+
+[tool.setuptools.package-data]
+"neutralino_mkdocs.theme" = ["**/*"]

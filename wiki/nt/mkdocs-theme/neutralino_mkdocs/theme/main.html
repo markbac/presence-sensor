@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="{{ config.theme.locale.language|default('en', true) }}" data-theme="system" data-app-type="{{ config.theme.app_type|default('docs', true) }}"{% if config.theme.scheme %} data-scheme="{{ config.theme.scheme }}"{% endif %} data-base="{{ base_url }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>{% if page and page.title and not page.is_homepage %}{{ page.title|striptags }} - {% endif %}{{ config.site_name }}</title>
+  {%- if config.site_description %}
+  <meta name="description" content="{{ config.site_description|e }}">
+  {%- endif %}
+  {%- if page and page.canonical_url %}
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  {%- endif %}
+  {%- if config.theme.version %}
+  <meta name="nt-app-version" content="{{ config.theme.version }}">
+  {%- endif %}
+  <meta name="nt-app-date" content="{{ build_date_utc.strftime('%Y-%m-%d') }}">
+  {%- if config.repo_url %}
+  <meta name="nt-app-info" content="{{ config.repo_url }}">
+  {%- endif %}
+  {%- set logo = config.theme.logo|default('', true) %}
+  <link rel="icon" href="{{ (config.theme.favicon or logo or 'nt/nt-icon.svg')|url }}">
+  <link rel="stylesheet" href="{{ 'nt/nt.css'|url }}">
+  <link rel="stylesheet" href="{{ 'css/docs.css'|url }}">
+  {%- for path in config.extra_css %}
+  <link rel="stylesheet" href="{{ path|url }}">
+  {%- endfor %}
+  <script src="{{ 'nt/nt.js'|url }}"></script>
+  <script src="{{ 'js/docs.js'|url }}" defer></script>
+  {%- for script in config.extra_javascript %}
+  {{ script|script_tag }}
+  {%- endfor %}
+  {%- block head %}{% endblock %}
+</head>
+{%- set layout = (page.meta.layout if page and page.meta else '')|default('', true) %}
+<body class="nt-shell-page nt-docs{% if layout %} nt-docs-{{ layout }}{% endif %}" data-nt-nav="side">
+  <a class="nt-docs-skip" href="#content">Skip to the text</a>
+  <header class="nt-top">
+    <div class="nt-header">
+      <a class="nt-brand" href="{{ nav.homepage.url|url if nav.homepage else base_url }}">
+        <span class="nt-app-logo" aria-hidden="true">{% if logo %}<img src="{{ logo|url }}" alt="">{% else %}{{ config.site_name[:1] }}{% endif %}</span>
+        <span class="nt-brand-app">{{ config.site_name }}</span>
+      </a>
+      <div class="nt-spacer"></div>
+      <div class="nt-actions">
+        {%- if 'search' in config.plugins %}
+        <button type="button" class="nt-docs-find" data-nt-find aria-label="Search" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nt-hide-sm">Search</span><kbd class="nt-hide-sm">/</kbd></button>
+        {%- endif %}
+        {%- if config.repo_url %}
+        <a class="nt-btn nt-btn-ghost nt-hide-sm" href="{{ config.repo_url }}">{{ config.repo_name or 'Source' }}</a>
+        {%- endif %}
+        <button type="button" class="nt-icon-btn" data-nt-appearance aria-label="Appearance" title="Appearance">◐</button>
+        <button type="button" class="nt-icon-btn nt-suite-mark" data-nt-about aria-label="About" title="About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 25V7l5.1 5.6M23.5 7v18l-5.1-5.6"/><circle cx="16" cy="16" r="3.4"/><ellipse cx="16" cy="16" rx="13.4" ry="5" transform="rotate(-24 16 16)" stroke="var(--nt-accent)" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+    <nav class="nt-nav" aria-label="Pages">
+{% include "partials/nav.html" %}
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+  {%- block content %}
+    {%- set toc %}{% if layout != 'home' and not page.meta.hide_toc %}{% include "partials/toc.html" %}{% endif %}{% endset %}
+    <div class="nt-docs-columns{% if toc|trim %} nt-docs-with-toc{% endif %}">
+      <article class="nt-docs-text">
+        {%- if page.ancestors and layout != 'home' %}
+        <div class="nt-kicker">{% for a in page.ancestors|reverse %}{{ a.title }}{% if not loop.last %} / {% endif %}{% endfor %}</div>
+        {%- endif %}
+        {%- if toc|trim %}
+        <details class="nt-docs-toc-small"><summary>On this page</summary>{{ toc }}</details>
+        {%- endif %}
+        {{ page.content|replace('<table>', '<div class="nt-table-wrap"><table class="nt-table">')|replace('</table>', '</table></div>') }}
+        {%- if page.edit_url %}
+        <p class="nt-docs-edit"><a href="{{ page.edit_url }}">Edit this page</a></p>
+        {%- endif %}
+        {%- if page.previous_page or page.next_page %}
+        <nav class="nt-docs-turn" aria-label="Previous and next page">
+          {%- if page.previous_page %}
+          <a rel="prev" href="{{ page.previous_page.url|url }}"><span>Previous</span>{{ page.previous_page.title }}</a>
+          {%- endif %}
+          {%- if page.next_page %}
+          <a rel="next" href="{{ page.next_page.url|url }}"><span>Next</span>{{ page.next_page.title }}</a>
+          {%- endif %}
+        </nav>
+        {%- endif %}
+      </article>
+      {%- if toc|trim %}
+      <aside class="nt-docs-toc" aria-label="On this page"><div class="nt-kicker">On this page</div>{{ toc }}</aside>
+      {%- endif %}
+    </div>
+  {%- endblock %}
+    {%- if config.copyright %}
+    <footer class="nt-docs-foot">{{ config.copyright }}</footer>
+    {%- endif %}
+  </main>
+  {%- if 'search' in config.plugins %}
+  <dialog class="nt-dialog nt-docs-search" id="nt-search" aria-label="Search">
+    <label class="nt-sr-only" for="nt-search-input">Search these pages</label>
+    <input class="nt-input" id="nt-search-input" type="search" placeholder="Search these pages" autocomplete="off" spellcheck="false">
+    <p class="nt-hint" id="nt-search-state" role="status">Type a word or two.</p>
+    <div id="nt-search-results"></div>
+    <div class="nt-dialog-actions"><button type="button" class="nt-btn" data-nt-close>Close</button></div>
+  </dialog>
+  {%- endif %}
+</body>
+</html>

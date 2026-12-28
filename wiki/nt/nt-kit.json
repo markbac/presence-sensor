@@ -1,0 +1,20 @@
+{
+  "version": "1.4.0",
+  "files": {
+    "mkdocs-theme/README.md": "ba0cc580534a8c901b754b607811d6cbd70bbe35caea68c41e7d6929b29adc65",
+    "mkdocs-theme/neutralino_mkdocs/__init__.py": "37ceacdbfbdc2b6684d12988311581d1f3a464b8ff5ef24c3c3d3eec27d04a69",
+    "mkdocs-theme/neutralino_mkdocs/diagrams.py": "9b71a5eaee02893764147362706d05491812240872273d647d335e49fccbd77f",
+    "mkdocs-theme/neutralino_mkdocs/theme/404.html": "ed2abf64e957327cdf61803267dffb660cabc80d49829926b4cf12e1c77af4d1",
+    "mkdocs-theme/neutralino_mkdocs/theme/__init__.py": "1b590a44fe60d9ddaf954053b0056f0d88bf961b7356d8b42635fc97689a6e72",
+    "mkdocs-theme/neutralino_mkdocs/theme/css/docs.css": "809e0c5dca706783e363884a25280cbdd01a3136f65ced55f4235c19434fe6c5",
+    "mkdocs-theme/neutralino_mkdocs/theme/js/docs.js": "277dd753e7d9642ebf1f90cae4a4be6d6ed2c2ea2a0b5917fc1592e966709728",
+    "mkdocs-theme/neutralino_mkdocs/theme/main.html": "d42099e0d4155cf5276107fcd5a0760e4dcb773550d70a53055e568789d63cd7",
+    "mkdocs-theme/neutralino_mkdocs/theme/mkdocs_theme.yml": "d397ae9c968f09bc54aec8be00d9bfa8d00ed07f2a9383b18a8fdab9ddcfa098",
+    "mkdocs-theme/neutralino_mkdocs/theme/nt/nt-icon.svg": "b4656e21fbe9436bcdcd30775de6d0959ec4d5331e5e837f490ed37b7ed95bda",
+    "mkdocs-theme/neutralino_mkdocs/theme/nt/nt.css": "dfe5e824d8fe6e686e0dc4b272561e504d5faca7d7c3f0d73c54e3519f9a5632",
+    "mkdocs-theme/neutralino_mkdocs/theme/nt/nt.js": "f4ac62241dc17d0f890417d778e1aafc4b0ecf5758255a1100aa7990019ac1ca",
+    "mkdocs-theme/neutralino_mkdocs/theme/partials/nav.html": "b25ea6284de796d977c5a0cb2c2338a0b79fa47a4b721cf15618c8ff6e12cce7",
+    "mkdocs-theme/neutralino_mkdocs/theme/partials/toc.html": "32aaefa6f723300d76bfb42fe19b2e0d5210c0da098c7e4ffc570483d8044cc4",
+    "mkdocs-theme/pyproject.toml": "fad66f42193df824f377fcf74b37bc45bc82750c64169a7731174b012cb051a1"
+  }
+}

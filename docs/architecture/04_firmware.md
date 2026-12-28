@@ -99,15 +99,15 @@ stateDiagram-v2
 ```mermaid title="Close presence, used for the mirror"
 stateDiagram-v2
   [*] --> Away
-  Away --> Arriving: nearest <= close_cm
-  Arriving --> Away: nearest > close_cm, or no target
+  Away --> Arriving: within<br/>close_cm
+  Arriving --> Away: beyond<br/>close_cm
   Arriving --> Close: close_on_s passes (3 s)
-  Close --> Leaving: nearest > close_cm + 25, or no target
-  Leaving --> Close: nearest <= close_cm + 25
+  Close --> Leaving: beyond<br/>close_cm + 25
+  Leaving --> Close: within<br/>close_cm + 25
   Leaving --> Away: close_off_s passes (30 s)
 ```
 
-The nearest target is the smaller of the moving and still distances that the radar marks as valid. The extra 25 cm stops the light flickering at the edge.
+The nearest target is the smaller of the moving and still distances that the radar marks as valid. No target counts as beyond. The extra 25 cm stops the light flickering at the edge.
 
 ## Heat correction
 

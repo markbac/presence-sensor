@@ -1,0 +1,67 @@
+# Try it on a breadboard
+
+Do this before you order a board or print a case. It answers the question that matters most: does the radar see you when you sit or lie still, in your own room?
+
+You need the XIAO, the LD2412, the SHT41, a breadboard, wires and a 100 uF capacitor.
+
+## Wire it
+
+!!! danger "Check 5V and GND on your radar first"
+    Compare the names printed on the module with this table. Swapping them can destroy it. The pin order here comes from the maker's manual, not from a real module.
+
+```dot title="Breadboard wiring"
+digraph bb {
+  rankdir=LR; nodesep=0.5; ranksep=1.6;
+  node [shape=box, style="rounded,filled", fillcolor="#eef4fb", fontname="Helvetica", fontsize=12, margin="0.2,0.12"];
+  edge [fontname="Helvetica", fontsize=11, dir=none, penwidth=1.6];
+  xiao [label="XIAO ESP32-C6", fillcolor="#85bbf0", height=2.6];
+  radar [label="LD2412"];
+  cap [label="100 uF\nlong leg to 5V"];
+  sht [label="SHT41"];
+  xiao -> radar [label="5V and GND", color="#c0392b"];
+  radar -> cap [label="across 5V and GND", color="#c0392b"];
+  xiao -> radar [label="D6 to RX", color="#1168bd"];
+  xiao -> radar [label="D7 to TX", color="#1168bd"];
+  xiao -> radar [label="D0 to OUT", color="#1168bd"];
+  xiao -> sht [label="3V3 and GND", color="#d68910"];
+  xiao -> sht [label="D4 to SDA, D5 to SCL", color="#2e7d5b"];
+}
+```
+
+| XIAO | Goes to |
+|---|---|
+| 5V | LD2412 5V, and the long leg of the capacitor |
+| GND | LD2412 GND, SHT41 GND, and the short leg of the capacitor |
+| D6 | LD2412 RX |
+| D7 | LD2412 TX |
+| D0 | LD2412 OUT |
+| 3V3 | SHT41 power. Leave the LD2412's own 3.3 V pin empty |
+| D4 | SHT41 SDA |
+| D5 | SHT41 SCL |
+| D8 | A push button to GND, if you want one |
+
+Put the capacitor close to the radar.
+
+## See it work
+
+1. [Load the firmware](../setup/index.md).
+2. Open the [settings page](../settings/index.html) in Chrome or Edge, choose **Connect**, and pick the unit.
+3. Walk to 1, 2 and 4 m from the radar. The distance shown should be within 0.5 m each time.
+4. Measure the current from the USB plug. It should stay below 700 mA.
+5. Cover the radar with a flat piece of the plastic you will print with, 0.8 mm thick. The readings should not change.
+
+## Decide whether to go on
+
+Stand the unit where it will live, then try these. **All of them must pass before you order a board.**
+
+| Try | It passes when |
+|---|---|
+| Sit still at the mirror or desk for 30 minutes | Room never turns off |
+| Lie still in bed for 60 minutes | Room never turns off |
+| Sit down in the close seat 20 times | Close turns on 20 times, within 5 seconds |
+| Walk past the seat 20 times | Close never turns on |
+| One person in bed, another in the seat | Close turns on and stays on |
+| Leave the room empty for 60 minutes with a fan on | Room never turns on |
+| Leave it paired for 48 hours | Thread is never lost for more than 5 minutes |
+
+If a check fails, [tune the unit](../setup/tune.md) and try again. If lying still fails after tuning, stop and [choose another radar](../design/decisions/004-ld2412-as-the-room-radar.md) before you spend anything on a board.

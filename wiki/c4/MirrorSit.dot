@@ -1,0 +1,31 @@
+digraph {
+  compound=true
+  graph [fontname="Arial", rankdir=LR, ranksep=1.0, nodesep=1.0]
+  node [fontname="Arial", shape=box, margin="0.4,0.3"]
+  edge [fontname="Arial"]
+  label=<<br /><font point-size="34">Dynamic View: Presence sensor</font><br /><font point-size="24">Someone sits down at the mirror.</font>>
+
+  subgraph cluster_6 {
+    margin=25
+    label=<<font point-size="24"><br />Presence sensor</font><br /><font point-size="19">[Software System]</font>>
+    labelloc=b
+    color="#444444"
+    fontcolor="#444444"
+    fillcolor="#444444"
+
+    18 [id=18,shape=rect, label=<<font point-size="34">LD2412 radar</font><br /><font point-size="19">[Container: 24 GHz radar module]</font><br /><br /><font point-size="24">Room presence and distance,<br />moving or still.</font>>, style=filled, color="#20573f", fillcolor="#2e7d5b", fontcolor="#ffffff"]
+    7 [id=7,shape=rect, label=<<font point-size="34">Sensor firmware</font><br /><font point-size="19">[Container: C++17, Arduino-ESP32 3.3.12]</font><br /><br /><font point-size="24">Reads the modules, decides<br />presence and publishes it.</font>>, style=filled, color="#2e6295", fillcolor="#438dd5", fontcolor="#ffffff"]
+  }
+
+  1 [id=1,shape=rect, label=<<font point-size="34">Resident</font><br /><font point-size="19">[Person]</font><br /><br /><font point-size="24">Walks in, sits down, sleeps.<br />Never needs to touch the<br />sensor.</font>>, style=filled, color="#073760", fillcolor="#0b4f8a", fontcolor="#ffffff"]
+  3 [id=3,shape=rect, label=<<font point-size="34">Home Assistant</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Matter controller. Holds the<br />automations that switch the<br />lights.</font>>, style=filled, color="#606060", fillcolor="#8a8a8a", fontcolor="#ffffff"]
+  4 [id=4,shape=rect, label=<<font point-size="34">Thread border routers</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Join the Thread mesh to the<br />home network.</font>>, style=filled, color="#606060", fillcolor="#8a8a8a", fontcolor="#ffffff"]
+  5 [id=5,shape=rect, label=<<font point-size="34">Lights</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Room lights and a mirror<br />light, already in Home<br />Assistant.</font>>, style=filled, color="#606060", fillcolor="#8a8a8a", fontcolor="#ffffff"]
+
+  1 -> 18 [id=23, label=<<font point-size="24">1. Sits within the close<br />distance</font><br /><font point-size="19">[24 GHz]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  18 -> 7 [id=35, label=<<font point-size="24">2. Reports the distance,<br />about 10 times a second</font><br /><font point-size="19">[UART 115200 and OUT pin]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  7 -> 4 [id=64, label=<<font point-size="24">3. Close occupancy on,<br />after 3 s</font><br /><font point-size="19">[Matter over Thread]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  4 -> 3 [id=66, label=<<font point-size="24">4. Forwards</font><br /><font point-size="19">[IPv6]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  3 -> 5 [id=67, label=<<font point-size="24">5. Turns the mirror light<br />on</font><br /><font point-size="19">[Existing integrations]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+
+}

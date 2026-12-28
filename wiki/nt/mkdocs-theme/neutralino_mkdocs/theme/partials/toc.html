@@ -1,0 +1,9 @@
+{%- macro level(items) -%}
+<ul>
+{%- for entry in items %}
+  <li><a href="{{ entry.url }}">{{ entry.title }}</a>{% if entry.children and entry.level < 3 %}{{ level(entry.children) }}{% endif %}</li>
+{%- endfor %}
+</ul>
+{%- endmacro -%}
+{%- set entries = page.toc.items[0].children if page.toc.items|length == 1 and page.toc.items[0].level == 1 else page.toc.items -%}
+{%- if entries|length > 1 -%}{{ level(entries) }}{%- endif -%}

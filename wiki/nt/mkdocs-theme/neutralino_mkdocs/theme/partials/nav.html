@@ -1,0 +1,16 @@
+{%- macro item(entry, top) -%}
+{%- if entry.is_section -%}
+  {%- if top -%}
+    <div class="nt-kicker">{{ entry.title }}</div>
+    {%- for child in entry.children %}{{ item(child, false) }}{% endfor -%}
+  {%- else -%}
+    <details class="nt-docs-fold"{% if entry.active %} open{% endif %}><summary>{{ entry.title }}</summary>
+    {%- for child in entry.children %}{{ item(child, false) }}{% endfor -%}
+    </details>
+  {%- endif -%}
+{%- else -%}
+  <a href="{{ entry.url|url }}"{% if entry.active and entry.is_page %} aria-current="page"{% endif %}>{{ entry.title }}</a>
+{%- endif -%}
+{%- endmacro -%}
+{%- for entry in nav %}{{ item(entry, true) }}
+{% endfor -%}

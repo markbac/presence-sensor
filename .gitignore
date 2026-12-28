@@ -1,5 +1,7 @@
 .pio/
 build/
+!wiki/docs/build/
+*.egg-info/
 .techwright/
 .structurizr/
 managed_components/

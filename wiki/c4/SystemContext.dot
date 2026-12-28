@@ -1,0 +1,23 @@
+digraph {
+  compound=true
+  graph [fontname="Arial", rankdir=LR, ranksep=1.0, nodesep=1.0]
+  node [fontname="Arial", shape=box, margin="0.4,0.3"]
+  edge [fontname="Arial"]
+  label=<<br /><font point-size="34">System Context View: Presence sensor</font><br /><font point-size="24">The sensor, the people around it and the systems it works with.</font>>
+
+  1 [id=1,shape=rect, label=<<font point-size="34">Resident</font><br /><font point-size="19">[Person]</font><br /><br /><font point-size="24">Walks in, sits down, sleeps.<br />Never needs to touch the<br />sensor.</font>>, style=filled, color="#073760", fillcolor="#0b4f8a", fontcolor="#ffffff"]
+  2 [id=2,shape=rect, label=<<font point-size="34">Builder</font><br /><font point-size="19">[Person]</font><br /><br /><font point-size="24">Assembles, flashes, tunes and<br />pairs each unit.</font>>, style=filled, color="#073760", fillcolor="#0b4f8a", fontcolor="#ffffff"]
+  3 [id=3,shape=rect, label=<<font point-size="34">Home Assistant</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Matter controller. Holds the<br />automations that switch the<br />lights.</font>>, style=filled, color="#606060", fillcolor="#8a8a8a", fontcolor="#ffffff"]
+  4 [id=4,shape=rect, label=<<font point-size="34">Thread border routers</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Join the Thread mesh to the<br />home network.</font>>, style=filled, color="#606060", fillcolor="#8a8a8a", fontcolor="#ffffff"]
+  5 [id=5,shape=rect, label=<<font point-size="34">Lights</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Room lights and a mirror<br />light, already in Home<br />Assistant.</font>>, style=filled, color="#606060", fillcolor="#8a8a8a", fontcolor="#ffffff"]
+  6 [id=6,shape=rect, label=<<font point-size="34">Presence sensor</font><br /><font point-size="19">[Software System]</font><br /><br /><font point-size="24">Reports room presence,<br />closeness, temperature,<br />humidity and light level over<br />Matter.</font>>, style=filled, color="#0b4884", fillcolor="#1168bd", fontcolor="#ffffff"]
+
+  1 -> 6 [id=24, label=<<font point-size="24">Is detected by</font><br /><font point-size="19">[24 GHz]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  2 -> 6 [id=28, label=<<font point-size="24">Tunes and checks</font><br /><font point-size="19">[USB serial, 115200]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  3 -> 6 [id=32, label=<<font point-size="24">Reads, in Wi-Fi mode</font><br /><font point-size="19">[HTTP API]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  2 -> 3 [id=33, label=<<font point-size="24">Pairs the sensor in</font><br /><font point-size="19">[Home Assistant app]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  6 -> 4 [id=65, label=<<font point-size="24">Reports through</font><br /><font point-size="19">[Matter over Thread]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  4 -> 3 [id=66, label=<<font point-size="24">Forwards to</font><br /><font point-size="19">[IPv6]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+  3 -> 5 [id=67, label=<<font point-size="24">Switches</font><br /><font point-size="19">[Existing integrations]</font>>, style="dashed", color="#444444", fontcolor="#444444"]
+
+}

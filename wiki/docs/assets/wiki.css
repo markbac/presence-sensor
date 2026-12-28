@@ -1,0 +1,7 @@
+/* Only what this wiki adds to the theme. */
+.pair { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.pair > * { margin: 0; }
+.facts { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); overflow: hidden; border: 1px solid var(--nt-border); border-radius: var(--nt-r-lg); background: var(--nt-border); }
+.facts > div { padding: 16px 20px; background: var(--nt-surface); }
+.facts strong { display: block; font-size: 19px; letter-spacing: -0.01em; }
+.facts span { color: var(--nt-muted); font-size: 14px; }

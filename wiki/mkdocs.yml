@@ -1,0 +1,105 @@
+# The wiki at https://markbac.github.io/presence-sensor/
+#   pip install -r wiki/requirements.txt
+#   mkdocs serve -f wiki/mkdocs.yml       look at it here
+#   bash wiki/publish.sh                  build, check and publish
+site_name: Presence sensor
+site_url: https://markbac.github.io/presence-sensor/
+site_description: Build a mmWave presence sensor with temperature and humidity, for Matter or Wi-Fi.
+repo_url: https://github.com/markbac/presence-sensor
+repo_name: GitHub
+copyright: 'Documents and firmware: MIT. Hardware design: CERN-OHL-P-2.0.'
+docs_dir: docs
+site_dir: ../build/wiki
+strict: true
+
+theme:
+  name: neutralino
+  logo: assets/logo.svg
+  version: 0.1.0
+
+hooks: [hooks.py]
+plugins:
+  - search
+  - neutralino-diagrams:
+      cache_dir: ../build/diagrams
+      colours:               # the colours in the dot sources, and what they become here
+        "#eef4fb": accent-soft
+        "#85bbf0": accent-border
+        "#dcefe6": ok-bg
+        "#1168bd": accent
+        "#7a8ca3": border-control
+        "#2e7d5b": ok
+        "#c0392b": bad
+        "#d68910": warn
+        "#444444": muted
+extra_css: [assets/wiki.css]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: "#", toc_depth: 3}
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tabbed: {alternate_style: true}
+
+validation:
+  nav: {omitted_files: warn, not_found: warn, absolute_links: warn}
+  links: {not_found: warn, anchors: warn, absolute_links: warn, unrecognized_links: warn}
+
+nav:
+  - Home: index.md
+  - Build:
+      - Choose a build: build/index.md
+      - Parts to buy: build/parts.md
+      - Try it on a breadboard: build/breadboard.md
+      - Circuit board: build/board.md
+      - Case: build/case.md
+  - Set up:
+      - Load the firmware: setup/index.md
+      - Thread and Matter: setup/matter.md
+      - Wi-Fi: setup/wifi.md
+      - Tune it: setup/tune.md
+  - Use:
+      - Where to put it: use/index.md
+      - The button: use/button.md
+      - Light rules: use/lights.md
+      - Fix a problem: use/problems.md
+  - Reference:
+      - Interfaces: reference/index.md
+      - Matter: reference/matter.md
+      - Commands and settings: reference/commands.md
+      - Web page and API: reference/web-api.md
+      - Home Assistant rules: reference/rules.md
+      - LD2412 messages: reference/ld2412.md
+      - LD2450 messages: reference/ld2450.md
+      - Glossary: reference/glossary.md
+  - Design:
+      - Overview: design/index.md
+      - C4 model: design/c4.md
+      - Hardware: design/hardware.md
+      - Enclosures: design/enclosures.md
+      - Firmware: design/firmware.md
+      - Decisions:
+          - All decisions: design/decisions/index.md
+          - "001 Plug-in modules on a carrier board": design/decisions/001-plug-in-modules-on-a-carrier-board.md
+          - "002 One USB cable powers everything": design/decisions/002-one-usb-cable-powers-everything.md
+          - "003 Matter over Thread": design/decisions/003-matter-over-thread.md
+          - "004 HLK-LD2412 as the room radar": design/decisions/004-ld2412-as-the-room-radar.md
+          - "005 Detect the mirror seat by distance": design/decisions/005-mirror-by-distance.md
+          - "006 One board, two enclosures": design/decisions/006-one-board-two-enclosures.md
+          - "007 One firmware with a saved module list": design/decisions/007-one-firmware-with-a-saved-module-list.md
+          - "008 The unit reports, Home Assistant decides": design/decisions/008-the-unit-reports-home-assistant-decides.md
+          - "009 Settings over USB serial": design/decisions/009-settings-over-usb.md
+          - "010 Fit an LD2450 connector, unused at first": design/decisions/010-ld2450-connector.md
+          - "011 One 3 MB application partition": design/decisions/011-single-app-partition.md
+          - "012 Ventilation and heat correction": design/decisions/012-ventilation-and-heat-correction.md
+          - "013 CO2 as an option, no VOC sensor": design/decisions/013-co2-through-a-custom-endpoint.md
+          - "014 Ideas, not files, from FeatureNAB": design/decisions/014-ideas-not-files-from-featurenab.md
+          - "015 Thread mode or Wi-Fi mode, with a web page": design/decisions/015-two-modes-and-a-web-page.md
+          - "016 A thin cover over the radar": design/decisions/016-thin-cover-over-the-radar.md
+          - "017 The board is made by a script": design/decisions/017-the-board-is-made-by-a-script.md
+          - "018 One board for factory or DIY assembly": design/decisions/018-factory-or-diy-assembly.md
+          - "019 A free-standing case that holds its cable": design/decisions/019-free-standing-case.md

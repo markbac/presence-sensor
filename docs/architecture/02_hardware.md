@@ -4,7 +4,7 @@
 
 ```dot title="Product block diagram"
 digraph product {
-  rankdir=LR;
+  rankdir=LR; labeljust=l; ranksep=0.9;
   node [shape=box, style="rounded,filled", fillcolor="#eef4fb", fontname="Helvetica", fontsize=11];
   edge [fontname="Helvetica", fontsize=9];
   usb [label="USB-C plug\n5 V 1 A", shape=ellipse, fillcolor="#ffffff"];
@@ -105,16 +105,18 @@ Both modules also have a 3.3 V pin. The board leaves it open, because they run f
 
 ## Pins
 
-```nwdiag title="I2C bus, 100 kHz"
-nwdiag {
-  network i2c {
-    label = "I2C, D4 SDA, D5 SCL";
-    xiao [address = "controller", label = "XIAO ESP32-C6"];
-    bh1750 [address = "0x23", label = "BH1750 light"];
-    vl53 [address = "0x29", label = "VL53L1X laser"];
-    sht41 [address = "0x44", label = "SHT41 climate"];
-    scd41 [address = "0x62", label = "SCD41 CO2"];
-  }
+```dot title="I2C bus, 100 kHz"
+digraph i2c {
+  rankdir=TB; nodesep=0.3; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fillcolor="#eef4fb", fontname="Helvetica", fontsize=11];
+  edge [dir=none, color="#2e7d5b"];
+  xiao [label="XIAO ESP32-C6\ncontroller", fillcolor="#85bbf0"];
+  bus [label="I2C bus: D4 SDA, D5 SCL", shape=box, style=filled, fillcolor="#dcefe6", width=6.2, height=0.3];
+  sht41 [label="SHT41\nclimate\n0x44"];
+  bh1750 [label="BH1750\nlight\n0x23"];
+  vl53 [label="VL53L1X\nlaser\n0x29", style="rounded,filled,dashed"];
+  scd41 [label="SCD41\nCO2\n0x62", style="rounded,filled,dashed"];
+  xiao -> bus; bus -> sht41; bus -> bh1750; bus -> vl53; bus -> scd41;
 }
 ```
 
