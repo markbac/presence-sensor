@@ -15,7 +15,7 @@ digraph product {
       mcu [label="XIAO ESP32-C6\nprocessor, Thread radio,\nUSB, 3.3 V supply", fillcolor="#85bbf0"];
       r1 [label="HLK-LD2412\nroom presence, distance"];
       r2 [label="HLK-LD2450\nposition (optional)", style="rounded,filled,dashed", fillcolor="#dcefe6"];
-      btn [label="Reset button"];
+      btn [label="Mode button"];
     }
     subgraph cluster_window {
       label="Front window: large case only"; style="rounded,dashed"; color="#7a8ca3"; fontsize=10;
@@ -28,7 +28,7 @@ digraph product {
       co2 [label="SCD41\nCO2 (optional)", style="rounded,filled,dashed", fillcolor="#dcefe6"];
     }
   }
-  net [label="Thread network\nHome Assistant", shape=ellipse, fillcolor="#ffffff"];
+  net [label="Thread or Wi-Fi\nHome Assistant", shape=ellipse, fillcolor="#ffffff"];
   usb -> mcu [label="power, console"];
   mcu -> r1 [dir=both, label="UART 115200"];
   mcu -> r2 [dir=both, label="UART 256000"];
@@ -37,7 +37,7 @@ digraph product {
   mcu -> tof [dir=both, label="I2C"];
   mcu -> sht [dir=both, label="I2C"];
   mcu -> co2 [dir=both, label="I2C"];
-  mcu -> net [dir=both, label="Matter over Thread"];
+  mcu -> net [dir=both, label="Matter over Thread,\nor web page and API"];
 }
 ```
 
@@ -55,7 +55,7 @@ digraph pcb {
     j2 [label="J2 header, 2 x 4 pin, 2 mm\nLD2450"];
     j3 [label="J3, J4, J5 JST-SH 4 pin\nI2C modules"];
     j6 [label="J6 2.54 mm, not fitted\nspare I2C"];
-    sw [label="SW1\nreset button"];
+    sw [label="SW1\nmode button"];
     c1 [label="C1 100 uF + C2 100 nF"];
     c3 [label="C3 100 uF + C4 100 nF"];
     c5 [label="C5 22 uF"];
@@ -141,5 +141,5 @@ The radars use about 210 mA on average with both fitted. The maker asks for a su
 | C1, C3 | 100 uF, 10 V or more | 1 | 2 |
 | C2, C4 | 100 nF | 1 | 2 |
 | C5 | 22 uF | 1 | 1 |
-| SW1 | 6 mm push button | 1 | 1 |
+| SW1 | 6 mm push button, side-pressed, at the board edge | 1 | 1 |
 | - | USB plug, 5 V 1 A, and a USB-C cable | 1 | 1 |

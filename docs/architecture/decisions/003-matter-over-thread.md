@@ -21,11 +21,11 @@ The sensor must report to Home Assistant. Matter is a requirement. A Thread bord
 
 ## Decision
 
-The firmware is a Matter device on Thread, written with the Arduino Matter library. Wi-Fi is a saved setting.
+The firmware is a Matter device on Thread, written with the Arduino Matter library. ADR-015 adds a Wi-Fi mode without Matter.
 
 ## Why this option
 
-Matter was a requirement. Thread suits a small sensor, and Wi-Fi remains one setting away.
+Matter was a requirement. Thread suits a small sensor, and Wi-Fi mode remains one setting away.
 
 ## Consequences
 

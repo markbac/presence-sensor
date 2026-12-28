@@ -1,16 +1,23 @@
 # Presence sensor
 
-A modular mmWave presence sensor with temperature and humidity, and optional light and CO2 sensing. It reports over Matter. One circuit board and one firmware serve every unit, with a small and a large enclosure.
+A modular mmWave presence sensor with temperature and humidity, and optional light and CO2 sensing. It reports over Matter on Thread. In Wi-Fi mode it has a web page and an API instead. One circuit board and one firmware serve every unit, with a small and a large enclosure.
 
-Status: design, with the first firmware logic on the `breadboard` branch. Nothing has run on a board yet.
+Status: design, with the firmware on the `breadboard` branch. It compiles and its logic is tested on a PC, but nothing has run on a board yet.
 
 | Document | Covers |
 |---|---|
 | [Architecture](docs/architecture/00_introduction.md) | C4 model, product and board block diagrams, enclosures, ventilation, firmware behaviour |
-| [Interfaces](docs/api/00_interfaces.md) | Matter endpoints, serial console, settings, radar messages, Home Assistant rules |
-| [Decisions](docs/architecture/decisions/) | Fourteen decision records, with the options considered |
+| [Interfaces](docs/api/00_interfaces.md) | Matter endpoints, serial console, web page and API, settings, radar messages, Home Assistant rules |
+| [Decisions](docs/architecture/decisions/) | Fifteen decision records, with the options considered |
 | [Agreed design](docs/superpowers/specs/2026-12-28-presence-sensor-design.md) | Requirements and acceptance checks |
 | [Breadboard plan](docs/superpowers/plans/2026-12-28-presence-sensor-breadboard.md) | The first stage of the build |
+
+## Change the settings
+
+- **With a USB cable:** open `web/index.html` in Chrome or Edge on a computer, and choose Connect.
+- **Over Wi-Fi:** hold the button for 3 to 10 seconds and let go. Then open the unit's page, as described under [Web page and API](docs/api/00_interfaces.md#web-page-and-api).
+
+To try the page without a unit, run `python test/fake_unit.py`.
 
 Build the documents with [techwright](https://github.com/markbac/techwright): `py-doc build` from this folder.
 

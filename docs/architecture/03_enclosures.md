@@ -41,7 +41,8 @@ flowchart BT
 - The front over the radar is flat plastic, about 2 mm thick, with an air gap behind it. Use no metal, metallic paint or carbon-filled filament.
 - The vented bay is at the bottom, because heat rises. A wall with one cable slot separates it from the board.
 - The USB-C cable leaves at the side of the upper bay. The opening is 13 x 8 mm, to fit thick plugs.
-- A pinhole reaches the reset button.
+- The mode button has a printed cap, at least 10 mm across, set level with the side of the case. A finger can press it, and a knock does not. It is on the opposite side to the USB cable.
+- A spot of the wall beside the button is 0.6 mm thick, so that the light on the XIAO shows through while the button is held.
 - A ball joint on the back fits a table foot or a wall plate.
 - Screws are M2.5, into the board mounts.
 - The JST-SH plugs need 12 mm of clear space behind the sockets.

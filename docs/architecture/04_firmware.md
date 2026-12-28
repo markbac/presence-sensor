@@ -35,6 +35,54 @@ sequenceDiagram
   Mat-->>App: Paired, or show the pairing code
 ```
 
+Matter starts once the first temperature has been read, or after 3 seconds. Otherwise Home Assistant would see 0 °C after every power cut. In Wi-Fi mode the web server starts instead of Matter.
+
+## Two modes
+
+```mermaid title="Thread mode and Wi-Fi mode"
+stateDiagram-v2
+  state "Thread mode" as T
+  state "Wi-Fi mode" as W {
+    [*] --> Home: home Wi-Fi saved
+    [*] --> Own: none saved
+    state "On the home network" as Home
+    state "Its own Wi-Fi" as Own
+    Home --> Own: not reached for 60 s
+    Own --> Home: back for 60 s
+  }
+  [*] --> T
+  T --> W: button 3 to 10 s, or network = wifi
+  W --> T: button 3 to 10 s, or network = thread
+```
+
+A change of mode restarts the unit. On its own Wi-Fi, a unit with a saved home network looks for it every 2 minutes.
+
+## The button
+
+| Hold | Light on the board | In Thread mode | In Wi-Fi mode |
+|---|---|---|---|
+| Below 3 s | Off | Nothing | Nothing |
+| 3 to 10 s, then let go | Blinks | Changes to Wi-Fi mode | Changes to Thread mode |
+| 10 s | Steady | Clears the Matter pairing | Forgets the home Wi-Fi and makes a new page password |
+
+The other settings are kept. The light is off at all other times. A button that is stuck from the start does nothing.
+
+## Web requests
+
+```mermaid title="A request to the API"
+sequenceDiagram
+  participant B as Browser or script
+  participant S as Web server task
+  participant L as Main loop
+  B->>S: Request with the password
+  S->>L: Leaves the command in a queue
+  L->>L: Runs it between radar readings
+  L-->>S: JSON reply
+  S-->>B: 200, or 202 when it takes longer than 1.5 s
+```
+
+The main loop never waits for a browser, so a slow phone cannot hold up the sensing.
+
 ## Room presence
 
 ```mermaid title="Room presence"
@@ -88,7 +136,8 @@ flowchart LR
 | SHT41 or BH1750 stops answering | Keeps the last value, reports a fault, tries again every 30 s |
 | Saved module missing at start-up | Keeps its endpoint, reports a fault |
 | Thread lost | Keeps sensing; the Matter library reconnects |
+| Home Wi-Fi lost | Tries every 15 s, and makes its own Wi-Fi after a minute |
 | Setting out of range | Refuses it and keeps the old value |
 | Power returns | Starts as empty, then reports the first reading |
 
-A fault shows in `status` over USB. The Arduino Matter library cannot mark a value as unknown, so Home Assistant sees the last value.
+A fault shows in `status` and on the web page. The Arduino Matter library cannot mark a value as unknown, so Home Assistant sees the last value.

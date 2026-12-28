@@ -90,6 +90,48 @@ void pollBh1750(uint32_t now) {
   }
 }
 
+bool sendWord(uint8_t address, uint16_t command) {
+  const uint8_t bytes[] = {static_cast<uint8_t>(command >> 8), static_cast<uint8_t>(command)};
+  return send(address, bytes, 2);
+}
+
+// The sensor answers a command within 1 ms, so these waits are too short to matter.
+bool readWord(uint16_t command, uint16_t &out) {
+  uint8_t bytes[3];
+  if (!sendWord(kScd41, command)) return false;
+  delay(2);
+  return receive(kScd41, bytes, 3) && sensirionWord(bytes, out);
+}
+
+// Low-power mode: the sensor makes a reading every 30 s, and this asks every 5 s whether one is ready.
+void pollScd41(uint32_t now) {
+  static constexpr uint32_t kAskMs = 5000, kTooLongMs = 70000;
+  static constexpr uint16_t kStart = 0x21AC, kReady = 0xE4B8, kRead = 0xEC05;
+  static uint32_t askedMs = 0, goodMs = 0;
+  static bool everAsked = false;
+  if (everAsked && now - askedMs < kAskMs) return;
+  if (!everAsked) {
+    goodMs = now;
+    sendWord(kScd41, kStart);  // refused when it already runs, which is fine
+  }
+  everAsked = true;
+  askedMs = now;
+  uint16_t ready = 0, ppm = 0;
+  if (!readWord(kReady, ready)) return note(SCD41, false);
+  if (ready & 0x07FF) {
+    bool ok = readWord(kRead, ppm);
+    if (ok) {
+      co2 = ppm;
+      goodMs = now;
+    }
+    return note(SCD41, ok);
+  }
+  if (now - goodMs < kTooLongMs) return;
+  note(SCD41, false);
+  goodMs = now;
+  sendWord(kScd41, kStart);  // it was unplugged, and lost its mode
+}
+
 void pollChip(uint32_t now) {
   if (!std::isnan(chipC) && now - chipReadMs < kChipEveryMs) return;
   chipReadMs = now;
@@ -128,6 +170,7 @@ void Climates::poll() {
   uint32_t now = millis();
   if (modules & SHT41) pollSht41(now);
   if (modules & BH1750) pollBh1750(now);
+  if (modules & SCD41) pollScd41(now);
   pollChip(now);
 }
 

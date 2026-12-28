@@ -8,6 +8,7 @@
 #include "presence_logic.h"
 #include "radar_frames.h"
 #include "settings_logic.h"
+#include "wifi_logic.h"
 
 namespace Unit {
 struct State {
@@ -24,6 +25,8 @@ State state();
 
 const Settings &settings();
 bool apply(const Settings &changed);  // stores, then uses them. False, with nothing changed, if storing fails
+const Access &access();               // Wi-Fi details
+bool applyAccess(const Access &changed);  // stores them for the next start
 
 // Watches the seat for 10 s, then calls `done` once. False when a learn is already running.
 bool learnClose(std::function<void(const LearnResult &)> done);

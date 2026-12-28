@@ -6,6 +6,8 @@ date: 2026-12-28
 
 # ADR-009: Settings over USB serial
 
+ADR-015 adds a web page over USB, and a page and an API in Wi-Fi mode. The commands below stay, and the page uses them.
+
 ## Context
 
 Distances, times and sensitivity need tuning in place.

@@ -91,7 +91,23 @@ static void testAir() {
   CHECK(airLevel(2000) == AirLevel::VeryPoor);
 }
 
+static void testSendingLight() {
+  CHECK(luxWorthSending(NAN, 0.0f));
+  CHECK(!luxWorthSending(200.0f, 219.0f) && luxWorthSending(200.0f, 220.0f));  // 10 %
+  CHECK(!luxWorthSending(2.0f, 2.8f) && luxWorthSending(2.0f, 3.0f));          // and at least 1 lux
+  CHECK(!luxWorthSending(2.0f, NAN));
+}
+
+static void testSendingCo2() {
+  CHECK(!co2WorthSending(-1, -1) && co2WorthSending(-1, 600));
+  CHECK(!co2WorthSending(600, 649) && co2WorthSending(600, 650) && co2WorthSending(600, 550));
+  CHECK(co2WorthSending(790, 805));  // from good to fair
+  CHECK(!co2WorthSending(790, -1));
+}
+
 int main() {
+  testSendingLight();
+  testSendingCo2();
   testNoCorrection();
   testHeat();
   testHumidityRises();

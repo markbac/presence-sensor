@@ -13,7 +13,7 @@ keywords: [ESP32-C6, mmWave, LD2412, Matter, Thread, C4]
 
 This document describes the design of a presence sensor that can be built several times. Every unit uses the same circuit board and firmware. Optional modules and two enclosures cover the differences. It is for whoever builds, changes or repairs a unit.
 
-The serial, radar and Matter interfaces are in the interface specification, `docs/api`. The agreed requirements are in `docs/superpowers/specs/2026-12-28-presence-sensor-design.md`.
+The serial, web, radar and Matter interfaces are in the interface specification, `docs/api`. The agreed requirements are in `docs/superpowers/specs/2026-12-28-presence-sensor-design.md`.
 
 The C4 chapters that follow are generated from `docs/architecture/workspace.dsl`. Change the model, not those chapters.
 

@@ -268,13 +268,14 @@ testOrderSmall:     LD2412|SHT41, close off -> Room, Temperature, Humidity
 - Consumes: `endpointsFor`, `luxToSend`, `worthSending`
 - Produces: `namespace Node { void begin(const Settings &, const std::vector<Ep> &); void room(bool); void close(bool); void climate(float tempC, float rh); void light(float lux); bool paired(); bool online(); String code(); void unpair(); }`
 
-- [ ] **Step 1:** Implement. Call `Matter.selectNetwork()` and `setDeviceName()` first, then each endpoint's `begin()` in list order, then `Matter.begin()`. If the plan is not `ready`, do not start Matter.
-- [ ] **Step 2:** Add `pair` and `unpair confirm`. Holding D8 for 10 s calls `unpair()`; letting go earlier does nothing.
-- [ ] **Step 3:** Run `pio run`. Expected: SUCCESS, below 3145728 bytes.
+- [x] **Step 1:** Implement. Call `Matter.selectNetwork()` and `setDeviceName()` first, then each endpoint's `begin()` in list order, then `Matter.begin()`. If the plan is not `ready`, do not start Matter.
+- [x] **Step 2:** Add `pair` and `unpair confirm`. Holding D8 for 10 s calls `unpair()`. Task 9a changes what a shorter hold does.
+- [x] **Step 3:** Run `pio run`. Expected: SUCCESS, below 3145728 bytes.
 - [ ] **Step 4 (parts needed):** Pair with Home Assistant from the phone. Expected: occupancy, temperature, humidity and light appear, and `status` shows `"network":"thread","online":true`.
 - [ ] **Step 5:** Set `close_enabled` to 1, restart, and pair again. Expected: a second occupancy sensor. Name it "Mirror".
 - [ ] **Step 6:** Restart the unit, then the border router. Expected: it reconnects within 5 minutes each time, without pairing.
-- [ ] **Step 7:** Commit: `report over Matter`
+- [ ] **Step 7:** Send `unpair confirm`, then `get`. Expected: the pairing is gone and the settings are still there.
+- [ ] **Step 8:** Commit: `report over Matter`
 
 ### Task 9: CO2 (optional module)
 
@@ -283,12 +284,27 @@ testOrderSmall:     LD2412|SHT41, close off -> Room, Temperature, Humidity
 **Interfaces:**
 - Produces: `Node::air(int co2ppm, AirLevel level)`
 
-- [ ] **Step 1:** Build an empty endpoint with `endpoint::air_quality_sensor::create` and `cluster::carbon_dioxide_concentration_measurement::create`, with the numeric measurement feature in ppm. Both are in the 3.3.12 headers. If it does not link or pair, stop, record it in ADR-013, and leave the module detected but not reported.
-- [ ] **Step 2:** Read the SCD41 in its low-power mode, one reading every 30 s, checking each CRC (polynomial 31, start FF).
-- [ ] **Step 3:** Create the endpoint as a class based on `MatterEndPoint`, and add `Ep::Air`.
+- [x] **Step 1:** Build an empty endpoint with `endpoint::air_quality_sensor::create` and `cluster::carbon_dioxide_concentration_measurement::create`, with the numeric measurement feature in ppm. Both are in the 3.3.12 headers. If it does not link or pair, stop, record it in ADR-013, and leave the module detected but not reported.
+- [x] **Step 2:** Read the SCD41 in its low-power mode, one reading every 30 s, checking each CRC (polynomial 31, start FF).
+- [x] **Step 3:** Create the endpoint as a class based on `MatterEndPoint`, and add `Ep::Air`.
 - [ ] **Step 4 (parts needed):** Run `rescan`, restart and pair. Expected: outdoors or at an open window 400 to 500 ppm, and Home Assistant shows the same value.
 - [ ] **Step 5:** Measure the 3V3 pin while the SCD41 measures and Matter is busy. Expected: never below 3.1 V.
 - [ ] **Step 6:** Commit: `CO2 over Matter`
+
+### Task 9a: Web page and API (added 2026-12-28, ADR-015)
+
+**Files:** Create `src/net.{h,cpp}`, `src/wifi_logic.h`, `src/button_logic.h`, `web/index.html`, `tools/embed_page.py`, `test/fake_unit.py`, and their tests
+
+- [x] **Step 1:** Test first: the button's two holds, the limits of the Wi-Fi details, the login check, and when the unit makes its own Wi-Fi.
+- [x] **Step 2:** Implement the Wi-Fi mode, the API and the page, sharing the command code with USB.
+- [x] **Step 3:** Try the page against `test/fake_unit.py` and a simulated serial port, on a computer and at phone size.
+- [x] **Step 4:** Run `pio run`. Expected: SUCCESS, below 3145728 bytes.
+- [ ] **Step 5 (parts needed):** Connect with the page over USB. Expected: live values, and a changed setting survives a restart.
+- [ ] **Step 6:** Hold the button for 5 s. Expected: the light blinks, and the unit's own Wi-Fi appears. Join it, open the page and enter the home Wi-Fi.
+- [ ] **Step 7:** Restart. Expected: the page opens at its `.local` name, and a wrong password gives 401.
+- [ ] **Step 8:** Switch the home Wi-Fi off for 2 minutes and on again. Expected: the unit's own Wi-Fi appears, then goes away.
+- [ ] **Step 9:** Load the page on a phone while `watch on` runs over USB. Expected: no gap over 0.5 s between readings.
+- [ ] **Step 10:** Hold the button for 10 s in each mode. Expected: only the network details are cleared.
 
 ### Task 10: Breadboard acceptance
 

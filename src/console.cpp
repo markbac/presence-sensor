@@ -47,8 +47,17 @@ void sendReading() {
   send(doc);
 }
 
+// Only over USB: whoever holds the unit may see the password.
+void sendPassword() {
+  JsonDocument doc;
+  doc["ok"] = true;
+  doc["web_password"] = Unit::access().webPassword;
+  send(doc);
+}
+
 void run(const std::string &line) {
   Command c = splitCommand(line);
+  if (c.verb == "password") return sendPassword();
   if (c.verb != "watch") return Commands::run(line, send);
   if (c.key != "on" && c.key != "off") return Commands::refuse(send, "value", "Send watch on or watch off");
   watching = c.key == "on";

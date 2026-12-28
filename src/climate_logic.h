@@ -3,6 +3,7 @@
 #pragma once
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <cstdint>
 
 struct Climate {
@@ -58,4 +59,16 @@ inline AirLevel airLevel(uint16_t co2ppm) {
   if (co2ppm < 1400) return AirLevel::Moderate;
   if (co2ppm < 2000) return AirLevel::Poor;
   return AirLevel::VeryPoor;
+}
+
+// Light is judged in proportion: 10 %, and at least 1 lux.
+inline bool luxWorthSending(float last, float now) {
+  return worthSending(last, now, std::isnan(last) ? 1.0f : std::max(1.0f, last * 0.1f));
+}
+
+// CO2 in ppm, where -1 means never read: 50 ppm, or a new level.
+inline bool co2WorthSending(int last, int now) {
+  if (now < 0) return false;
+  return last < 0 || std::abs(now - last) >= 50 ||
+         airLevel(static_cast<uint16_t>(last)) != airLevel(static_cast<uint16_t>(now));
 }

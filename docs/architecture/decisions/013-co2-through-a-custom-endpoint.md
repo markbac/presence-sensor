@@ -29,6 +29,6 @@ CO2 gives a clear action: open a window. The others are vague or bulky for these
 
 ## Consequences
 
-- The functions are in the installed library headers, but nobody has run them on this board yet.
+- The endpoint compiles and links with the installed library. It has not run on a board yet, so this decision stays proposed.
 - This is the last firmware task, so a problem with it does not hold up presence.
 - A VOC module could still use a free I2C socket later.

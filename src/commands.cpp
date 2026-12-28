@@ -5,6 +5,8 @@
 #include <cmath>
 
 #include "line_reader.h"
+#include "matter_node.h"
+#include "net.h"
 #include "unit.h"
 
 namespace {
@@ -40,7 +42,8 @@ void help(const Reply &reply) {
   doc["ok"] = true;
   JsonArray commands = doc["commands"].to<JsonArray>();
   for (const char *command : {"help", "status", "get", "get <key>", "set <key> <value>", "defaults", "learn close",
-                              "learn temp <c>", "rescan", "watch on", "watch off", "restart"})
+                              "learn temp <c>", "rescan", "watch on", "watch off", "pair", "unpair confirm", "password",
+                              "restart"})
     commands.add(command);
   reply(doc);
 }
@@ -52,30 +55,64 @@ void get(const std::string &key, const Reply &reply) {
   if (key.empty()) {
     JsonObject all = doc["settings"].to<JsonObject>();
     for (const std::string &each : settingKeys()) putSetting(all[each].to<JsonVariant>(), each);
+    all["wifi_ssid"] = Unit::access().ssid;
   } else if (getSetting(Unit::settings(), key, value)) {
     doc["key"] = key;
     putSetting(doc["value"].to<JsonVariant>(), key);
+  } else if (key == "wifi_ssid") {
+    doc["key"] = key;
+    doc["value"] = Unit::access().ssid;
   } else {
     return refuse(reply, "key", "Unknown setting: " + key);
   }
   reply(doc);
 }
 
+// Changes are made to copies, and used only when every one of them is good.
+struct Changes {
+  Settings settings = Unit::settings();
+  Access access = Unit::access();
+  bool settingsChanged = false, accessChanged = false, restart = false;
+
+  bool add(const std::string &key, const std::string &value, const Reply &reply) {
+    bool isAccess = isAccessKey(key);
+    SetResult result = isAccess ? setAccess(access, key, value) : setSetting(settings, key, value);
+    if (!result.ok) {
+      refuse(reply, result.error, result.message);
+      return false;
+    }
+    (isAccess ? accessChanged : settingsChanged) = true;
+    restart |= result.restart;
+    return true;
+  }
+
+  bool apply(const Reply &reply) {
+    Access before = Unit::access();
+    if (!accessChanged || Unit::applyAccess(access)) {
+      if (!settingsChanged || Unit::apply(settings)) return true;
+      if (accessChanged) Unit::applyAccess(before);
+    }
+    refuse(reply, "save", "The settings could not be stored");
+    return false;
+  }
+};
+
 void set(const std::string &key, const std::string &value, const Reply &reply) {
-  Settings changed = Unit::settings();
-  SetResult result = setSetting(changed, key, value);
-  if (!result.ok) return refuse(reply, result.error, result.message);
-  if (!Unit::apply(changed)) return refuse(reply, "save", "The setting could not be stored");
+  Changes changes;
+  if (!changes.add(key, value, reply) || !changes.apply(reply)) return;
   JsonDocument doc;
   doc["ok"] = true;
   doc["key"] = key;
-  putSetting(doc["value"].to<JsonVariant>(), key);
-  doc["restart"] = result.restart;
+  if (key == "wifi_ssid") doc["value"] = value;
+  else if (!isAccessKey(key)) putSetting(doc["value"].to<JsonVariant>(), key);  // a password is never sent back
+  doc["restart"] = changes.restart;
   reply(doc);
 }
 
 void defaults(const Reply &reply) {
-  if (Unit::apply(Settings())) replyOk(reply, true);
+  Settings fresh;
+  fresh.network = Unit::settings().network;  // or the page that sent this would lose the unit
+  if (Unit::apply(fresh)) replyOk(reply, true);
   else refuse(reply, "save", "The settings could not be stored");
 }
 
@@ -108,6 +145,30 @@ void rescan(const Reply &reply) {
   else refuse(reply, "modules", "The LD2412 and SHT41 must both answer. The saved list was kept");
 }
 
+bool matterRuns(const Reply &reply) {
+  if (Node::running()) return true;
+  if (Unit::settings().network != "thread") refuse(reply, "network", "Matter runs only when network is thread");
+  else refuse(reply, "modules", "Matter starts when the LD2412 and SHT41 have both answered");
+  return false;
+}
+
+void pair(const Reply &reply) {
+  if (!matterRuns(reply)) return;
+  JsonDocument doc;
+  doc["ok"] = true;
+  doc["paired"] = Node::paired();
+  if (!Node::paired()) doc["code"] = Node::code();
+  reply(doc);
+}
+
+void unpair(const std::string &confirmation, const Reply &reply) {
+  if (!matterRuns(reply)) return;
+  if (confirmation != "confirm") return refuse(reply, "value", "Send unpair confirm to clear the pairing");
+  replyOk(reply, true);
+  delay(200);
+  Node::unpair();
+}
+
 void restart(const Reply &reply) {
   replyOk(reply, true);
   delay(200);  // time for the reply to leave
@@ -122,6 +183,17 @@ void Commands::refuse(const Reply &reply, const char *error, const std::string &
   doc["error"] = error;
   doc["message"] = message;
   reply(doc);
+}
+
+void Commands::change(JsonObjectConst asked, const Reply &reply) {
+  Changes changes;
+  for (JsonPairConst each : asked) {
+    if (each.value().is<JsonObjectConst>() || each.value().is<JsonArrayConst>() || each.value().isNull())
+      return refuse(reply, "value", std::string(each.key().c_str()) + " must be text or a number");
+    std::string value = each.value().is<bool>() ? (each.value().as<bool>() ? "1" : "0") : each.value().as<std::string>();
+    if (!changes.add(each.key().c_str(), value, reply)) return;
+  }
+  if (changes.apply(reply)) replyOk(reply, changes.restart);
 }
 
 void Commands::status(JsonDocument &doc) {
@@ -146,6 +218,15 @@ void Commands::status(JsonDocument &doc) {
   for (const std::string &name : moduleNames(s.modules)) modules.add(name);
   JsonArray faults = doc["faults"].to<JsonArray>();
   for (const std::string &fault : s.faults) faults.add(fault);
+  doc["network"] = Unit::settings().network;
+  doc["paired"] = Node::paired();
+  Net::State net = Net::state();
+  doc["online"] = Node::online() || net.connected;
+  if (Unit::settings().network == "wifi") {
+    doc["address"] = net.address;
+    doc["ip"] = net.ip;
+    doc["own_wifi"] = net.ownWifi;
+  }
 }
 
 void Commands::run(const std::string &line, Reply reply) {
@@ -161,6 +242,8 @@ void Commands::run(const std::string &line, Reply reply) {
   else if (c.verb == "learn" && c.key == "close") learnClose(reply);
   else if (c.verb == "learn" && c.key == "temp") learnTemp(c.value, reply);
   else if (c.verb == "rescan") rescan(reply);
+  else if (c.verb == "pair") pair(reply);
+  else if (c.verb == "unpair") unpair(c.key, reply);
   else if (c.verb == "restart") restart(reply);
   else refuse(reply, "command", "Unknown command. Send help for the list");
 }

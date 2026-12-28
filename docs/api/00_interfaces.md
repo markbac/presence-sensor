@@ -1,6 +1,6 @@
 ---
 title: Presence sensor interfaces
-subtitle: Matter, serial console and radar messages
+subtitle: Matter, serial console, web API and radar messages
 author: Mark Bacon
 version: "0.1"
 status: Draft
@@ -11,17 +11,20 @@ keywords: [Matter, serial, LD2412, LD2450, interface]
 
 # Interfaces
 
-The sensor has no web page or network interface of its own. It has four interfaces:
+The sensor has five interfaces. Matter is used in Thread mode, and the web page and API in Wi-Fi mode (ADR-015):
 
 ```mermaid title="Interfaces"
 flowchart LR
   ha["Home Assistant"] <-->|1. Matter over Thread| fw["Sensor firmware"]
   pc["Laptop"] <-->|2. Serial console, USB| fw
-  fw <-->|3. LD2412 messages| r1["LD2412"]
-  r2["LD2450"] -->|4. LD2450 messages| fw
+  web["Browser or script"] <-->|3. Web page and API, Wi-Fi| fw
+  fw <-->|4. LD2412 messages| r1["LD2412"]
+  r2["LD2450"] -->|5. LD2450 messages| fw
 ```
 
 # Matter
+
+Matter runs only when `network` is `thread`.
 
 ## Endpoints
 
@@ -54,7 +57,7 @@ The air quality level comes from CO2 alone: good below 800 ppm, fair below 1000,
 
 ## Pairing
 
-A new unit advertises over Bluetooth until it is paired. The `pair` command shows the code. Every unit uses the test code of the library, so power up and pair one new unit at a time. Holding the reset button for 10 seconds clears the pairing and restarts.
+A new unit advertises over Bluetooth until it is paired. The `pair` command shows the code. Every unit uses the test code of the library, so power up and pair one new unit at a time. Holding the button for 10 seconds clears the pairing and restarts.
 
 # Serial console
 
@@ -67,13 +70,14 @@ USB serial, 115200 baud. A command is one line of text ending in a newline, up t
 | `get` | Shows every setting | No |
 | `get <key>` | Shows one setting | No |
 | `set <key> <value>` | Checks and saves one setting | See the settings table |
-| `defaults` | Restores every setting. Keeps the pairing | Yes |
+| `defaults` | Restores every setting except `network`. Keeps the pairing and the Wi-Fi details | Yes |
 | `learn close` | Measures the seat for 10 s and sets `close_cm` | No |
 | `learn temp <c>` | Sets `heat_factor` from a trusted thermometer reading | No |
 | `rescan` | Finds modules again and saves the list | Yes |
 | `watch on`, `watch off` | Sends each radar reading, at most 5 a second | No |
 | `pair` | Shows the pairing code, or that the unit is paired | No |
 | `unpair confirm` | Clears the pairing | Restarts itself |
+| `password` | Shows the password of the web page. Only over USB | No |
 | `restart` | Restarts the unit | Restarts itself |
 
 ## Replies
@@ -99,6 +103,7 @@ The first line answers `set`, the second `get close_cm`, and the third `get`, wh
 | `busy` | A learn is already running |
 | `spread` | The learn readings varied too much, or there were fewer than 20 |
 | `radar` | The LD2412 is not answering |
+| `network` | Matter commands were sent in Wi-Fi mode |
 | `modules` | `rescan` did not find both the LD2412 and the SHT41. The saved list is kept |
 | `warmup` | `learn temp` was sent before the unit had run for 2 hours, or the chip is not warm enough |
 
@@ -111,6 +116,12 @@ The first line answers `set`, the second `get close_cm`, and the third `get`, wh
  "temp_raw_c":22.1,"humidity_raw":43.3,"chip_c":44.0,
  "modules":["ld2412","sht41","bh1750"],"faults":[],
  "network":"thread","paired":true,"online":true}
+```
+
+In Wi-Fi mode, `online` means that the unit is on the home network, and three values are added:
+
+```json
+ "address":"presence-ab0c","ip":"192.0.2.10","own_wifi":false
 ```
 
 It is sent as one line. A value that has never been read is `null`.
@@ -128,7 +139,7 @@ A fault is the name of a module that should answer but does not, or one of these
 | Key | Default | Limits | Restart | Meaning |
 |---|---|---|---|---|
 | `name` | `presence` | 1 to 31 letters, digits, `-` | Yes | Name shown in Home Assistant |
-| `network` | `thread` | `thread`, `wifi` | Yes | Matter network. Pair again after a change |
+| `network` | `thread` | `thread`, `wifi` | Yes | Thread with Matter, or Wi-Fi with the web page and API |
 | `room_hold_s` | 30 | 5 to 600 | No | Time until the room is empty |
 | `close_enabled` | 0 | 0, 1 | Yes | Adds the close endpoint |
 | `close_cm` | 100 | 30 to 300 | No | Distance that counts as close |
@@ -145,6 +156,81 @@ A fault is the name of a module that should answer but does not, or one of these
 | `temp_offset_c` | 0.0 | -10.0 to 10.0 | No | Added after the heat correction |
 
 The two thresholds are starting points, to be tuned on the breadboard.
+
+Three more keys hold the Wi-Fi details. They need a restart. `get` shows only `wifi_ssid`, and no command shows the home Wi-Fi password.
+
+| Key | Limits | Meaning |
+|---|---|---|
+| `wifi_ssid` | Up to 32 characters | Home Wi-Fi name. Empty: the unit makes its own Wi-Fi |
+| `wifi_password` | 8 to 63 plain characters, or empty | Home Wi-Fi password |
+| `web_password` | 10 to 63 plain characters | Password of the page, the API and the unit's own Wi-Fi |
+
+# Web page and API
+
+They run only when `network` is `wifi`.
+
+## Reach the unit
+
+1. Send `password` over USB, or choose "Show the page password" on the USB page. Note it on the unit's label.
+2. Change to Wi-Fi mode, with the button or the `network` setting.
+3. On a phone, join the Wi-Fi named after the unit, such as `presence-ab0c`, with that password.
+4. Open `http://192.168.4.1`. Log in with any user name and the same password.
+5. Enter the home Wi-Fi details, save, and restart. The page is then at `http://presence-ab0c.local`, with the unit's own name.
+
+## Requests
+
+Every request needs the password, as HTTP Basic authentication with any user name. Replies are the same JSON as over USB.
+
+| Request | Does |
+|---|---|
+| `GET /` | The web page |
+| `GET /api/status` | The `status` reply |
+| `GET /api/settings` | The `get` reply |
+| `POST /api/settings` | Changes the settings in the body. If one is refused, none change |
+| `POST /api/command` | Runs one command from the table above, except `watch` and `password` |
+| `GET /api/result` | The reply of the last command that answered 202 |
+
+A POST needs `Content-Type: application/json`, and a body of at most 1024 bytes:
+
+```bash
+curl -u admin http://presence-ab0c.local/api/status
+curl -u admin -H "Content-Type: application/json" \
+  -d '{"close_cm":120,"room_hold_s":60}' http://presence-ab0c.local/api/settings
+curl -u admin -H "Content-Type: application/json" \
+  -d '{"command":"learn close"}' http://presence-ab0c.local/api/command
+```
+
+| Status | Meaning |
+|---|---|
+| 200 | Done |
+| 202 | Still running. Read `/api/result` until it no longer says `"pending":true` |
+| 400 | Refused. `error` and `message` say why |
+| 401 | The password is missing or wrong |
+| 409 | A learn is already running |
+| 413, 415 | The body is too long or empty, or is not JSON |
+| 500 | The setting could not be stored |
+| 503 | Too many requests at once |
+
+## Home Assistant in Wi-Fi mode
+
+Home Assistant can read the API with its RESTful integration. It asks every few seconds, so a light reacts later than over Matter.
+
+```yaml
+rest:
+  - resource: http://presence-ab0c.local/api/status
+    username: admin
+    password: !secret presence_password
+    scan_interval: 2
+    binary_sensor:
+      - name: Office occupancy
+        device_class: occupancy
+        value_template: "{{ value_json.room }}"
+    sensor:
+      - name: Office temperature
+        device_class: temperature
+        unit_of_measurement: "°C"
+        value_template: "{{ value_json.temp_c }}"
+```
 
 # LD2412 messages
 

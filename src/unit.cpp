@@ -2,18 +2,27 @@
 
 #include <Arduino.h>
 
+#include <cmath>
+
+#include "button_logic.h"
+#include "matter_node.h"
+#include "net.h"
 #include "radar.h"
 #include "radar_setup.h"
 #include "store.h"
 
 namespace {
 
+constexpr uint8_t kButtonPin = D8;  // to GND
+constexpr uint32_t kFirstValuesMs = 3000;
 constexpr uint32_t kProbeMs = 2000, kProbeAgainMs = 5000, kLearnMs = 10000;
 constexpr float kMuchHeatC = 3.0f;
 
 Settings live;
+Access wifi;
 ModulePlan plan{};
-uint32_t probeAtMs = 0;
+uint32_t probeAtMs = 0, sensorsStartedMs = 0;
+HoldButton button;
 
 RoomPresence roomLogic;
 ClosePresence closeLogic;
@@ -34,6 +43,50 @@ uint8_t findModules() {
 
 void start() {
   Climates::begin(plan.list);
+  sensorsStartedMs = millis();
+}
+
+bool matterWanted() { return live.network == "thread"; }
+
+// Matter starts after the first temperature reading, so that nobody is told it is 0 degrees after a power cut.
+void pollMatter() {
+  if (!matterWanted() || !plan.ready) return;
+  Climates::Values v = Climates::values(live);
+  if (!Node::running()) {
+    if (std::isnan(v.tempC) && millis() - sensorsStartedMs < kFirstValuesMs) return;
+    Node::begin(live, endpointsFor(plan.list, live.close_enabled));
+  }
+  Node::room(room);
+  Node::close(isClose);
+  Node::climate(v.tempC, v.humidity);
+  Node::light(v.lux);
+  Node::air(v.co2);
+}
+
+void switchMode() {
+  Settings changed = live;
+  changed.network = matterWanted() ? "wifi" : "thread";
+  if (!Store::save(changed)) return;
+  Serial.printf("# button: network is now %s\n", changed.network.c_str());
+  delay(100);
+  ESP.restart();
+}
+
+// In thread mode this clears the Matter pairing, and in wifi mode the Wi-Fi details. The settings stay.
+void clearNetwork() {
+  Serial.println("# button: network details cleared");
+  if (Node::running()) return Node::unpair();
+  if (matterWanted() || !Store::clearAccess()) return;
+  delay(500);  // long enough to see the steady light
+  ESP.restart();
+}
+
+void pollButton() {
+  uint32_t now = millis();
+  HoldButton::Press press = button.update(digitalRead(kButtonPin) == LOW, now);
+  digitalWrite(LED_BUILTIN, button.light(now) ? LOW : HIGH);  // the light is on when the pin is low
+  if (press == HoldButton::Press::SwitchMode) switchMode();
+  if (press == HoldButton::Press::Clear) clearNetwork();
 }
 
 // A new unit keeps looking until the required modules answer, so a cable can be fitted while it runs.
@@ -64,6 +117,11 @@ void pollLearn() {
 
 void Unit::begin() {
   live = Store::load();
+  wifi = Store::access();
+  pinMode(kButtonPin, INPUT_PULLUP);
+  digitalWrite(LED_BUILTIN, HIGH);
+  pinMode(LED_BUILTIN, OUTPUT);
+  if (!matterWanted()) Net::begin(live, wifi);
   Radar::begin(live);
   uint8_t saved = Store::modules();
   probeAtMs = millis() + kProbeMs;  // time for the radar to send something
@@ -85,6 +143,9 @@ void Unit::poll() {
   pollModules();
   Climates::poll();
   pollLearn();
+  pollMatter();
+  pollButton();
+  Net::poll();
 }
 
 Unit::State Unit::state() {
@@ -108,6 +169,17 @@ bool Unit::apply(const Settings &changed) {
   bool radarChanged = radarSetup(live, true) != radarSetup(changed, true);
   live = changed;
   if (radarChanged) Radar::configure(live);
+  return true;
+}
+
+const Access &Unit::access() { return wifi; }
+
+bool Unit::applyAccess(const Access &changed) {
+  if (!Store::saveAccess(changed)) {
+    Store::saveAccess(wifi);
+    return false;
+  }
+  wifi = changed;
   return true;
 }
 

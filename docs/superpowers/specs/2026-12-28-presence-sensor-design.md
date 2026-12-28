@@ -116,7 +116,7 @@ outline of both radars. Published sources disagree. Reported sizes are 28 x 11 m
   SCD41 sits apart from the SHT41 because it also warms slightly.
 - Large only: BH1750 behind a small clear window on the front, and an open 8 mm
   hole for the laser sensor, closed with a plug when unused.
-- USB-C leaves at the side of the upper bay. Reset button through a pinhole.
+- USB-C leaves at the side of the upper bay. Mode button with a flush cap in the side of the case.
 - Dressing table: facing the seat with the room beyond, with the front kept
   clear of bottles and metal objects. Office: table or wall.
 - Face away from the fan where possible.
@@ -145,7 +145,8 @@ added only on a `rescan` command, after which the unit may need re-pairing.
   because the person at the mirror counts.
 
 **Settings** (sensitivity, ignored distances for fans, times, close distance, temperature
-offset, Thread/Wi-Fi) are changed over USB and survive restarts. The radar's
+offset, Thread/Wi-Fi) are changed over USB, or on the web page in Wi-Fi mode, and
+survive restarts. The radar's
 own Bluetooth is turned off after set-up.
 
 **Antenna:** at start-up, drive GPIO3 low and GPIO14 low to select the XIAO's
@@ -153,7 +154,7 @@ built-in antenna. Left undriven, users report weak, dropping connections.
 
 **Processor speed:** run the processor at 80 MHz if Matter stays reliable at that speed.
 
-**Button:** hold 10 s to clear Matter pairing.
+**Button:** hold 3 to 10 s to change between Thread and Wi-Fi mode, 10 s to clear the network details (ADR-015).
 
 **CO2 is optional.** An SCD41 can be fitted in the large case. The Arduino Matter
 library has no CO2 sensor, so it needs a custom endpoint, built last. No VOC sensor.
