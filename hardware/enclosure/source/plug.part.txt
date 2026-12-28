@@ -1,0 +1,26 @@
+partdown 3
+part "Laser hole plug" {
+  material "PETG"
+  color "#c8734d"
+  made by print(walls: 2, infill: 40, layer: 0.12 mm)
+  // Push in from the front when no laser is fitted
+  sketch head_plan on xy { head = circle(d: 11 mm) }
+  head = extrude(head_plan, 1.2 mm)
+  head_edge = chamfer(edges(head.top, head.sides), 0.4 mm)
+  // why: split legs spring in, because a solid peg would be too tight or too loose
+  sketch leg_plan on xy {
+    ring = circle(d: 7.6 mm) - circle(d: 5.2 mm)
+    legs = ring - rect(12 mm, 1.6 mm) - rect(1.6 mm, 12 mm)
+  }
+  leg = extrude(leg_plan, 5 mm, down: true)
+  // A low bead behind the front holds it
+  sketch bead_plan on xz { bead = polygon([[3.4 mm, -2.5 mm], [3.8 mm, -2.5 mm], [4.2 mm, -3.1 mm], [3.7 mm, -4.4 mm], [3.4 mm, -4.4 mm]]) }
+  bead = revolve(bead_plan, axis: y)
+  sketch slit_plan on xy(-2.4 mm) {
+    slit_a = rect(12 mm, 1.6 mm)
+    slit_b = rect(1.6 mm, 12 mm)
+  }
+  bead_slits = cut(slit_plan, depth: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(head.top, at: [0, 0])
+}

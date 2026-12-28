@@ -1,0 +1,101 @@
+partdown 3
+part "Large case cover" {
+  material "PETG"
+  color "#f1eee6"
+  // why: solid, because hollow infill would disturb the radar
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param extra = 4 mm in 0..8 mm "Extra width (large: 4)"
+  param strip = 15 mm in 0..30 mm "Height of the module strip (large: 15)"
+  param board_w = 55 mm in 50..65 mm "Circuit board width"
+  param board_h = 42 mm in 38..50 mm "Circuit board height"
+  param board_t = 1.6 mm in 0.8..2 mm "Circuit board thickness"
+  // why: the radar makers ask for about 6.2 mm of air, and a cover no thicker than an eighth of a wavelength
+  param clear = 14.7 mm in 12..18 mm "Board to the radar window"
+  param window_t = 0.8 mm in 0.6..1 mm "Radar window thickness"
+  param front = 2.4 mm in 2..4 mm "Front thickness around it"
+  param behind = 16.9 mm in 14..22 mm "Room behind the board"
+  param wall = 2 mm in 1.6..3 mm "Other walls"
+  param bay = 16 mm in 14..24 mm "Height of the sensor bay"
+  param gap_l = 2 mm in 1..3 mm "Board to wall, USB side"
+  param gap_r = 3.2 mm in 2.5..5 mm "Board to wall, button side"
+  param gap_b = 6 mm in 4..12 mm "Room for the plugs under the board"
+  let gap = 2 mm
+  let divider = 4.4 mm
+  let wide = board_w + gap_l + gap_r + extra + 2 * wall
+  let high = board_h + gap + gap_b + divider + bay + strip + 2 * wall
+  let y_board = window_t + clear
+  let y_back = y_board + board_t
+  let deep = y_back + behind + wall
+  // The board's top left corner, as seen from the front
+  let bx = -wide / 2 + wall + gap_l
+  let bz = high - wall - gap
+  let div_z = wall + bay
+
+  // The front is flat and plain outside
+  sketch plate_plan on xz(-front) { outer = rect(wide, high, center: [0, high / 2], corner: 7 mm) }
+  plate = extrude(plate_plan, front)
+  front_edge = chamfer(edges(plate.front, plate.sides), 0.8 mm)
+  // why: the radars look through this thin, even area. Put no rib, texture, text or screw in it
+  sketch window_area on xz(-window_t) { area = rect(board_w + 1.4 mm + extra, board_h - 2.6 mm, center: [bx + board_w / 2 + 0.3 mm + extra / 2, bz - 19.3 mm], corner: 3 mm) }
+  radar_window = cut(window_area, depth: front)
+
+  // A lip locates the cover in the body
+  sketch lip_plan on xz(-front - 3 mm) {
+    ring_out = rect(wide - 2 * wall - 0.4 mm, high - 2 * wall - 0.4 mm, center: [0, high / 2], corner: 4.8 mm)
+    ring_in = rect(wide - 2 * wall - 2.8 mm, high - 2 * wall - 2.8 mm, center: [0, high / 2], corner: 3.6 mm)
+    divider_room = rect(wide, divider + 1 mm + strip * 1.35, center: [0, div_z + divider / 2 + strip * 0.675])
+    lip = ring_out - ring_in - divider_room
+  }
+  locating_lip = extrude(lip_plan, 3 mm)
+  // Two tongues hook under the body's roof
+  let lip_top = high - wall - 0.2 mm
+  sketch tongue_plan on yz(-24 mm) { tongue = polygon([[3.4 mm, lip_top - 0.6 mm], [3.4 mm, lip_top], [4.4 mm, lip_top + 1 mm], [5.4 mm, lip_top + 1 mm], [5.4 mm, lip_top - 0.6 mm]]) }
+  tongue_left = extrude(tongue_plan, 10 mm)
+  tongue_right = mirror(tongue_left, across: yz)
+
+  // One screw from the back holds the bottom
+  sketch foot_boss_plan on xz(-y_back) { foot_boss = circle(d: 6.4 mm, center: [0, 7 mm]) }
+  foot_boss = extrude(foot_boss_plan, y_back - front)
+  frame boss_top = place(origin: [0, y_back, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // why: 2.1 mm lets an M2.5 screw cut its own thread
+  pilot = hole(boss_top, at: [0, 0, 7 mm], d: 2.1 mm, depth: 9 mm)
+
+  // Room air for the temperature sensor
+  sketch grille_plan on xz(-front - 0.5 mm) { slots = repeat(slot(from: [0, 6 mm], to: [0, 14 mm], width: 2 mm), at: [[8 mm, 0], [12 mm, 0], [16 mm, 0], [20 mm, 0], [24 mm, 0], [-8 mm, 0], [-12 mm, 0], [-16 mm, 0], [-20 mm, 0], [-24 mm, 0]]) }
+  grille = cut(grille_plan)
+
+  // rough: typical STEMMA QT breakouts, holes 20.3 x 12.7 mm apart. Check on the real modules
+  param hole_x = 20.3 mm in 12..22 mm "Breakout holes, across"
+  param hole_z = 12.7 mm in 8..16 mm "Breakout holes, up"
+  param module_x = 18.9 mm in 14..20 mm "Middle of each module from the centre"
+  let module_z = bz - 53 mm
+
+  // Posts for the light and laser breakouts, which face the front
+  sketch stand_plan on xz(-front - 4 mm) {
+    light_stands = repeat(circle(d: 5 mm), at: grid(center: [-module_x, module_z], count: [2, 2], step: [hole_x, hole_z]))
+    laser_stands = repeat(circle(d: 5 mm), at: grid(center: [module_x, module_z], count: [2, 2], step: [hole_x, hole_z]))
+  }
+  stand = extrude(stand_plan, 4 mm)
+  frame stand_top = place(origin: [0, front + 4 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  stand_pilots = hole(stand_top, at: [[-module_x - hole_x / 2, 0, module_z + hole_z / 2], [-module_x + hole_x / 2, 0, module_z - hole_z / 2], [module_x - hole_x / 2, 0, module_z + hole_z / 2], [module_x + hole_x / 2, 0, module_z - hole_z / 2]], d: 2.1 mm, depth: 5 mm)
+
+  // The clear window sits in a step on the inside
+  sketch light_plan on xz(-front - 0.5 mm) { opening = circle(d: 10 mm, center: [-module_x, module_z]) }
+  light_opening = cut(light_plan)
+  sketch step_plan on xz(-front + 1.1 mm) { step = circle(d: 14 mm, center: [-module_x, module_z]) }
+  light_step = cut(step_plan, depth: 3 mm)
+  // The laser looks out here. A plug closes it when there is no laser
+  sketch laser_plan on xz(-front - 0.5 mm) { opening = circle(d: 8 mm, center: [module_x, module_z]) }
+  laser_opening = cut(laser_plan)
+
+  frame window_seat = place(origin: [-module_x, front - 1.1 mm, module_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame laser_seat = place(origin: [module_x, 0, module_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame light_module = place(origin: [-module_x, front + 4 mm, module_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame light_screw_a = place(origin: [-module_x - hole_x / 2, front + 5.6 mm, module_z + hole_z / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame light_screw_b = place(origin: [-module_x + hole_x / 2, front + 5.6 mm, module_z - hole_z / 2], z: [0, 1, 0], x: [1, 0, 0])
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 0])
+}

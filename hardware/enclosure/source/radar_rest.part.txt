@@ -1,0 +1,17 @@
+partdown 3
+part "LD2450 rest" {
+  material "PETG"
+  color "#c9c2b2"
+  made by print(walls: 3, infill: 40)
+  // The optional LD2450 hangs on a header at one end. This holds up the other, under the board's top right screw
+  param rest_h = 6.2 mm in 4..8 mm "Height (0.3 mm of foam tape goes on top)"
+  sketch foot_plan on xz {
+    ring = circle(d: 6 mm, center: [52 mm, -3 mm]) + rect(8 mm, 4 mm, center: [48 mm, -3 mm])
+    foot = ring - circle(d: 2.8 mm, center: [52 mm, -3 mm])
+  }
+  foot = extrude(foot_plan, 1.6 mm)
+  sketch rest_plan on xz { rest = rect(4 mm, 9 mm, center: [46 mm, -7.5 mm], corner: 1 mm) }
+  rest = extrude(rest_plan, rest_h)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(foot.back, at: [0, 0])
+}

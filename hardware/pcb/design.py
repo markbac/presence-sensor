@@ -88,6 +88,34 @@ LABELS = {
     "C4": (21.5, 12.6, 0.8), "C5": (42.6, 33.0, 0.8), "SW1": (47.2, 34.2, 0.8),
 }
 
+# Other words on the board: text, x, y, size, side.
+WORDS = [
+    (f"Presence sensor  rev {REVISION}", 14.2, 38.4, 1.1, "front"),
+    ("github.com/markbac/presence-sensor", 17.4, 40.5, 0.8, "front"),
+    ("ROOM SIDE", 7.6, 24.6, 1.0, "front"), ("sockets down", 7.6, 26.4, 0.8, "front"),
+    ("NEUTRALINO", 19.9, 31.0, 0.9, "front"),
+    ("LD2450, optional", 30, 9.7, 1.0, "front"), ("5 V", 30, 11.5, 0.8, "front"), ("module lies this way >", 27.0, 5.6, 0.8, "front"),
+    ("LD2412", 39.5, 23.5, 1.0, "front"), ("5 V", 39.5, 25.2, 0.8, "front"),
+    ("Room:", 30.0, 32.9, 0.8, "front"),
+    ("XIAO ESP32-C6", 8.5, 24.5, 1.0, "back"), ("USB >", 3.0, 27.2, 0.9, "back"),
+    ("HOLD BUTTON", 43.6, 27.2, 0.8, "back"), ("3 s mode", 45.0, 28.6, 0.8, "back"), ("10 s clear", 45.0, 30.0, 0.8, "back"),
+    ("SPARE I2C", 40.8, 1.3, 0.8, "back"), ("C  D  3V  G", 40.8, 5.8, 0.8, "back"),
+    ("I2C SENSORS 3.3 V", 25.6, 33.0, 0.8, "back"), ("G 3V D C", 35.5, 34.2, 0.8, "back"),
+    ("TEST PADS", 31.0, 7.4, 0.8, "back"),
+    ("100uF", 38.4, 20.1, 0.8, "back"), ("100nF", 38.0, 25.0, 0.8, "back"), ("100uF", 22.9, 5.5, 0.8, "back"),
+    ("100nF", 22.4, 14.0, 0.8, "back"), ("22uF", 43.6, 31.6, 0.8, "back"),
+]
+# Pin names beside the pads: part, pins, how far right and down, side. Radar RX and TX are the radar's own.
+PIN_NAMES = [
+    ("J1", range(1, 4), 2.6, 0, "front"), ("J1", range(4, 8), -2.6, 0, "front"),
+    ("J2", (1, 3, 5, 7), 2.3, 0, "front"), ("J2", (2, 4, 6, 8), -2.0, 0, "front"),
+    ("U1", range(8, 15), 0, 1.7, "front"), ("U1", range(1, 8), 0, 1.7, "front"),
+    ("U1", range(1, 15), 0, 1.9, "back"),
+]
+TEST_PADS = {"SPARE1": "D1", "SPARE2": "D9", "SPARE3": "D10"}  # the others are printed as their net
+ROOM_BOX = (28.0, 34.0, 20.0, 5.0)  # to write on: x, y, width, height
+LOGO = (19.9, 25.6, 8.8)  # middle, width. On the bare patch at the antenna, where no radar covers it
+
 # No copper around the XIAO's antenna, on either side.
 KEEP_OUT = [(15.0, 19.6), (19.4, 19.6), (19.4, 17.0), (24.8, 17.0), (24.8, 35.0), (19.4, 35.0), (19.4, 32.2), (15.0, 32.2)]
 

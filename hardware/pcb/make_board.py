@@ -2,6 +2,7 @@
 import functools
 import itertools
 import json
+import math
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -9,7 +10,8 @@ from pathlib import Path
 import pcbnew
 from pcbnew import B_Cu, F_Cu, FromMM, ToMM, VECTOR2I
 
-from design import (BOARD, CLEARANCE, EDGE, GROUND_TRACK, KEEP_OUT, LABELS, MODULES, NAME, PARTS, PLACES, REVISION, TRACK, TRACK_OTHER, VIA, VIA_DRILL)
+from design import (BOARD, CLEARANCE, EDGE, GROUND_TRACK, KEEP_OUT, LABELS, LOGO, MODULES, NAME, PARTS, PIN_NAMES, PLACES, ROOM_BOX,
+                    TEST_PADS, TRACK, TRACK_OTHER, VIA, VIA_DRILL, WORDS)
 from router import STEP, Grid
 
 HERE = Path(__file__).parent
@@ -328,19 +330,39 @@ def fill(board):
 
 
 def words(board):
-    text(board, f"Presence sensor  rev {REVISION}", 14.5, 40.6)
-    text(board, "LD2450, optional", 30, 9.7)
-    text(board, "LD2412", 39.5, 23.5)
-    text(board, "Room side", 8, 24)
-    text(board, "XIAO ESP32-C6", 8.5, 24.5, pcbnew.B_SilkS, 1.0, True)
-    text(board, "USB", 2.8, 27.2, pcbnew.B_SilkS, 0.9, True)
-    text(board, "3 s mode", 45.0, 28.6, pcbnew.B_SilkS, 0.8, True)
-    text(board, "10 s clear", 45.0, 30.0, pcbnew.B_SilkS, 0.8, True)
-    text(board, "C  D  3V  G", 40.8, 5.8, pcbnew.B_SilkS, 0.8, True)
-    text(board, "G 3V D C", 35.5, 34.2, pcbnew.B_SilkS, 0.8, True)
+    """Everything printed on the board. Pin names come from PARTS, so they always match the wiring."""
+    for words_, x, y, size, side in WORDS:
+        text(board, words_, x, y, pcbnew.B_SilkS if side == "back" else pcbnew.F_SilkS, size, side == "back")
+    for ref, pins, dx, dy, side in PIN_NAMES:
+        for pad in board.FindFootprintByReference(ref).Pads():
+            if int(pad.GetNumber()) in pins:
+                at_ = pad.GetPosition()
+                text(board, PARTS[ref][3][int(pad.GetNumber())][0], ToMM(at_.x) + dx, ToMM(at_.y) + dy,
+                     pcbnew.B_SilkS if side == "back" else pcbnew.F_SilkS, 0.8, side == "back")
     for ref, (x, y, _, _) in PLACES.items():
         if ref.startswith("TP"):
-            text(board, PARTS[ref][1], x, y + 1.7, pcbnew.B_SilkS, 0.8, True)
+            text(board, TEST_PADS.get(PARTS[ref][1], PARTS[ref][1]), x, y + 1.7, pcbnew.B_SilkS, 0.8, True)
+    x, y, w, h = ROOM_BOX
+    line(board, pcbnew.F_SilkS, [(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y)], 0.2)
+    logo(board, *LOGO)
+
+
+def logo(board, x, y, width):
+    """The Neutralino N, from neutralino-light.svg: its 32 x 32 drawing, in one colour."""
+    scale = width / 26.6
+
+    def stroke(points, thick):
+        line(board, pcbnew.F_SilkS, [(x + (a - 16) * scale, y + (b - 16) * scale) for a, b in points], thick * scale)
+
+    def oval(rx, ry, turn, thick):
+        c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        around = [2 * math.pi * i / 72 for i in range(73)]
+        stroke([(16 + rx * math.cos(t) * c - ry * math.sin(t) * s, 16 + rx * math.cos(t) * s + ry * math.sin(t) * c) for t in around], thick)
+
+    stroke([(8.5, 25), (8.5, 7), (13.6, 12.6)], 2.9)
+    stroke([(23.5, 7), (23.5, 25), (18.4, 19.4)], 2.9)
+    oval(3.4, 3.4, 0, 2.6)
+    oval(13.4, 5.0, -24, 1.8)
 
 
 def project():

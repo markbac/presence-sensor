@@ -1,0 +1,18 @@
+partdown 3
+part "Lock collar" {
+  material "PETG"
+  color "#b9b09d"
+  made by print(walls: 4, infill: 40)
+  // Turning it presses the cup's end onto the ball
+  sketch outer_plan on xy { ring = circle(d: 33 mm) - spin(circle(d: 3 mm, center: [17.2 mm, 0]), count: 18) }
+  ring = extrude(outer_plan, 15.3 mm)
+  bore = hole(ring.bottom, at: [0, 0], d: 23.5 mm, depth: 9.3 mm)
+  sketch taper_plan on xz { half = polygon([[0, 9.2 mm], [11.15 mm, 9.2 mm], [9.95 mm, 13.8 mm], [9.95 mm, 16 mm], [0, 16 mm]]) }
+  taper = cut(taper_plan, axis: y)
+  // why: the thread stops short of the taper, so this groove gives the cup's thread room
+  sketch relief_plan on xz { half = polygon([[0, 4.6 mm], [11.75 mm, 4.6 mm], [13.4 mm, 6.35 mm], [13.4 mm, 9.6 mm], [0, 9.6 mm]]) }
+  relief = cut(relief_plan, axis: y)
+  turns = thread(bore.wall, pitch: 3 mm, from: ring.bottom)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.top, at: [0, 0])
+}

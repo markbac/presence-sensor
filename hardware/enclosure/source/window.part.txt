@@ -1,0 +1,12 @@
+partdown 3
+part "Light window" {
+  material "PETG"
+  color "#cfe6ee"
+  made by print(walls: 2, infill: 100)
+  or made by laser, material "Acrylic" (density: 1190 kg/m3)
+  // Clear filament, or 1 mm clear acrylic
+  sketch plan on xy { disc = circle(d: 13.6 mm) }
+  disc = extrude(plan, 1 mm)
+  frame seat = place(disc.bottom, at: [0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

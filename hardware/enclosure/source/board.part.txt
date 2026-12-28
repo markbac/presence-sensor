@@ -1,0 +1,43 @@
+partdown 3
+part "Circuit board, stand-in" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b4f"
+  bought
+  designation "Presence sensor circuit board, fitted"
+  // rough: outlines come from the board layout and the maker's drawings, not from measured parts
+  let t = 1.6 mm
+  // y = 0 is the board's front. x runs right and -z runs down from its top left corner
+  sketch pcb_plan on xz(-t) {
+    pcb = rect(55 mm, 42 mm, center: [27.5 mm, -21 mm], corner: 1 mm) - repeat(circle(d: 2.7 mm), at: [[3 mm, -3 mm], [52 mm, -3 mm], [3 mm, -39 mm], [52 mm, -39 mm]])
+  }
+  pcb = extrude(pcb_plan, t)
+  // LD2412, with its antenna face 8.5 mm in front of the board
+  sketch header_plan on xz { header = rect(2.5 mm, 7.6 mm, center: [26.4 mm, -23 mm]) + rect(2.5 mm, 10.2 mm, center: [52.6 mm, -23 mm]) }
+  header = extrude(header_plan, 7.6 mm)
+  sketch radar_plan on xz(7.5 mm) { ld2412 = rect(28 mm, 11 mm, center: [39.5 mm, -23 mm]) }
+  radar = extrude(radar_plan, 1 mm)
+  sketch sockets_plan on xz(-t - 8.5 mm) { rows = repeat(rect(17.8 mm, 2.5 mm), at: [[10.5 mm, -18.3 mm], [10.5 mm, -33.5 mm]]) }
+  sockets = extrude(sockets_plan, 8.5 mm)
+  sketch xiao_plan on xz(-t - 9.3 mm) { xiao = rect(21 mm, 17.8 mm, center: [10.5 mm, -25.9 mm], corner: 1 mm) }
+  xiao = extrude(xiao_plan, 1 mm)
+  sketch shield_plan on xz(-t - 12.5 mm) { can = rect(9 mm, 11 mm, center: [12 mm, -25.9 mm]) }
+  shield = extrude(shield_plan, 3.4 mm)
+  sketch usb_plan on yz(-1.5 mm) { usb = slot(from: [t + 10.5 mm, -22.9 mm], to: [t + 10.5 mm, -28.9 mm], width: 3.2 mm) }
+  usb = extrude(usb_plan, 7.3 mm)
+  sketch jst_plan on xz(-t - 3 mm) { jst = repeat(rect(6 mm, 5 mm), at: [[10.5 mm, -38.8 mm], [31 mm, -38.8 mm], [40 mm, -38.8 mm]]) }
+  jst = extrude(jst_plan, 3 mm)
+  sketch button_plan on xz(-t - 7 mm) { button = rect(6.6 mm, 7.4 mm, center: [51.6 mm, -32.5 mm]) }
+  button = extrude(button_plan, 7 mm)
+  sketch plunger_plan on yz(54 mm) { plunger = circle(d: 3.4 mm, center: [t + 3.5 mm, -32.5 mm]) }
+  plunger = extrude(plunger_plan, 1.6 mm)
+  sketch pin_plan on xz(-t - 8.6 mm) { pins = rect(10.2 mm, 2.5 mm, center: [40.8 mm, -3.5 mm]) }
+  pins = extrude(pin_plan, 8.6 mm)
+  // why: the tallest capacitors may be 11 mm
+  sketch cap_plan on xz(-t - 11 mm) { cans = repeat(circle(d: 6.3 mm), at: [[16.8 mm, -6.2 mm], [32.3 mm, -20.5 mm]]) }
+  cans = extrude(cap_plan, 11 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame holes = place(origin: [3 mm, 0, -3 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame hole_b = place(origin: [52 mm, 0, -3 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame hole_c = place(origin: [3 mm, 0, -39 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame hole_d = place(origin: [52 mm, 0, -39 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

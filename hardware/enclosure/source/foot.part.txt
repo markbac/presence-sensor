@@ -1,0 +1,28 @@
+partdown 3
+part "Table foot" {
+  material "PETG"
+  color "#c9c2b2"
+  made by print(walls: 3, infill: 25)
+  param ball_h = 76.4 mm in 60..110 mm "Ball height (large: 91.4)"
+  // The base reaches under the case, so that it does not tip forward
+  sketch base_plan on xy { base = rect(64 mm, 82 mm, center: [0, 43 mm], corner: 18 mm) }
+  base = extrude(base_plan, 5 mm)
+  base_edge = chamfer(edges(base.top, base.sides), 1.5 mm)
+  sketch column_plan on yz { column = polygon([[66 mm, 4 mm], [82 mm, 4 mm], [76 mm, ball_h + 9 mm], [66 mm, ball_h + 9 mm]]) }
+  column = extrude(column_plan, 18 mm, both: true)
+  column_edges = fillet(edges(column.side(column.edge[1]) + column.side(column.edge[2]) + column.side(column.edge[3]), column.start + column.end), 3 mm)
+  // Square pocket and screw for the ball stud
+  frame face = place(origin: [0, 66 mm, ball_h], z: [0, -1, 0], x: [1, 0, 0])
+  sketch pocket_plan on face { pocket = rect(10.4 mm, 10.4 mm, corner: 1 mm) }
+  pocket = cut(pocket_plan, depth: 3.2 mm)
+  shank = hole(face, at: [0, 0], d: 2.9 mm, depth: 25 mm)
+  // The screw head sits in a round hole from behind
+  frame rear = place(origin: [0, 75 mm, ball_h], z: [0, 1, 0], x: [1, 0, 0])
+  head = hole(rear, at: [0, 0], d: 5.4 mm, depth: 0.2 mm)
+  cone = hole(head.floor, at: [0, 75 mm, ball_h], d: 2.9 mm, countersink_d: 5.3 mm)
+  // Shallow rounds for 10 mm rubber feet
+  pads = hole(base.bottom, at: [[-20 mm, 14 mm, 0], [20 mm, 14 mm, 0], [-20 mm, 72 mm, 0], [20 mm, 72 mm, 0]], d: 10.4 mm, depth: 0.8 mm)
+  frame ground = place(base.bottom, at: [0, 0])
+  frame screw_seat = place(origin: [0, 74.8 mm, ball_h], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(base.bottom, at: [0, 0])
+}

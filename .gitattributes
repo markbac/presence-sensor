@@ -1,2 +1,5 @@
 # LF everywhere: bash cannot run a script with Windows line endings
 * text=auto eol=lf
+*.step binary
+*.stl binary
+*.3mf binary

@@ -1,0 +1,22 @@
+partdown 3
+part "Button cap" {
+  material "PETG"
+  color "#c8734d"
+  made by print(walls: 3, infill: 40, layer: 0.12 mm)
+  param cap_d = 11 mm in 10..13 mm "Diameter"
+  param wall = 2 mm in 1.6..3 mm "Case wall"
+  param gap_r = 3.2 mm in 2.5..9 mm "Board to wall (large: 7.2)"
+  // From the board's 3D model
+  param proud = 0.6 mm in 0..2.5 mm "Push button beyond the board"
+  // The thin flange keeps the cap in
+  sketch back_plan on xy(-wall) { disc = circle(d: cap_d + 2.5 mm) }
+  back_disc = extrude(back_plan, 1.2 mm, down: true)
+  // The stem stops 0.2 mm short of the push button
+  sketch stem_plan on xy(-wall) { disc = circle(d: 7 mm) }
+  stem = extrude(stem_plan, gap_r - proud - 0.2 mm, down: true)
+  sketch face_plan on xy { disc = circle(d: cap_d) }
+  face_disc = extrude(face_plan, wall, down: true)
+  soft_edge = chamfer(edges(face_disc.top, face_disc.sides), 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(face_disc.top, at: [0, 0])
+}

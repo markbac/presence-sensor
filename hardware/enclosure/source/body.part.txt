@@ -1,0 +1,151 @@
+partdown 3
+part "Case body" {
+  material "PETG"
+  color "#e8e4da"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param extra = 0 mm in 0..8 mm "Extra width (large: 4)"
+  param strip = 0 mm in 0..30 mm "Height of the module strip (large: 15)"
+  param board_w = 55 mm in 50..65 mm "Circuit board width"
+  param board_h = 42 mm in 38..50 mm "Circuit board height"
+  param board_t = 1.6 mm in 0.8..2 mm "Circuit board thickness"
+  // why: the radar makers ask for about 6.2 mm of air, and a cover no thicker than an eighth of a wavelength
+  param clear = 14.7 mm in 12..18 mm "Board to the radar window"
+  param window_t = 0.8 mm in 0.6..1 mm "Radar window thickness"
+  param front = 2.4 mm in 2..4 mm "Front thickness around it"
+  param behind = 16.9 mm in 14..22 mm "Room behind the board"
+  param wall = 2 mm in 1.6..3 mm "Other walls"
+  param bay = 16 mm in 14..24 mm "Height of the sensor bay"
+  param gap_l = 2 mm in 1..3 mm "Board to wall, USB side"
+  param gap_r = 3.2 mm in 2.5..5 mm "Board to wall, button side"
+  param gap_b = 6 mm in 4..12 mm "Room for the plugs under the board"
+  let gap = 2 mm
+  let divider = 4.4 mm
+  let wide = board_w + gap_l + gap_r + extra + 2 * wall
+  let high = board_h + gap + gap_b + divider + bay + strip + 2 * wall
+  let y_board = window_t + clear
+  let y_back = y_board + board_t
+  let deep = y_back + behind + wall
+  // The board's top left corner, as seen from the front
+  let bx = -wide / 2 + wall + gap_l
+  let bz = high - wall - gap
+  let div_z = wall + bay
+
+  param press_y = 32.5 mm in 24..34 mm "Button, down from the board's top"
+  param press_d = 3.5 mm in 2..6 mm "Button, behind the board"
+  param cap_d = 11 mm in 10..13 mm "Button cap diameter"
+  param usb_y = 25.9 mm in 20..30 mm "USB, down from the board's top"
+  param usb_d = 10.5 mm in 7..13 mm "USB, behind the board"
+  // rough: typical STEMMA QT or Qwiic breakout, 25.4 x 17.8 x 1.6 mm. Other makers differ
+  param sensor_l = 25.4 mm in 15..26 mm "Sensor breakout length"
+  param sensor_w = 17.8 mm in 12..20 mm "Sensor breakout width"
+  let side = 17 mm
+  let post_r = 3.8 mm
+
+  // The outer shell, open at the front. It prints on its back
+  sketch outer_plan on xz(-deep) { outer = rect(wide, high, center: [0, high / 2], corner: 7 mm) }
+  shell_block = extrude(outer_plan, deep - front)
+  back_edge = chamfer(edges(shell_block.back, shell_block.sides), 1.5 mm)
+  sketch inner_plan on xz(-front) { inner = rect(wide - 2 * wall, high - 2 * wall, center: [0, high / 2], corner: 5 mm) }
+  cavity = cut(inner_plan, depth: deep - front - wall)
+
+  // why: two skins with air between them keep the board's heat out of the sensor bay
+  sketch divider_plan on xz(-deep + 1 mm) {
+    low_skin = rect(wide - wall, 1.2 mm, center: [0, div_z + 0.6 mm])
+    high_skin = rect(wide - wall, 1.2 mm, center: [0, div_z + 3.8 mm])
+    // Closes the air gap around the cable slot
+    slot_sides = rect(10.4 mm, 4 mm, center: [bx + 35.5 mm, div_z + 2.2 mm])
+  }
+  divider_wall = extrude(divider_plan, deep - 1.2 mm - front)
+
+  // Posts behind the board. The board screws on from the front
+  let corners = [[bx + 3 mm, 0, bz - 3 mm], [bx + 52 mm, 0, bz - 3 mm], [bx + 3 mm, 0, bz - 39 mm], [bx + 52 mm, 0, bz - 39 mm]]
+  sketch post_plan on xz(-deep + 1 mm) {
+    tops = repeat(circle(r: post_r), at: [[bx + 3 mm, bz - 3 mm], [bx + 52 mm, bz - 3 mm]])
+    top_webs = repeat(rect(2 * post_r, 5.5 mm), at: [[bx + 3 mm, bz + 0.25 mm], [bx + 52 mm, bz + 0.25 mm]])
+    lows = repeat(circle(r: post_r), at: [[bx + 3 mm, bz - 39 mm], [bx + 52 mm, bz - 39 mm]])
+  }
+  posts = extrude(post_plan, deep - 1 mm - y_back)
+  // why: the push button reaches down to 1.4 mm above this screw hole, so the post makes room for it
+  sketch relief_plan on xz(-y_back + 1 mm) { button_room = rect(9 mm, 8.4 mm, center: [bx + 52.5 mm, bz - press_y - 0.1 mm]) }
+  button_relief = cut(relief_plan, depth: 8.2 mm)
+  // why: the cap's flange passes this post on its way in
+  sketch cap_room_plan on xz(-y_back + 1 mm) { cap_room = rect(3 mm, 9 mm, center: [bx + 56.4 mm, bz - 39 mm]) }
+  cap_room = cut(cap_room_plan, depth: 12.2 mm)
+  // why: 2.1 mm lets an M2.5 screw cut its own thread
+  frame board_face = place(origin: [0, y_back, 0], z: [0, -1, 0], x: [1, 0, 0])
+  board_pilots = hole(board_face, at: corners, d: 2.1 mm, depth: 12.5 mm)
+
+  // The post for the one cover screw, which goes in from the back
+  sketch foot_plan on xz(-deep + 1 mm) {
+    foot_post = circle(r: post_r, center: [0, 7 mm])
+    foot_web = rect(2 * post_r, 6 mm, center: [0, 4 mm])
+  }
+  foot_post = extrude(foot_plan, deep - 1 mm - y_back)
+  let seat_y = y_back + 8.8 mm
+  sketch bore_plan on xz(-seat_y) { bore = circle(d: 5.4 mm, center: [0, 7 mm]) }
+  screw_bore = cut(bore_plan, depth: deep)
+  // The seat is a cone, so that it prints without support
+  cover_screw_hole = hole(screw_bore.start, at: [0, seat_y, 7 mm], d: 2.9 mm, countersink_d: 5.3 mm)
+
+  // The cover's two tongues hook in here
+  let roof = high - wall
+  sketch hook_plan on yz(-13.5 mm) { hook_a = polygon([[2.9 mm, roof - 0.5 mm], [2.9 mm, roof], [3.9 mm, roof + 1 mm], [5.8 mm, roof + 1 mm], [5.8 mm, roof - 0.5 mm]]) }
+  hook_left = cut(hook_plan, depth: 11 mm)
+  hook_right = mirror(hook_left, across: yz)
+
+  // Rails for the temperature and CO2 breakouts. They slide in from the front, and the cover keeps them in
+  let half_w = sensor_w / 2
+  sketch rail_plan on xz(-deep + 1 mm) {
+    rails = repeat(rect(2.8 mm, 9.5 mm, center: [0, 5.75 mm]), at: [[side - half_w - 0.2 mm, 0], [side + half_w + 0.2 mm, 0], [-side - half_w - 0.2 mm, 0], [-side + half_w + 0.2 mm, 0]])
+  }
+  rail = extrude(rail_plan, deep - 1 mm - front - 3.6 mm)
+  sketch groove_plan on xz(-front) {
+    grooves = repeat(rect(sensor_w + 0.4 mm, 2 mm, center: [0, 7.8 mm]), at: [[side, 0], [-side, 0]])
+  }
+  groove = cut(groove_plan, depth: 1.2 mm + sensor_l)
+
+  // The cable slot is just larger than a JST-SH plug, and lies under the board's sockets
+  sketch slot_plan on xy(div_z + divider + 0.5 mm) { cable_slot = rect(8 mm, 5.5 mm, center: [bx + 35.5 mm, y_back + 3 mm]) }
+  cable_way = cut(slot_plan, depth: divider + 1 mm)
+
+  // Warm air leaves at the top, cool air enters low in the back
+  sketch top_plan on xy(high + 1 mm) { slots = repeat(slot(from: [0, y_back + 0.4 mm], to: [0, deep - wall - 2 mm], width: 2 mm), at: row(from: [bx + 9.5 mm, 0], to: [bx + 45.5 mm, 0], count: 10)) }
+  top_vents = cut(top_plan, depth: wall + 1.5 mm)
+  sketch back_plan on xz(-deep + wall + 0.5 mm) { slots = repeat(slot(from: [0, div_z + divider + 3 mm], to: [0, div_z + divider + 13 mm], width: 2 mm), at: row(from: [-18 mm, 0], to: [18 mm, 0], count: 10)) }
+  back_vents = cut(back_plan, depth: wall + 1 mm)
+  // Room air for the temperature sensor
+  sketch floor_plan on xy(wall + 0.5 mm) { slots = repeat(slot(from: [0, 8 mm], to: [0, deep - 7 mm], width: 2 mm), at: [[side - 6 mm, 0], [side - 2 mm, 0], [side + 2 mm, 0], [side + 6 mm, 0], [-side - 6 mm, 0], [-side - 2 mm, 0], [-side + 2 mm, 0], [-side + 6 mm, 0]]) }
+  floor_vents = cut(floor_plan, depth: wall + 1 mm)
+  sketch side_plan on yz(wide / 2 + 1 mm) { slots = repeat(slot(from: [9 mm, 0], to: [deep - 7 mm, 0], width: 2 mm), at: [[0, 12.2 mm], [0, 16 mm]]) }
+  right_vents = cut(side_plan, depth: wall + 1.5 mm)
+  left_vents = mirror(right_vents, across: yz)
+
+  // USB-C plug, 13 x 8 mm
+  sketch usb_plan on yz(-wide / 2 + wall + 0.5 mm) { usb = rect(8 mm, 13 mm, center: [y_back + usb_d, bz - usb_y], corner: 2 mm) }
+  usb_opening = cut(usb_plan, depth: wall + 1.5 mm)
+  // The button cap, on the opposite side
+  sketch cap_plan on yz(wide / 2 + 1 mm) { opening = circle(d: cap_d + 0.5 mm, center: [y_back + press_d, bz - press_y]) }
+  cap_opening = cut(cap_plan, depth: wall + 1.5 mm)
+  // 0.6 mm thin spots let the light on the XIAO show through, beside the button and above the USB cable
+  sketch led_plan on yz(wide / 2 - 0.6 mm) { spot = rect(3.6 mm, 9 mm, center: [y_back + 14 mm, bz - press_y]) }
+  led_spot = cut(led_plan, depth: wall)
+  sketch led_plan_2 on yz(-wide / 2 + wall + 0.3 mm) { spot = rect(6 mm, 5 mm, center: [y_back + usb_d, bz - usb_y + 11 mm]) }
+  led_spot_2 = cut(led_plan_2, depth: wall - 0.3 mm)
+
+  // why: these two screws are metal, so they stay clear of the XIAO's antenna
+  let mount_z = bz - 13 mm
+  mount_holes = hole(cavity.floor, at: [[-16 mm, 0, mount_z + 7 mm], [16 mm, 0, mount_z + 7 mm]], d: 2.9 mm, countersink_d: 5.2 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mount = place(origin: [0, deep, mount_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame cap_seat = place(origin: [wide / 2, y_back + press_d, bz - press_y], z: [1, 0, 0], x: [0, 1, 0])
+  frame board_seat = place(origin: [bx, y_board, bz], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_sensor = place(origin: [side, front + 1.1 mm, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_sensor = place(origin: [-side, front + 1.1 mm, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cover_screw_seat = place(origin: [0, seat_y, 7 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame mount_screw_a = place(origin: [-16 mm, deep - wall, mount_z + 7 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame mount_screw_b = place(origin: [16 mm, deep - wall, mount_z + 7 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(shell_block.back, at: [0, 0])
+}

@@ -104,9 +104,9 @@ manuals, which give 28 x 11 mm (LD2412) and 44 x 15 mm (LD2450) and the pin orde
 
 - Two 3D printed enclosures sharing the PCB mounts, mount joint and lower bay
   design. Both use a ball-joint mount that works on a table or a wall.
-- **Small:** PCB, LD2412 and SHT41. Target about 62 x 70 x 28 mm.
-- **Large:** adds the light window and space for every optional module. Target
-  about 68 x 85 x 30 mm.
+- **Small:** PCB, LD2412 and SHT41. 64 x 74 x 36 mm.
+- **Large:** adds the light window and space for every optional module.
+  68 x 89 x 36 mm.
 - **Upper bay:** PCB and radar, antenna facing the room through a plain,
   flat plastic window 0.8 mm thick, 6.2 mm from the antenna (ADR-016). No metal, metallic
   paint or carbon-filled filament.

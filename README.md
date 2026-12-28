@@ -10,6 +10,7 @@ Status: design, with the firmware on the `breadboard` branch. It compiles and it
 | [Interfaces](docs/api/00_interfaces.md) | Matter endpoints, serial console, web page and API, settings, radar messages, Home Assistant rules |
 | [Decisions](docs/architecture/decisions/) | Seventeen decision records, with the options considered |
 | [Circuit board](hardware/pcb/README.md) | KiCad project, factory files, and how to fit the parts |
+| [Enclosures](hardware/enclosure/README.md) | Print files for both cases, and how to put them together |
 | [Agreed design](docs/superpowers/specs/2026-12-28-presence-sensor-design.md) | Requirements and acceptance checks |
 | [Breadboard plan](docs/superpowers/plans/2026-12-28-presence-sensor-breadboard.md) | The first stage of the build |
 

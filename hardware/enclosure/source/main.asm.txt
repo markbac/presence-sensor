@@ -1,0 +1,33 @@
+partdown 3
+assembly "Presence sensor enclosures" {
+  use small_foot = part("foot.part", ball_h: 76.4 mm)
+  use small_stud = part("stud.part")
+  use small_screw = part("screw.part")
+  use small = assembly("small.asm")
+  use large_foot = part("foot.part", ball_h: 91.4 mm)
+  use large_stud = part("stud.part")
+  use large_screw = part("screw.part")
+  use large = assembly("large.asm")
+  use wall_plate = part("wall_plate.part")
+  use wall_stud = part("stud.part")
+  use wall_screw = part("screw.part")
+
+  frame left_spot = place(origin: [-75 mm, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame right_spot = place(origin: [75 mm, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame spare_spot = place(origin: [180 mm, 40 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint small_stands = fixed(left_spot, small_foot.ground, same_way: true)
+  joint small_key = fixed(small_foot.face, small_stud.seat)
+  joint small_clamp = fixed(small_foot.screw_seat, small_screw.head)
+  joint small_tilt = ball(small_stud.ball, small.socket.ball, limit: 15 deg)
+  joint large_stands = fixed(right_spot, large_foot.ground, same_way: true)
+  joint large_key = fixed(large_foot.face, large_stud.seat)
+  joint large_clamp = fixed(large_foot.screw_seat, large_screw.head)
+  joint large_tilt = ball(large_stud.ball, large.socket.ball, limit: 15 deg)
+  // The wall mount, in place of a table foot
+  joint wall_lies = fixed(spare_spot, wall_plate.screw_seat)
+  joint wall_key = fixed(wall_plate.face, wall_stud.seat)
+  joint wall_clamp = fixed(wall_plate.screw_seat, wall_screw.head)
+  fit small_thread = threaded(small_screw, small_stud)
+  fit large_thread = threaded(large_screw, large_stud)
+  fit wall_thread = threaded(wall_screw, wall_stud)
+}

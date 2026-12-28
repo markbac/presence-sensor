@@ -12,6 +12,13 @@ Revision A, 55 x 42 mm, two layers. **It has not been built. Do not order it bef
 
 Run `KICAD=/path/to/KiCad ./build.sh` in Git Bash. It takes about a minute. Changes made by hand in KiCad are lost at the next build.
 
+## What is printed on it
+
+- **Front:** pin names for both radars and the XIAO, which way the LD2450 lies, the Neutralino logo, and a box to write the room in.
+- **Back:** part numbers and values, pin names, test pads, the sensor pin order, and what holding the button does.
+
+Pin names are taken from the same list as the wiring. The logo sits on the bare patch at the XIAO's antenna.
+
 ## Before you order
 
 1. Lay the real LD2412 and LD2450 on a print of the board at 100 % size, and check that every pin meets its hole.

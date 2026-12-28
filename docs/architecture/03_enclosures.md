@@ -4,13 +4,18 @@ Two cases share one board, one mount and one vented bay.
 
 | | Small | Large |
 |---|---|---|
-| Outside size, target | 62 x 70 x 28 mm | 68 x 85 x 30 mm |
+| Outside size | 64 x 74 x 36 mm | 68 x 89 x 36 mm |
+| On its table foot | 93 mm high, 84 mm deep | 108 mm high, 84 mm deep |
 | Fits | Board, LD2412, SHT41 | Everything |
 | Light window | No | Yes, clear plastic |
 | Laser hole | No | 8 mm, plugged when unused |
 | Use for | Rooms where Home Assistant can judge darkness | Any room that needs its own light sensor |
 
-![Enclosure layout concept, front and side section](images/enclosures.svg)
+![Small case, large case and wall plate](images/enclosures.png)
+
+![Inside the large case: board and radars at the top, light sensor and laser plug below, vented bay at the bottom](images/enclosure-inside.png)
+
+The print files and assembly notes are in [hardware/enclosure](https://github.com/markbac/presence-sensor/tree/breadboard/hardware/enclosure). **Nothing has been printed yet.** The sizes come from the board design and the makers' drawings, and typical sizes for the sensor breakouts.
 
 ```mermaid title="Which case?"
 flowchart TD
@@ -38,14 +43,15 @@ flowchart BT
 
 ## Rules for both
 
-- The front over the radar is flat plastic, about 2 mm thick, with an air gap behind it. Use no metal, metallic paint or carbon-filled filament.
+- The front over the radar is a flat window, 0.8 mm thick and printed solid. It is 6.2 mm from the LD2412. The front around it is 2.4 mm thick. Use no metal, metallic paint or carbon-filled filament.
 - The vented bay is at the bottom, because heat rises. A wall with one cable slot separates it from the board.
 - The USB-C cable leaves at the side of the upper bay. The opening is 13 x 8 mm, to fit thick plugs.
 - The mode button has a printed cap, at least 10 mm across, set level with the side of the case. A finger can press it, and a knock does not. It is on the opposite side to the USB cable.
 - A spot of the wall beside the button is 0.6 mm thick, so that the light on the XIAO shows through while the button is held.
 - A ball joint on the back fits a table foot or a wall plate.
 - Screws are M2.5, into the board mounts.
-- The JST-SH plugs need 12 mm of clear space behind the sockets.
+- The JST-SH plugs have 6 mm of room below the board's sockets, and about 5 mm behind the breakouts. Use thin, flexible cables.
+- To the right of the LD2412, the window ends after 2.5 mm in the small case and 6.5 mm in the large case. Beyond about 60 degrees on that side, the radar looks through thicker plastic.
 
 ## Where to put it
 
