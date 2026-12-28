@@ -130,8 +130,8 @@ const FIELDS = {
     ["ignore_to_cm", "Ignore to", "cm, 0 is off", 0, 1050],
     ["radar_bluetooth", "Radar's own Bluetooth", "off is safer", {0: "Off", 1: "On"}]],
   climate: [
-    ["temp_offset_c", "Add to the temperature", "°C, -10 to 10", -10, 10, .1],
-    ["heat_factor", "Heat correction", "0 to 0.5, set by the button below", 0, .5, .0001]],
+    ["temp_offset_c", "Add to the temperature", "°C, -10 to 10", -10, 10],
+    ["heat_factor", "Heat correction", "0 to 0.5, set by the button below", 0, .5]],
   network: [
     ["name", "Name", "letters, digits and -"],
     ["network", "Mode", "choose how the unit connects", {thread: "Thread: Matter, no web page", wifi: "Wi-Fi: web page and API"}],
@@ -215,6 +215,7 @@ const usb = {
     for (const [key, value] of Object.entries(changes)) {
       const reply = await this.run(`set ${key} ${value}`);
       if (!reply.ok) return reply;
+      saved[key] = reply.value ?? "";   // so that a later refusal does not send this one again
       restart = restart || reply.restart;
     }
     return {ok: true, restart};
@@ -242,7 +243,7 @@ function lost() {
 function buildFields() {
   for (const [group, fields] of Object.entries(FIELDS)) {
     const box = document.querySelector(`[data-group=${group}]`);
-    for (const [key, title, hint, low, high, step] of fields) {
+    for (const [key, title, hint, low, high] of fields) {
       const label = document.createElement("label"), small = document.createElement("small");
       let input;
       if (low && typeof low === "object") {
@@ -250,7 +251,7 @@ function buildFields() {
         for (const [value, text] of Object.entries(low)) input.add(new Option(text, value));
       } else {
         input = document.createElement("input");
-        if (typeof low === "number") Object.assign(input, {type: "number", min: low, max: high, step: step || 1, required: true});
+        if (typeof low === "number") Object.assign(input, {type: "number", min: low, max: high, step: group === "climate" ? "any" : 1, required: true});
         if (key.endsWith("password")) Object.assign(input, {type: "password", autocomplete: "new-password"});
         if (key === "wifi_ssid") input.autocomplete = "off";
       }
@@ -304,7 +305,8 @@ function show(s) {
   $("faults").hidden = !s.faults.length;
   $("faults").textContent = s.faults.map(f => FAULTS[f] || f).join(". ");
   let network = "";
-  if (s.network === "wifi") network = s.ip ? `On your home Wi-Fi: http://${s.address}.local or http://${s.ip}` : `Its own Wi-Fi: join “${s.address}”, then open http://192.168.4.1`;
+  if (s.network === "wifi") network = [s.ip && `On your home Wi-Fi: http://${s.address}.local or http://${s.ip}`,
+    s.own_wifi && `Its own Wi-Fi: join “${s.address}”, then open http://192.168.4.1`].filter(Boolean).join(". ") || "Joining your home Wi-Fi…";
   else if (s.network === "thread") network = s.paired ? "Matter: paired" + (s.online ? " and online" : ", not online") : "Matter: not paired. " + (s.code ? `Pairing code: ${s.code}` : "");
   $("pairing").hidden = !network;
   $("pairing").textContent = network;
