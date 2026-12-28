@@ -36,7 +36,7 @@ To try the page without a unit, run `python test/fake_unit.py`.
 The `wiki` folder holds the guide pages. The design and reference pages are read from `docs` and `hardware` when the wiki is built, so change them there. The settings page in `web` is published with it, under `/settings/`.
 
 1. Install Graphviz, Mermaid CLI (`npm install -g @mermaid-js/mermaid-cli`) and the Python parts: `pip install -r wiki/requirements.txt`.
-2. Look at it with `mkdocs serve -f wiki/mkdocs.yml`.
+2. Look at it with `python -m mkdocs serve -f wiki/mkdocs.yml`.
 3. After a change to `docs/architecture/workspace.dsl`, run `bash wiki/c4.sh`.
 4. Commit, then publish with `bash wiki/publish.sh`. It stops on a broken link, or on a diagram that cannot be drawn.
 

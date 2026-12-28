@@ -1,6 +1,6 @@
 # The wiki at https://markbac.github.io/presence-sensor/
 #   pip install -r wiki/requirements.txt
-#   mkdocs serve -f wiki/mkdocs.yml       look at it here
+#   python -m mkdocs serve -f wiki/mkdocs.yml       look at it here
 #   bash wiki/publish.sh                  build, check and publish
 site_name: Presence sensor
 site_url: https://markbac.github.io/presence-sensor/

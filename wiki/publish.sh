@@ -5,4 +5,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 if [ -n "$(git status --porcelain)" ]; then echo "Commit your changes first."; exit 1; fi
 git fetch origin gh-pages:gh-pages
-mkdocs gh-deploy -f wiki/mkdocs.yml -m "Wiki from {sha}"
+python -m mkdocs gh-deploy -f wiki/mkdocs.yml -m "Wiki from {sha}"
