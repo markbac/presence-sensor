@@ -1,7 +1,7 @@
 {
   "version": "1.4.0",
   "files": {
-    "mkdocs-theme/README.md": "ba0cc580534a8c901b754b607811d6cbd70bbe35caea68c41e7d6929b29adc65",
+    "mkdocs-theme/README.md": "790e00b1960bf588cdfd249d0c18cfb70466f27ab5795b853cf057e2ab25c6e5",
     "mkdocs-theme/neutralino_mkdocs/__init__.py": "37ceacdbfbdc2b6684d12988311581d1f3a464b8ff5ef24c3c3d3eec27d04a69",
     "mkdocs-theme/neutralino_mkdocs/diagrams.py": "9b71a5eaee02893764147362706d05491812240872273d647d335e49fccbd77f",
     "mkdocs-theme/neutralino_mkdocs/theme/404.html": "ed2abf64e957327cdf61803267dffb660cabc80d49829926b4cf12e1c77af4d1",
@@ -15,6 +15,7 @@
     "mkdocs-theme/neutralino_mkdocs/theme/nt/nt.js": "f4ac62241dc17d0f890417d778e1aafc4b0ecf5758255a1100aa7990019ac1ca",
     "mkdocs-theme/neutralino_mkdocs/theme/partials/nav.html": "b25ea6284de796d977c5a0cb2c2338a0b79fa47a4b721cf15618c8ff6e12cce7",
     "mkdocs-theme/neutralino_mkdocs/theme/partials/toc.html": "32aaefa6f723300d76bfb42fe19b2e0d5210c0da098c7e4ffc570483d8044cc4",
-    "mkdocs-theme/pyproject.toml": "fad66f42193df824f377fcf74b37bc45bc82750c64169a7731174b012cb051a1"
+    "mkdocs-theme/pyproject.toml": "219ab04ccdf413c7e171a76b073c0697f76b7c642d85cd47ee3aec5bbaf5cc12",
+    "mkdocs-theme/LICENSE": "6b18273bcd25def7cd4524bedf6e7095b082170082e9ab7003a8ea2cda3f3220"
   }
 }

@@ -2,13 +2,17 @@
 
 A theme of its own, not a restyled Material: the Neutralino header, menu, colours, Appearance button and About, with search, light and dark, and phone layouts. It loads nothing from the internet.
 
+![A page of the sample site, with its menu, numbered steps and notes](https://raw.githubusercontent.com/markbac/neutralino-mkdocs/main/example/screenshot.png)
+
+See it in use: the [presence sensor wiki](https://markbac.github.io/presence-sensor/).
+
 ## Install
 
 ```bash
-pip install "neutralino-mkdocs @ git+https://github.com/markbac/neutralino-ui#subdirectory=dist/mkdocs-theme"
+pip install "neutralino-mkdocs @ git+https://github.com/markbac/neutralino-mkdocs"
 ```
 
-You need access to that repository. To keep a copy inside your own project instead, run `python tools/sync.py add <your docs project> --set mkdocs-theme` in the kit, then `pip install ./nt/mkdocs-theme` in the project.
+To keep a copy inside your own project instead, copy this repository into a folder of it and run `pip install ./that-folder`.
 
 ## Use
 
@@ -43,7 +47,7 @@ Sections of the navigation become headings in the menu. A section inside a secti
 | `layout: wide` | The text uses the full width. For pages of large drawings |
 | `hide_toc: true` | No "On this page" |
 
-`templates/docs-site/` in the kit is a small site that shows everything.
+The [`example`](https://github.com/markbac/neutralino-mkdocs/tree/main/example) folder is a small site that shows everything.
 
 ## Diagrams
 
@@ -71,3 +75,9 @@ flowchart LR
 
 - Search needs the site to be served. It does not work on pages opened straight from a folder.
 - It works with MkDocs 1.6. Material's own extras, such as its icons and blog, are not part of it.
+
+## Changes and licence
+
+The files here are made from a private UI kit, so a pull request cannot be merged directly. Please [open an issue](https://github.com/markbac/neutralino-mkdocs/issues) for a fault or an idea.
+
+[MIT](https://github.com/markbac/neutralino-mkdocs/blob/main/LICENSE).
