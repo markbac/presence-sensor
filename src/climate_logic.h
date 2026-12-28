@@ -1,0 +1,59 @@
+// Heat correction, change filters and the air quality level. No Arduino calls, so it is tested on the PC.
+// Why the correction works this way: ADR-012 and docs/architecture/04_firmware.md.
+#pragma once
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+
+struct Climate {
+  float tempC, humidity;
+  float takenOffC;  // how much heat was removed, before the offset
+};
+
+inline float saturationPressure(float c) { return 6.112f * std::exp(17.62f * c / (243.12f + c)); }
+
+// room = sensor - heatFactor x (chip - sensor) + offset, with humidity recalculated for the new temperature.
+inline Climate correctHeat(float sensorC, float sensorRh, float chipC, float heatFactor, float offsetC) {
+  static constexpr float kMostC = 6.0f;
+  float extra = std::isnan(chipC) ? 0.0f : std::max(0.0f, chipC - sensorC);
+  float takenOff = std::min(kMostC, heatFactor * extra);
+  float room = sensorC - takenOff + offsetC;
+  float humidity = sensorRh * saturationPressure(sensorC) / saturationPressure(room);
+  return {room, std::clamp(humidity, 0.0f, 100.0f), takenOff};
+}
+
+struct HeatLearn {
+  bool ok;
+  float factor;
+  const char *error;
+};
+
+// Works out the heat factor from a trusted thermometer.
+inline HeatLearn learnHeat(float sensorC, float chipC, float referenceC, uint32_t uptimeS) {
+  static constexpr uint32_t kWarmS = 7200;
+  static constexpr float kLeastC = 5.0f, kHighest = 0.5f;
+  bool warm = uptimeS >= kWarmS && chipC - sensorC >= kLeastC;  // false when either was never read
+  if (!warm) return {false, 0.0f, "warmup"};
+  float factor = (sensorC - referenceC) / (chipC - sensorC);
+  if (!(factor >= 0.0f && factor <= kHighest)) return {false, 0.0f, "range"};
+  return {true, factor, nullptr};
+}
+
+// True for the first value and for a change of at least `step`.
+inline bool worthSending(float last, float now, float step) {
+  if (std::isnan(now)) return false;
+  return std::isnan(last) || std::fabs(now - last) >= step;
+}
+
+// The Matter library refuses light below 1 lux.
+inline float luxToSend(float lux) { return std::max(1.0f, lux); }
+
+enum class AirLevel : uint8_t { Good = 1, Fair, Moderate, Poor, VeryPoor };  // Matter's values
+
+inline AirLevel airLevel(uint16_t co2ppm) {
+  if (co2ppm < 800) return AirLevel::Good;
+  if (co2ppm < 1000) return AirLevel::Fair;
+  if (co2ppm < 1400) return AirLevel::Moderate;
+  if (co2ppm < 2000) return AirLevel::Poor;
+  return AirLevel::VeryPoor;
+}
