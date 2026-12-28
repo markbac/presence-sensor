@@ -1,0 +1,19 @@
+partdown 3
+part "Cable clamp" {
+  material "PETG"
+  color "#c8734d"
+  made by print(walls: 4, infill: 60)
+  param cable_d = 4 mm in 3..5 mm "Cable thickness"
+  // The rib presses the cable into the channel. It grips anything from 3 to 5 mm
+  let gap = max(0.05 mm, 4 mm + cable_d + 5.4 mm - 12 mm)
+  sketch bar_plan on xy { bar = rect(21 mm, 8 mm, corner: 3 mm) }
+  bar = extrude(bar_plan, 4 mm)
+  bar_edge = chamfer(edges(bar.top, bar.sides), 0.8 mm)
+  sketch rib_plan on xy(-5.4 mm) { rib = rect(4.8 mm, 7 mm, corner: 0.8 mm) }
+  rib = extrude(rib_plan, 5.9 mm)
+  screw_holes = hole(bar.top, at: [[-7.2 mm, 0], [7.2 mm, 0]], d: 2.9 mm)
+  frame seat = place(origin: [0, 0, -gap], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [-7.2 mm, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_b = place(origin: [7.2 mm, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.top, at: [0, 0])
+}

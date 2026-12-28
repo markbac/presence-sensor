@@ -20,7 +20,7 @@ FeatureNAB/mmWave-Sensor uses the same ESP32 board. Its licence is CC BY-NC-SA 4
 
 ## Decision
 
-Take ideas only: the slower processor speed, the ball-joint mount and room for plug-in cables. Copy no files.
+Take ideas only: the slower processor speed and room for plug-in cables. Copy no files.
 
 ## Why this option
 

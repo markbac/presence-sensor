@@ -1,0 +1,12 @@
+partdown 3
+part "Pivot, only for the simulation" {
+  // why: it lets the two cases slide and tip apart from each other. It is not a real part, and hides in a washer's hole
+  material "Steel"
+  color "#8f959b"
+  bought
+  designation ""
+  sketch bead_plan on xy(-3 mm) { bead = circle(d: 11 mm) }
+  bead = extrude(bead_plan, 6 mm)
+  frame slides = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turns = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

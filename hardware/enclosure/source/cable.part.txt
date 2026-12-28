@@ -1,0 +1,16 @@
+partdown 3
+part "USB-C cable" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#4a4f55"
+  bought
+  designation "USB-C cable, 3-5 mm thick, right-angle plug with the cable leaving along the plug's wide side"
+  // rough: plug body 20.5 x 7.5 x 9.5 mm. In the case's axes, for either case
+  param usb_z = 44.5 mm in 30..70 mm "Plug height above the case's bottom"
+  param cable_d = 4 mm in 3..5 mm "Thickness"
+  param run = 40 mm in 0..200 mm "Shown behind the foot"
+  sketch plug_plan on xy(usb_z - 14.5 mm) { plug = rect(9.5 mm, 7.5 mm, center: [-38.25 mm, 27.6 mm], corner: 1.5 mm) }
+  plug = extrude(plug_plan, 20.5 mm)
+  let low = cable_d / 2 - 19 mm
+  cable = tube(along: [[-40.4 mm, 27.6 mm, usb_z - 10 mm], [-40.4 mm, 27.6 mm, low], [-40.4 mm, 38 mm, low], [-33 mm, 50 mm, low], [-33 mm, 60 mm + run, low]], d: cable_d, bend: 7.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

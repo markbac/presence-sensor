@@ -1,0 +1,11 @@
+partdown 3
+part "M12 washer" {
+  material "Steel"
+  color "#8f959b"
+  bought
+  designation "ISO 7089 M12 washer, 24 x 13 x 2.5 mm"
+  param level = 0 mm in 0..7.5 mm "Place in the stack"
+  sketch ring_plan on xy(-level - 2.5 mm) { rings = circle(d: 24 mm) - circle(d: 13 mm) }
+  washer = extrude(ring_plan, 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

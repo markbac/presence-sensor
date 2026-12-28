@@ -1,0 +1,15 @@
+partdown 3
+part "Weight lid" {
+  material "PETG"
+  color "#d9d4c4"
+  made by print(walls: 3, infill: 100)
+  // Glued flat under the foot, to hold the washers
+  sketch lid_plan on xy(-1.2 mm) {
+    middle = rect(48 mm, 76 mm, center: [0, 20 mm], corner: 3 mm)
+    ears = repeat(circle(d: 25.4 mm), at: [[-25.4 mm, -5 mm], [25.4 mm, -5 mm], [18.5 mm, 44 mm], [-12.8 mm, 19 mm], [12.8 mm, 19 mm]])
+    lid = offset(middle + ears, -0.2 mm)
+  }
+  lid = extrude(lid_plan, 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(lid.bottom, at: [0, 0])
+}

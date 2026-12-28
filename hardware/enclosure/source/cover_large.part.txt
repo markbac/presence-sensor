@@ -6,7 +6,8 @@ part "Large case cover" {
   made by print(walls: 3, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
-  param extra = 4 mm in 0..8 mm "Extra width (large: 4)"
+  // why: the radar needs a wide view to its right, past the button side
+  param extra = 6.4 mm in 0..8 mm "Extra width, button side"
   param strip = 15 mm in 0..30 mm "Height of the module strip (large: 15)"
   param board_w = 55 mm in 50..65 mm "Circuit board width"
   param board_h = 42 mm in 38..50 mm "Circuit board height"
@@ -38,7 +39,9 @@ part "Large case cover" {
   plate = extrude(plate_plan, front)
   front_edge = chamfer(edges(plate.front, plate.sides), 0.8 mm)
   // why: the radars look through this thin, even area. Put no rib, texture, text or screw in it
-  sketch window_area on xz(-window_t) { area = rect(board_w + 1.4 mm + extra, board_h - 2.6 mm, center: [bx + board_w / 2 + 0.3 mm + extra / 2, bz - 19.3 mm], corner: 3 mm) }
+  let window_left = bx - 0.4 mm
+  let window_right = wide / 2 - wall - 0.3 mm
+  sketch window_area on xz(-window_t) { area = rect(window_right - window_left, board_h - 2.6 mm, center: [(window_right + window_left) / 2, bz - 19.3 mm], corner: 3 mm) }
   radar_window = cut(window_area, depth: front)
 
   // A lip locates the cover in the body
@@ -46,7 +49,9 @@ part "Large case cover" {
     ring_out = rect(wide - 2 * wall - 0.4 mm, high - 2 * wall - 0.4 mm, center: [0, high / 2], corner: 4.8 mm)
     ring_in = rect(wide - 2 * wall - 2.8 mm, high - 2 * wall - 2.8 mm, center: [0, high / 2], corner: 3.6 mm)
     divider_room = rect(wide, divider + 1 mm + strip * 1.35, center: [0, div_z + divider / 2 + strip * 0.675])
-    lip = ring_out - ring_in - divider_room
+    // why: no lip beside the window, so that the radar can look out to its right
+    window_room = rect(8 mm, 46 mm, center: [wide / 2 - 4 mm, bz - 16.8 mm])
+    lip = ring_out - ring_in - divider_room - window_room
   }
   locating_lip = extrude(lip_plan, 3 mm)
   // Two tongues hook under the body's roof
@@ -65,6 +70,22 @@ part "Large case cover" {
   // Room air for the temperature sensor
   sketch grille_plan on xz(-front - 0.5 mm) { slots = repeat(slot(from: [0, 6 mm], to: [0, 14 mm], width: 2 mm), at: [[8 mm, 0], [12 mm, 0], [16 mm, 0], [20 mm, 0], [24 mm, 0], [-8 mm, 0], [-12 mm, 0], [-16 mm, 0], [-20 mm, 0], [-24 mm, 0]]) }
   grille = cut(grille_plan)
+
+  // The Neutralino N, cut into the front. Paint it, or change filament at this depth
+  param logo_box = 16.6 mm in 14.4..17.6 mm "Logo size (its 32 unit drawing box)"
+  param logo_deep = 0.5 mm in 0.4..0.6 mm "Logo depth"
+  let k = logo_box / 32
+  let logo_z = bz - 53 mm
+  sketch logo_plan on xz(1 mm) {
+    left_up = slot(from: [-7.5 * k, logo_z + -9 * k], to: [-7.5 * k, logo_z + 9 * k], width: 2.9 * k)
+    left_arm = slot(from: [-7.5 * k, logo_z + 9 * k], to: [-2.4 * k, logo_z + 3.4 * k], width: 2.9 * k)
+    right_up = slot(from: [7.5 * k, logo_z + -9 * k], to: [7.5 * k, logo_z + 9 * k], width: 2.9 * k)
+    right_arm = slot(from: [7.5 * k, logo_z + -9 * k], to: [2.4 * k, logo_z + -3.4 * k], width: 2.9 * k)
+    core = circle(r: 4.7 * k, center: [0, logo_z]) - circle(r: 2.1 * k, center: [0, logo_z])
+    orbit = ellipse(28.6 * k, 11.8 * k, center: [0, logo_z], turn: 24 deg) - ellipse(25 * k, 8.2 * k, center: [0, logo_z], turn: 24 deg)
+    logo = left_up + left_arm + right_up + right_arm + core + orbit
+  }
+  logo_cut = cut(logo_plan, depth: 1 mm + logo_deep)
 
   // rough: typical STEMMA QT breakouts, holes 20.3 x 12.7 mm apart. Check on the real modules
   param hole_x = 20.3 mm in 12..22 mm "Breakout holes, across"

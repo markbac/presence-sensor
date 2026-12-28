@@ -30,8 +30,9 @@ part "Circuit board, stand-in" {
   button = extrude(button_plan, 7 mm)
   sketch plunger_plan on yz(54 mm) { plunger = circle(d: 3.4 mm, center: [t + 3.5 mm, -32.5 mm]) }
   plunger = extrude(plunger_plan, 1.6 mm)
-  sketch pin_plan on xz(-t - 8.6 mm) { pins = rect(10.2 mm, 2.5 mm, center: [40.8 mm, -3.5 mm]) }
-  pins = extrude(pin_plan, 8.6 mm)
+  // The hand-soldered build has a socket plug here in place of the small sockets below
+  sketch pin_plan on xz(-t - 4.6 mm) { diy_plug = rect(10.2 mm, 17.8 mm, center: [40.8 mm, -11.1 mm]) }
+  diy_plug = extrude(pin_plan, 4.6 mm)
   // why: the tallest capacitors may be 11 mm
   sketch cap_plan on xz(-t - 11 mm) { cans = repeat(circle(d: 6.3 mm), at: [[16.8 mm, -6.2 mm], [32.3 mm, -20.5 mm]]) }
   cans = extrude(cap_plan, 11 mm)

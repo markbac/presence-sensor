@@ -28,5 +28,5 @@ Printing a second case is cheap. Designing, ordering and testing a second board 
 
 ## Consequences
 
-- Both cases share the board mounts, ball joint and vented bays.
+- Both cases share the board mounts, weighted foot and vented bays.
 - Adding a light sensor to a small unit means printing a large case.

@@ -5,7 +5,8 @@ part "Case body" {
   made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
 
-  param extra = 0 mm in 0..8 mm "Extra width (large: 4)"
+  // why: the radar needs a wide view to its right, past the button side
+  param extra = 6.4 mm in 0..8 mm "Extra width, button side"
   param strip = 0 mm in 0..30 mm "Height of the module strip (large: 15)"
   param board_w = 55 mm in 50..65 mm "Circuit board width"
   param board_h = 42 mm in 38..50 mm "Circuit board height"
@@ -63,7 +64,8 @@ part "Case body" {
   let corners = [[bx + 3 mm, 0, bz - 3 mm], [bx + 52 mm, 0, bz - 3 mm], [bx + 3 mm, 0, bz - 39 mm], [bx + 52 mm, 0, bz - 39 mm]]
   sketch post_plan on xz(-deep + 1 mm) {
     tops = repeat(circle(r: post_r), at: [[bx + 3 mm, bz - 3 mm], [bx + 52 mm, bz - 3 mm]])
-    top_webs = repeat(rect(2 * post_r, 5.5 mm), at: [[bx + 3 mm, bz + 0.25 mm], [bx + 52 mm, bz + 0.25 mm]])
+    webs = repeat(rect(2 * post_r, 5.5 mm), at: [[bx + 3 mm, bz + 0.25 mm], [bx + 52 mm, bz + 0.25 mm]])
+    top_webs = webs & rect(wide - 1.4 mm, high - 1.4 mm, center: [0, high / 2], corner: 6.3 mm)
     lows = repeat(circle(r: post_r), at: [[bx + 3 mm, bz - 39 mm], [bx + 52 mm, bz - 39 mm]])
   }
   posts = extrude(post_plan, deep - 1 mm - y_back)
@@ -91,7 +93,7 @@ part "Case body" {
 
   // The cover's two tongues hook in here
   let roof = high - wall
-  sketch hook_plan on yz(-13.5 mm) { hook_a = polygon([[2.9 mm, roof - 0.5 mm], [2.9 mm, roof], [3.9 mm, roof + 1 mm], [5.8 mm, roof + 1 mm], [5.8 mm, roof - 0.5 mm]]) }
+  sketch hook_plan on yz(-13.5 mm) { hook_a = polygon([[3 mm, roof - 0.5 mm], [3 mm, roof], [4 mm, roof + 1 mm], [5.8 mm, roof + 1 mm], [5.8 mm, roof - 0.5 mm]]) }
   hook_left = cut(hook_plan, depth: 11 mm)
   hook_right = mirror(hook_left, across: yz)
 
@@ -106,6 +108,24 @@ part "Case body" {
   }
   groove = cut(groove_plan, depth: 1.2 mm + sensor_l)
 
+  // Rails for the four screws that come up through the foot
+  sketch foot_rail_plan on xz(-deep + 1 mm) {
+    strips = repeat(rect(wide / 2 - wall - 26 mm, 9.5 mm, center: [0, 5.75 mm]), at: [[(wide / 2 - wall + 26 mm) / 2, 0], [-(wide / 2 - wall + 26 mm) / 2, 0]])
+    foot_rails = strips & rect(wide - 1.4 mm, high - 1.4 mm, center: [0, high / 2], corner: 6.3 mm)
+  }
+  foot_rail = extrude(foot_rail_plan, deep - 1 mm - front - 3.6 mm)
+  foot_pilots = hole(shell_block.bottom, at: [[-27.8 mm, 11 mm, 0], [27.8 mm, 11 mm, 0], [-27.8 mm, 29 mm, 0], [27.8 mm, 29 mm, 0]], d: 2.1 mm, depth: 8.7 mm)
+
+  // A cradle for the button cap's long stem. The open window lets the light past
+  let press_z = bz - press_y
+  sketch cradle_plan on yz(wide / 2 - wall - 5.9 mm) {
+    block = rect(deep - 1 mm - (y_back + press_d - 1.5 mm), 12 mm, center: [(deep - 1 mm + y_back + press_d - 1.5 mm) / 2, press_z])
+    groove = rect(8 mm, 7.6 mm, center: [y_back + press_d - 4 mm, press_z]) + circle(d: 7.6 mm, center: [y_back + press_d, press_z])
+    opening = rect(8 mm, 7 mm, center: [y_back + press_d + 10.8 mm, press_z])
+    cradle = block - groove - opening
+  }
+  cradle = extrude(cradle_plan, 1.8 mm)
+
   // The cable slot is just larger than a JST-SH plug, and lies under the board's sockets
   sketch slot_plan on xy(div_z + divider + 0.5 mm) { cable_slot = rect(8 mm, 5.5 mm, center: [bx + 35.5 mm, y_back + 3 mm]) }
   cable_way = cut(slot_plan, depth: divider + 1 mm)
@@ -113,7 +133,7 @@ part "Case body" {
   // Warm air leaves at the top, cool air enters low in the back
   sketch top_plan on xy(high + 1 mm) { slots = repeat(slot(from: [0, y_back + 0.4 mm], to: [0, deep - wall - 2 mm], width: 2 mm), at: row(from: [bx + 9.5 mm, 0], to: [bx + 45.5 mm, 0], count: 10)) }
   top_vents = cut(top_plan, depth: wall + 1.5 mm)
-  sketch back_plan on xz(-deep + wall + 0.5 mm) { slots = repeat(slot(from: [0, div_z + divider + 3 mm], to: [0, div_z + divider + 13 mm], width: 2 mm), at: row(from: [-18 mm, 0], to: [18 mm, 0], count: 10)) }
+  sketch back_plan on xz(-deep + wall + 0.5 mm) { slots = repeat(slot(from: [0, div_z + divider + 3 mm], to: [0, div_z + divider + 13 mm], width: 2 mm), at: row(from: [bx + 9.5 mm, 0], to: [bx + 45.5 mm, 0], count: 10)) }
   back_vents = cut(back_plan, depth: wall + 1 mm)
   // Room air for the temperature sensor
   sketch floor_plan on xy(wall + 0.5 mm) { slots = repeat(slot(from: [0, 8 mm], to: [0, deep - 7 mm], width: 2 mm), at: [[side - 6 mm, 0], [side - 2 mm, 0], [side + 2 mm, 0], [side + 6 mm, 0], [-side - 6 mm, 0], [-side - 2 mm, 0], [-side + 2 mm, 0], [-side + 6 mm, 0]]) }
@@ -122,8 +142,8 @@ part "Case body" {
   right_vents = cut(side_plan, depth: wall + 1.5 mm)
   left_vents = mirror(right_vents, across: yz)
 
-  // USB-C plug, 13 x 8 mm
-  sketch usb_plan on yz(-wide / 2 + wall + 0.5 mm) { usb = rect(8 mm, 13 mm, center: [y_back + usb_d, bz - usb_y], corner: 2 mm) }
+  // USB-C plug. It reaches down so that the body of a right-angle plug goes in too
+  sketch usb_plan on yz(-wide / 2 + wall + 0.5 mm) { usb = rect(9 mm, 23 mm, center: [y_back + usb_d, bz - usb_y - 4 mm], corner: 1.5 mm) }
   usb_opening = cut(usb_plan, depth: wall + 1.5 mm)
   // The button cap, on the opposite side
   sketch cap_plan on yz(wide / 2 + 1 mm) { opening = circle(d: cap_d + 0.5 mm, center: [y_back + press_d, bz - press_y]) }
@@ -134,18 +154,11 @@ part "Case body" {
   sketch led_plan_2 on yz(-wide / 2 + wall + 0.3 mm) { spot = rect(6 mm, 5 mm, center: [y_back + usb_d, bz - usb_y + 11 mm]) }
   led_spot_2 = cut(led_plan_2, depth: wall - 0.3 mm)
 
-  // why: these two screws are metal, so they stay clear of the XIAO's antenna
-  let mount_z = bz - 13 mm
-  mount_holes = hole(cavity.floor, at: [[-16 mm, 0, mount_z + 7 mm], [16 mm, 0, mount_z + 7 mm]], d: 2.9 mm, countersink_d: 5.2 mm)
-
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame mount = place(origin: [0, deep, mount_z], z: [0, 1, 0], x: [1, 0, 0])
   frame cap_seat = place(origin: [wide / 2, y_back + press_d, bz - press_y], z: [1, 0, 0], x: [0, 1, 0])
   frame board_seat = place(origin: [bx, y_board, bz], z: [0, 0, 1], x: [1, 0, 0])
   frame right_sensor = place(origin: [side, front + 1.1 mm, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame left_sensor = place(origin: [-side, front + 1.1 mm, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame cover_screw_seat = place(origin: [0, seat_y, 7 mm], z: [0, 1, 0], x: [1, 0, 0])
-  frame mount_screw_a = place(origin: [-16 mm, deep - wall, mount_z + 7 mm], z: [0, -1, 0], x: [1, 0, 0])
-  frame mount_screw_b = place(origin: [16 mm, deep - wall, mount_z + 7 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame print_bed = place(shell_block.back, at: [0, 0])
 }
