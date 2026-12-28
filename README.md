@@ -1,0 +1,24 @@
+# Presence sensor
+
+A modular mmWave presence sensor with temperature and humidity, and optional light and CO2 sensing. It reports over Matter. One circuit board and one firmware serve every unit, with a small and a large enclosure.
+
+Status: design. Nothing is built yet.
+
+| Document | Covers |
+|---|---|
+| [Architecture](docs/architecture/00_introduction.md) | C4 model, product and board block diagrams, enclosures, ventilation, firmware behaviour |
+| [Interfaces](docs/api/00_interfaces.md) | Matter endpoints, serial console, settings, radar messages, Home Assistant rules |
+| [Decisions](docs/architecture/decisions/) | Fourteen decision records, with the options considered |
+| [Agreed design](docs/superpowers/specs/2026-12-28-presence-sensor-design.md) | Requirements and acceptance checks |
+| [Breadboard plan](docs/superpowers/plans/2026-12-28-presence-sensor-breadboard.md) | The first stage of the build |
+
+Build the documents with [techwright](https://github.com/markbac/techwright): `py-doc build` from this folder.
+
+## Contributing
+
+This repository is public. Do not add recordings from a real home, real device names, Wi-Fi details or Matter pairing codes. Keep personal notes in `local/`, which Git ignores.
+
+## Licence
+
+- Firmware, tools and documents: [MIT](LICENSE).
+- Hardware design, meaning the circuit board and enclosures with their drawings: [CERN-OHL-P-2.0](LICENSE-HARDWARE).

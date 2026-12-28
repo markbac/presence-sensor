@@ -1,0 +1,63 @@
+# Documentation of the presence sensor, built with py-doc, now called techwright (github.com/markbac/techwright).
+#   py-doc lint docs                                   check the writing
+#   py-doc build                                       Word, HTML and PDF in build/docs
+#   py-doc c4 up docs/architecture/workspace.dsl       arrange the C4 views
+
+project:
+  name: Presence sensor
+
+outputs:
+  docx:
+    dir: build/docs
+  html:
+    dir: build/docs
+  pdf:
+    dir: build/docs
+
+content:
+  generators:
+    - {type: glossary, source: docs/glossary.yml, output: docs/gen/glossary.md, title: Glossary}
+    - {type: adr-index, source: docs/architecture/decisions, output: docs/gen/decisions.md, title: Decision index}
+
+documents:
+  architecture:
+    sources:
+      - docs/architecture/00_introduction.md
+      - structurizr: docs/architecture/workspace.dsl   # context, containers, components, dynamic views, deployment
+        heading_offset: 1
+        diagrams: {engine: browser, format: png}
+      - docs/architecture/02_hardware.md
+      - docs/architecture/03_enclosures.md
+      - docs/architecture/04_firmware.md
+      - docs/architecture/05_decisions.md
+      - {file: docs/gen/decisions.md, heading_offset: 1}
+      - {collection: decisions, heading_offset: 1}
+      - docs/gen/glossary.md
+    outputs:
+      docx: {toc: true}
+      html: {toc: true}
+      pdf: {toc: true}
+
+  interfaces:
+    sources:
+      - docs/api/00_interfaces.md
+    outputs:
+      docx: {toc: true}
+      html: {toc: true}
+      pdf: {toc: true}
+
+collections:
+  decisions: [docs/architecture/decisions/*.md]
+
+diagrams:
+  mermaid:
+    theme: neutral
+
+lint:
+  exclude: [gen]
+  acronyms:
+    scope: document
+    allowed: [ADR, AD, ESP32, ESP, ESP8266, FF, GPIO, I2C, IP, JSON, JST, SH, HLK, IWR6843, IWRL6432, TI, BME688, SGP41, SHT41, BH1750, VL53L1X, SCD41, SDA, SCL, NVS, OUT, PCB, PIR, RX, TX, UART, USB, XIAO, LAN, IS, PS, CC, BY, NC, SA, CO2, VOC, DSL, GND, QT, STEMMA, IEEE, MB]
+
+reports:
+  path: build/docs/report.json
