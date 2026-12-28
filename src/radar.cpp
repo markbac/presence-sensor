@@ -7,7 +7,7 @@
 namespace {
 
 constexpr uint8_t kOutPin = D0, kTx2450 = D2, kRx2450 = D3, kTx2412 = D6, kRx2412 = D7;
-constexpr uint32_t kSilentMs = 10000, kReplyMs = 500, kRetryMs = 30000, kWakeMs = 3000;
+constexpr uint32_t kSilentMs = 10000, kReplyMs = 500, kRetryMs = 30000, kWakeMs = 3000, kGroupMs = 300;
 constexpr int kTries = 3, kBytesPerPoll = 256;
 
 bool started = false;
@@ -30,8 +30,12 @@ struct Setup {
   uint32_t sentMs = 0;
   bool active = false, failed = false;
   uint32_t failedMs = 0;
+  int stepCm = 0, bluetooth = 0;
 } job;
 Settings wanted;
+bool changed = false;     // `wanted` has not been sent yet
+uint32_t changedMs = 0;
+bool restarting = false;  // the module was told to restart, and has not sent a reading since
 int appliedStepCm = -1, appliedBluetooth = -1;  // -1: not known, so send everything
 
 void sendCurrent() {
@@ -52,6 +56,9 @@ void startSetup() {
   bool full = appliedStepCm != wanted.radar_step_cm || appliedBluetooth != wanted.radar_bluetooth;
   job.commands = radarSetup(wanted, full);
   if (full) appliedStepCm = appliedBluetooth = -1;  // until it has finished
+  job.stepCm = wanted.radar_step_cm;
+  job.bluetooth = wanted.radar_bluetooth;
+  changed = false;
   job.next = 0;
   job.tries = 0;
   job.active = true;
@@ -73,8 +80,9 @@ void onReply(const CommandReply &reply) {
   job.tries = 0;
   if (++job.next < job.commands.size()) return sendCurrent();
   job.active = job.failed = false;
-  appliedStepCm = wanted.radar_step_cm;
-  appliedBluetooth = wanted.radar_bluetooth;
+  restarting = reply.command == 0xA3;
+  appliedStepCm = job.stepCm;
+  appliedBluetooth = job.bluetooth;
   Serial.println("# radar: LD2412 set up");
 }
 
@@ -85,6 +93,8 @@ void pollSetup() {
     if (job.tries < kTries) sendCurrent();
     else failSetup();
   }
+  // Settings often change several at a time, so they are sent together, and never to a module that is restarting.
+  if (changed && !job.active && !restarting && now - changedMs >= kGroupMs) startSetup();
   if (job.failed && !job.active && seen2412 && millis() - job.failedMs >= kRetryMs) startSetup();
 }
 
@@ -110,6 +120,7 @@ void Radar::poll() {
     if (!parser2412.feed(b, reading)) continue;
     fresh = true;
     lastReadingMs = millis();
+    restarting = false;
     if (seen2412) continue;
     seen2412 = true;
     startSetup();  // the first reading shows that the module is ready
@@ -136,6 +147,7 @@ bool Radar::setupFailed() { return job.failed; }
 bool Radar::configure(const Settings &s) {
   if (!started) return false;
   wanted = s;
-  if (seen2412) startSetup();  // otherwise the first reading starts it
+  changed = seen2412;  // otherwise the first reading starts it
+  changedMs = millis();
   return true;
 }

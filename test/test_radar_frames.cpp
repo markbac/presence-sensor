@@ -204,7 +204,20 @@ static void testReplyFailure() {
   CHECK(feedReplies(p, ld2412Command(0xFF, {1, 0}), r) == 0);
 }
 
+static void testImpossibleValues() {
+  Ld2412Parser p;
+  RadarReading r{};
+  CHECK(feed(p, frame(2, 0, 1200), r) == 1);       // a little past the 10.5 m the module can report
+  CHECK(feed(p, frame(2, 0, 1201), r) == 0);
+  CHECK(feed(p, frame(1, 40000, 0), r) == 0);
+  CHECK(feed(p, frame(1, 100, 40000), r) == 1);    // the still distance does not count in this state
+  Bytes loud = kStillFrame;
+  loud[14] = 101;                                  // energy is 0 to 100
+  CHECK(feed(p, loud, r) == 0);
+}
+
 int main() {
+  testImpossibleValues();
   testBadTail();
   testReply();
   testReplyFailure();

@@ -56,6 +56,7 @@ void get(const std::string &key, const Reply &reply) {
     JsonObject all = doc["settings"].to<JsonObject>();
     for (const std::string &each : settingKeys()) putSetting(all[each].to<JsonVariant>(), each);
     all["wifi_ssid"] = Unit::access().ssid;
+    doc["wifi_password_set"] = !Unit::access().password.empty();
   } else if (getSetting(Unit::settings(), key, value)) {
     doc["key"] = key;
     putSetting(doc["value"].to<JsonVariant>(), key);
@@ -237,7 +238,7 @@ void Commands::run(const std::string &line, Reply reply) {
     status(doc);
     reply(doc);
   } else if (c.verb == "get") get(c.key, reply);
-  else if (c.verb == "set") set(c.key, c.value, reply);
+  else if (c.verb == "set") set(c.key, isAccessKey(c.key) ? c.exact : c.value, reply);
   else if (c.verb == "defaults") defaults(reply);
   else if (c.verb == "learn" && c.key == "close") learnClose(reply);
   else if (c.verb == "learn" && c.key == "temp") learnTemp(c.value, reply);

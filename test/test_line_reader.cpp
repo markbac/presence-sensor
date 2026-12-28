@@ -60,7 +60,15 @@ static void testSplitCommand() {
   CHECK(c.verb == "get" && c.key.empty() && c.value.empty());
 }
 
+// A Wi-Fi name or password may start or end with a space.
+static void testExactValue() {
+  CHECK(splitCommand("set wifi_ssid  my net ").exact == " my net ");
+  CHECK(splitCommand("set wifi_ssid home").exact == "home");
+  CHECK(splitCommand("set wifi_password ").exact.empty() && splitCommand("set wifi_password").exact.empty());
+}
+
 int main() {
+  testExactValue();
   testLineEndings();
   testArrivesInPieces();
   testBlankLinesIgnored();

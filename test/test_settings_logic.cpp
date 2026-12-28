@@ -102,7 +102,17 @@ static void testReadBackIsExact() {
   CHECK(b.heat_factor == a.heat_factor && b.temp_offset_c == a.temp_offset_c);
 }
 
+static void testSmallHeatFactorSurvives() {
+  for (const char *value : {"0.00005", "0.00001", "0.000123"}) {
+    Settings a, b;
+    std::string text;
+    CHECK(setSetting(a, "heat_factor", value).ok && getSetting(a, "heat_factor", text));
+    CHECK(text == value && setSetting(b, "heat_factor", text).ok && b.heat_factor == a.heat_factor);
+  }
+}
+
 int main() {
+  testSmallHeatFactorSurvives();
   testDefaults();
   testKeysFitNvs();
   testSetGood();

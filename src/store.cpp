@@ -67,13 +67,17 @@ bool Store::saveModules(uint8_t list) {
 Access Store::access() {
   Access a;
   Preferences prefs;
-  if (!prefs.begin(kNamespace, false)) return a;
+  if (!prefs.begin(kNamespace, false)) {
+    a.webPassword = newPassword();
+    a.stored = false;
+    return a;
+  }
   if (prefs.isKey(kSsid)) a.ssid = prefs.getString(kSsid).c_str();
   if (prefs.isKey(kPassword)) a.password = prefs.getString(kPassword).c_str();
   if (prefs.isKey(kWebPassword)) a.webPassword = prefs.getString(kWebPassword).c_str();
   if (a.webPassword.empty()) {
     a.webPassword = newPassword();
-    prefs.putString(kWebPassword, a.webPassword.c_str());
+    a.stored = prefs.putString(kWebPassword, a.webPassword.c_str()) > 0;
   }
   prefs.end();
   return a;

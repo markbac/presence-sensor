@@ -19,6 +19,7 @@ SETTINGS = {"name": "presence", "network": "wifi", "room_hold_s": 30, "close_ena
             "wifi_ssid": "Example network"}
 start = time.time()
 late = {}
+password_set = [True]
 
 
 def status():
@@ -57,7 +58,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/api/status":
                 return self.reply(status())
             if self.path == "/api/settings":
-                return self.reply({"ok": True, "settings": SETTINGS})
+                return self.reply({"ok": True, "settings": SETTINGS, "wifi_password_set": password_set[0]})
             if self.path == "/api/result":
                 return self.reply(late)
         self.send(b"Not found", "text/plain", 404)
@@ -67,6 +68,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/settings":
             if float(body.get("close_cm", 100)) > 300:
                 return self.reply({"ok": False, "error": "range", "message": "close_cm must be 30 to 300"}, 400)
+            if "wifi_password" in body:
+                password_set[0] = bool(body["wifi_password"])
             SETTINGS.update({k: v for k, v in body.items() if "password" not in k})
             return self.reply({"ok": True, "restart": "name" in body})
         if body["command"] == "learn close":

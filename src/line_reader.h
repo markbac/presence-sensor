@@ -32,7 +32,8 @@ class LineReader {
 };
 
 struct Command {
-  std::string verb, key, value;  // value is everything after the key
+  std::string verb, key, value;  // value is everything after the key, without spaces around it
+  std::string exact;             // the same with its spaces, for Wi-Fi names and passwords
 };
 
 // Splits "set name my room" into its three parts. Missing parts are empty.
@@ -43,7 +44,7 @@ inline Command splitCommand(const std::string &line) {
     text.erase(text.find_last_not_of(' ') + 1);
   };
   auto next = [&] {
-    trim(rest);
+    rest.erase(0, rest.find_first_not_of(' '));  // the end stays, for `exact`
     std::string word = rest.substr(0, rest.find(' '));
     rest.erase(0, word.size());
     return word;
@@ -51,6 +52,7 @@ inline Command splitCommand(const std::string &line) {
   Command command;
   command.verb = next();
   command.key = next();
+  if (!rest.empty()) command.exact = rest.substr(1);  // after the one space that ends the key
   trim(rest);
   command.value = rest;
   return command;

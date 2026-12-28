@@ -132,6 +132,7 @@ A fault is the name of a module that should answer but does not, or one of these
 | Fault | Meaning |
 |---|---|
 | `radar_setup` | The LD2412 did not accept its settings. The unit tries again every 30 s |
+| `storage` | The page password could not be stored, so it changes at the next start |
 | `heat` | The heat correction takes off more than 3 °C |
 | `hot` | The chip is above 85 °C |
 
@@ -158,7 +159,7 @@ A fault is the name of a module that should answer but does not, or one of these
 
 The two thresholds are starting points, to be tuned on the breadboard.
 
-Three more keys hold the Wi-Fi details. They need a restart. `get` shows only `wifi_ssid`, and no command shows the home Wi-Fi password.
+Three more keys hold the Wi-Fi details. They need a restart. `get` shows `wifi_ssid`, and `"wifi_password_set"` beside the settings. No command shows the home Wi-Fi password. Over USB, everything after the one space that follows the key counts, including more spaces.
 
 | Key | Limits | Meaning |
 |---|---|---|

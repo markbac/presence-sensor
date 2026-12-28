@@ -77,6 +77,8 @@ class Ld2412Parser {
       const uint8_t *data = d + 6;
       bool good = std::memcmp(data + length, kFooter, 4) == 0 && (data[0] == 0x01 || data[0] == 0x02) &&
                   data[1] == 0xAA && data[2] <= 3 && data[length - 2] == 0x55 && data[length - 1] == 0x00;
+      if (good && (data[2] & 1)) good = possible(data + 3);
+      if (good && (data[2] & 2)) good = possible(data + 6);
       if (!good) { buffer_.drop(1); continue; }
       out.moving = data[2] & 1;
       out.still = data[2] & 2;
@@ -91,6 +93,13 @@ class Ld2412Parser {
   }
 
  private:
+  // Distance and energy of one target. The module reports at most 14 steps of 75 cm.
+  static bool possible(const uint8_t *target) {
+    static constexpr uint16_t kFurthestCm = 1200;
+    static constexpr uint8_t kStrongest = 100;
+    return radar_detail::u16(target) <= kFurthestCm && target[2] <= kStrongest;
+  }
+
   radar_detail::FrameBuffer buffer_;
 };
 

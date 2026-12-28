@@ -3,13 +3,14 @@
 #include "check.h"
 
 static Settings stored;
+static bool passwordStored = true;
 static int matterStarts = 0, wifiStarts = 0, unpairs = 0, roomReports = 0;
 
 Settings Store::load() { return stored; }
 bool Store::save(const Settings &s) { return stored = s, true; }
 uint8_t Store::modules() { return LD2412 | SHT41; }
 bool Store::saveModules(uint8_t) { return true; }
-Access Store::access() { return {"", "", "examplepass"}; }
+Access Store::access() { return {"", "", "examplepass", passwordStored}; }
 bool Store::saveAccess(const Access &) { return true; }
 bool Store::clearAccess() { return true; }
 
@@ -105,7 +106,21 @@ static void testButtonClears() {
   CHECK(unpairs == 0 && ESP.restarts == 1 && stored.network == "wifi");
 }
 
+static void testUnstoredPasswordIsAFault() {
+  auto has = [] {
+    std::vector<std::string> faults = Unit::state().faults;
+    return std::find(faults.begin(), faults.end(), "storage") != faults.end();
+  };
+  boot("wifi");
+  CHECK(!has());
+  passwordStored = false;
+  boot("wifi");
+  CHECK(has());
+  passwordStored = true;
+}
+
 int main() {
+  testUnstoredPasswordIsAFault();
   testOneNetworkAtStart();
   testNewModeWaitsForTheRestart();
   testButtonSwitchesFromTheRunningMode();

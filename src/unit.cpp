@@ -123,8 +123,8 @@ void Unit::begin() {
   runningNetwork = live.network;
   wifi = Store::access();
   pinMode(kButtonPin, INPUT_PULLUP);
-  digitalWrite(LED_BUILTIN, HIGH);
   pinMode(LED_BUILTIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, HIGH);  // off. It has no effect before pinMode
   if (!matterWanted()) Net::begin(live, wifi);
   Radar::begin(live);
   uint8_t saved = Store::modules();
@@ -158,6 +158,7 @@ Unit::State Unit::state() {
   if (Radar::silent()) missing |= LD2412;
   s.faults = moduleNames(missing);
   if (Radar::setupFailed()) s.faults.push_back("radar_setup");
+  if (!wifi.stored) s.faults.push_back("storage");
   if (s.climate.takenOffC > kMuchHeatC) s.faults.push_back("heat");
   if (s.climate.chipHot) s.faults.push_back("hot");
   return s;
@@ -184,6 +185,7 @@ bool Unit::applyAccess(const Access &changed) {
     return false;
   }
   wifi = changed;
+  wifi.stored = true;
   return true;
 }
 

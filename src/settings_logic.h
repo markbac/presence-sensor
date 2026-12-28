@@ -76,8 +76,11 @@ inline const Spec *find(const std::string &key) {
 }
 
 inline std::string shortNumber(float v) {
-  char text[24];
-  std::snprintf(text, sizeof text, "%.6g", static_cast<double>(v));
+  char buffer[24];
+  std::snprintf(buffer, sizeof buffer, "%.7f", static_cast<double>(v));  // never 1e-05, which would be refused on loading
+  std::string text = buffer;
+  text.erase(text.find_last_not_of('0') + 1);
+  if (text.back() == '.') text.pop_back();
   return text;
 }
 

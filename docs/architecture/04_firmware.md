@@ -138,6 +138,7 @@ flowchart LR
 | Thread lost | Keeps sensing; the Matter library reconnects |
 | The unit restarts while it is setting up the LD2412 | Closes the module's configuration at the start, so that readings return |
 | Home Wi-Fi lost | Tries every 15 s, and makes its own Wi-Fi after a minute |
+| A radar message with an impossible distance or energy | Drops it. The limits are 1200 cm and 100 |
 | Setting out of range | Refuses it and keeps the old value |
 | Power returns | Starts as empty, then reports the first reading |
 

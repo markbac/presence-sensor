@@ -93,6 +93,7 @@ code{font-size:1.1em;letter-spacing:.03em;overflow-wrap:anywhere}
       <section style="margin-bottom:1rem">
         <h2>Name and network</h2>
         <div class="fields" data-group="network"></div>
+        <label style="display:flex;gap:.6rem;align-items:center;margin-top:1rem"><input type="checkbox" id="openWifi" style="width:22px;min-height:22px;margin:0">My home Wi-Fi has no password</label>
         <p id="pairing" style="margin-top:1rem" hidden></p>
         <div class="row" id="usbOnly" hidden><button type="button" id="showPassword">Show the page password</button><code id="password"></code></div>
       </section>
@@ -139,11 +140,11 @@ const FIELDS = {
     ["wifi_password", "Home Wi-Fi password", "leave empty to keep it"],
     ["web_password", "New page password", "10 characters or more, or empty to keep it"]]
 };
-const FAULTS = {radar_setup: "The radar did not accept its settings", heat: "The unit is warm inside. Improve its ventilation",
+const FAULTS = {storage: "The page password could not be stored, so it changes at the next start", radar_setup: "The radar did not accept its settings", heat: "The unit is warm inside. Improve its ventilation",
   hot: "The chip is too hot", ld2412: "The radar (LD2412) does not answer", sht41: "The temperature sensor (SHT41) does not answer",
   bh1750: "The light sensor (BH1750) does not answer", scd41: "The CO2 sensor (SCD41) does not answer",
   ld2450: "The second radar (LD2450) does not answer", vl53l1x: "The laser sensor (VL53L1X) does not answer"};
-let link = null, saved = {}, failures = 0;
+let link = null, saved = {}, passwordSet = false, failures = 0;
 const wait = ms => new Promise(done => setTimeout(done, ms));
 
 // ---- Two ways to reach the unit. Both take a command and give back its JSON reply.
@@ -269,6 +270,8 @@ async function loadSettings() {
   const reply = await link.run("get");
   if (!reply.ok) throw new Error(reply.message);
   saved = reply.settings;
+  passwordSet = reply.wifi_password_set;
+  $("openWifi").checked = Boolean(saved.wifi_ssid) && !passwordSet;
   for (const input of inputs()) input.value = saved[input.name] ?? "";
 }
 
@@ -369,6 +372,7 @@ $("settings").addEventListener("submit", event => {
       const same = input.type === "number" ? Number(input.value) === Number(saved[input.name]) : input.value === String(saved[input.name] ?? "");
       if (!same) changes[input.name] = input.value;
     }
+    if (!changes.wifi_password && $("openWifi").checked && passwordSet) changes.wifi_password = "";
     if (!Object.keys(changes).length) return say("Nothing has changed");
     if (changes.network === "thread" && link === web && !confirm("In Thread mode the unit has no web page. To change settings after the restart you need a USB cable, or the button. Continue?")) return;
     const reply = await link.change(changes);

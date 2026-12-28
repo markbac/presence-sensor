@@ -11,6 +11,7 @@ struct Access {
   std::string ssid;         // the home network. Empty: the unit makes its own Wi-Fi
   std::string password;     // empty for an open network
   std::string webPassword;  // for the page, the API and the unit's own Wi-Fi
+  bool stored = true;       // false when a new web password could not be saved
 };
 
 inline bool isAccessKey(const std::string &key) {
