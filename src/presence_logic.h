@@ -43,7 +43,7 @@ class ClosePresence {
         if (gone) enter(Leaving, nowMs);
         break;
       case Leaving:
-        if (within) state_ = Close;
+        if (!gone) state_ = Close;  // the edge counts, or one missed reading would switch off someone sitting there
         else if (elapsed(nowMs, offS)) state_ = Away;
         break;
     }
@@ -78,6 +78,7 @@ inline LearnResult learnClose(std::vector<uint16_t> nearestCm) {
   std::sort(nearestCm.begin(), nearestCm.end());
   auto percentile = [&](size_t p) { return int(nearestCm[(nearestCm.size() - 1) * p / 100]); };
   if (percentile(90) - percentile(10) > kWidestCm) return {false, 0, "spread"};
+  if (percentile(50) > kHighestCm) return {false, 0, "range"};  // too far for close to ever turn on
   int close = std::clamp(percentile(50) + kMarginCm, kLowestCm, kHighestCm);
   return {true, static_cast<uint16_t>(close), nullptr};
 }

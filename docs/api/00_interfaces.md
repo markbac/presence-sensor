@@ -94,7 +94,7 @@ The first line answers `set`, the second `get close_cm`, and the third `get`, wh
 | `command` | Unknown command, or the line is too long |
 | `key` | Unknown setting |
 | `value` | Not a number, or not one of the choices |
-| `range` | Outside the limits |
+| `range` | Outside the limits, or a learn gave a result outside them |
 | `save` | The setting could not be stored. The old value stays |
 | `busy` | A learn is already running |
 | `spread` | The learn readings varied too much, or there were fewer than 20 |

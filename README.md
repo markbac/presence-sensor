@@ -2,7 +2,7 @@
 
 A modular mmWave presence sensor with temperature and humidity, and optional light and CO2 sensing. It reports over Matter. One circuit board and one firmware serve every unit, with a small and a large enclosure.
 
-Status: design. Nothing is built yet.
+Status: design, with the first firmware logic on the `breadboard` branch. Nothing has run on a board yet.
 
 | Document | Covers |
 |---|---|

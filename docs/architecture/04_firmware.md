@@ -55,7 +55,7 @@ stateDiagram-v2
   Arriving --> Away: nearest > close_cm, or no target
   Arriving --> Close: close_on_s passes (3 s)
   Close --> Leaving: nearest > close_cm + 25, or no target
-  Leaving --> Close: nearest <= close_cm
+  Leaving --> Close: nearest <= close_cm + 25
   Leaving --> Away: close_off_s passes (30 s)
 ```
 
@@ -75,7 +75,7 @@ flowchart LR
 ```
 
 - `heat_factor` starts at 0, which means no correction. `learn temp <reading>` works it out from a trusted thermometer.
-- The learn is refused until the unit has run for 2 hours, or if the chip is less than 5 °C warmer than the SHT41.
+- The learn is refused until the unit has run for 2 hours, or if the chip is less than 5 °C warmer than the SHT41. It is also refused if more than 6 °C would have to come off.
 - The correction never takes off more than 6 °C. Above 3 °C, `status` shows the fault `heat`: improve the ventilation.
 - Cooler air of the same moisture has a higher relative humidity, so humidity is multiplied by the ratio of saturation pressures at the two temperatures and limited to 100 %.
 - The processor runs at 80 MHz to make less heat. If the chip passes 85 °C, `status` shows the fault `hot`.

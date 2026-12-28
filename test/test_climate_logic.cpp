@@ -41,21 +41,31 @@ static void testOffset() {
 }
 
 static void testLearn() {
-  HeatLearn r = learnHeat(22.0f, 42.0f, 20.0f, 7200);
+  HeatLearn r = learnHeat(22.0f, 42.0f, 20.0f, 0.0f, 7200);
   CHECK(r.ok && near(r.factor, 0.10f, 0.001f));
 }
 
 static bool refused(const HeatLearn &r, const char *error) { return !r.ok && std::strcmp(r.error, error) == 0; }
 
 static void testLearnEarly() {
-  CHECK(refused(learnHeat(22.0f, 42.0f, 20.0f, 7199), "warmup"));
-  CHECK(refused(learnHeat(22.0f, 26.0f, 21.0f, 7200), "warmup"));
-  CHECK(refused(learnHeat(NAN, 42.0f, 20.0f, 7200), "warmup"));
+  CHECK(refused(learnHeat(22.0f, 42.0f, 20.0f, 0.0f, 7199), "warmup"));
+  CHECK(refused(learnHeat(22.0f, 26.0f, 21.0f, 0.0f, 7200), "warmup"));
+  CHECK(refused(learnHeat(NAN, 42.0f, 20.0f, 0.0f, 7200), "warmup"));
 }
 
 static void testLearnRange() {
-  CHECK(refused(learnHeat(22.0f, 42.0f, 23.0f, 7200), "range"));
-  CHECK(refused(learnHeat(22.0f, 42.0f, 11.0f, 7200), "range"));
+  CHECK(refused(learnHeat(22.0f, 42.0f, 23.0f, 0.0f, 7200), "range"));
+  CHECK(refused(learnHeat(22.0f, 42.0f, 11.0f, 0.0f, 7200), "range"));
+}
+
+static void testLearnWithOffset() {
+  HeatLearn r = learnHeat(22.0f, 42.0f, 20.0f, -1.0f, 7200);
+  CHECK(r.ok && near(correctHeat(22.0f, 45.0f, 42.0f, r.factor, -1.0f).tempC, 20.0f));
+}
+
+static void testLearnBeyondCap() {
+  CHECK(refused(learnHeat(28.0f, 48.0f, 20.0f, 0.0f, 7200), "range"));  // needs 8 C off, and 6 is the most
+  CHECK(learnHeat(26.0f, 46.0f, 20.0f, 0.0f, 7200).ok);
 }
 
 static void testWorthSending() {
@@ -93,6 +103,8 @@ int main() {
   testLearn();
   testLearnEarly();
   testLearnRange();
+  testLearnWithOffset();
+  testLearnBeyondCap();
   testWorthSending();
   testLux();
   testAir();

@@ -64,6 +64,14 @@ static void testCloseEdge() {
   CHECK(!stay(close, 130, 693800, 300));
 }
 
+static void testCloseDropoutAtTheEdge() {
+  ClosePresence close;
+  CHECK(stay(close, 95, 0, 3500));
+  CHECK(stay(close, 110, 3600, 5000));  // still sitting there, inside the extra 25 cm
+  CHECK(stay(close, 0, 8700, 0));       // one reading without a target
+  CHECK(stay(close, 110, 8800, 120000));
+}
+
 static void testCloseReturns() {
   ClosePresence close;
   CHECK(stay(close, 80, 0, 3500));
@@ -118,6 +126,14 @@ static void testLearnLimits() {
   CHECK(learnClose(std::vector<uint16_t>(25, 295)).closeCm == 300);
 }
 
+static void testLearnTooFar() {
+  for (uint16_t cm : {301, 320, 500}) {
+    LearnResult r = learnClose(std::vector<uint16_t>(25, cm));
+    CHECK(!r.ok && std::strcmp(r.error, "range") == 0);
+  }
+  CHECK(learnClose(std::vector<uint16_t>(25, 300)).ok);
+}
+
 int main() {
   testRoomOnAtOnce();
   testRoomHolds();
@@ -126,6 +142,7 @@ int main() {
   testCloseNeeds3s();
   testWalkPast();
   testCloseEdge();
+  testCloseDropoutAtTheEdge();
   testCloseReturns();
   testCloseNoTarget();
   testCloseWrap();
@@ -134,5 +151,6 @@ int main() {
   testLearnSpread();
   testLearnOneStray();
   testLearnLimits();
+  testLearnTooFar();
   return checkResult();
 }

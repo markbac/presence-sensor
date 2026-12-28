@@ -69,12 +69,12 @@ Tasks 1 to 5 need no parts. Tasks 6 to 9 can be compiled without parts, but need
 **Interfaces:**
 - Produces: `void Console::begin(); void Console::poll();` and `void Console::reply(const JsonDocument &doc);`
 
-- [ ] **Step 1:** Create the branch `breadboard` from `main`.
-- [ ] **Step 2:** Write `platformio.ini` with one environment `xiao`, using the values in Global Constraints and `bblanchon/ArduinoJson@^7`.
-- [ ] **Step 3:** Write `test/run.sh`: compile each `test/test_*.cpp` with `g++ -std=c++17 -Wall -Wextra -Werror` into `build/`, run each, and stop at the first failure.
-- [ ] **Step 4:** Implement the console: read a line of up to 96 characters without blocking, answer `help`, and answer anything else with error `command`.
-- [ ] **Step 5:** Run `pio run`. Expected: SUCCESS, and flash use below 3145728 bytes.
-- [ ] **Step 6:** Commit: `project and console`
+- [x] **Step 1:** Create the branch `breadboard` from `main`.
+- [x] **Step 2:** Write `platformio.ini` with one environment `xiao`, using the values in Global Constraints and `bblanchon/ArduinoJson@^7`.
+- [x] **Step 3:** Write `test/run.sh`: compile each `test/test_*.cpp` with `g++ -std=c++17 -Wall -Wextra -Werror` into `build/`, run each, and stop at the first failure.
+- [x] **Step 4:** Implement the console: read a line of up to 96 characters without blocking, answer `help`, and answer anything else with error `command`.
+- [x] **Step 5:** Run `pio run`. Expected: SUCCESS, and flash use below 3145728 bytes.
+- [x] **Step 6:** Commit: `project and console`
 
 ### Task 2: Radar messages
 
@@ -91,7 +91,7 @@ class Ld2450Parser { public: bool feed(uint8_t b, Position (&out)[3]); };
 std::vector<uint8_t> ld2412Command(uint8_t cmd, const std::vector<uint8_t> &data = {});
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 ```cpp
 // F4F3F2F1 0B00 02 AA 02 0000 00 F000 3C 55 00 F8F7F6F5 : still at 240 cm, energy 60
 testStillFrame:      r.still && !r.moving && r.stillCm == 240 && r.stillEnergy == 60 && r.nearestCm() == 240
@@ -107,10 +107,10 @@ testCommandEnable:   ld2412Command(0xFF,{1,0}) == FD FC FB FA 04 00 FF 00 01 00 
 testCommandEnd:      ld2412Command(0xFE)       == FD FC FB FA 02 00 FE 00 04 03 02 01
 testLd2450Signs:     x bytes 0E 03 -> -782; y bytes B1 86 -> +1713; an all-zero target -> !present
 ```
-- [ ] **Step 2:** Run `bash test/run.sh`. Expected: fails to compile, `radar_frames.h` missing.
-- [ ] **Step 3:** Implement. Use a 64-byte buffer. When a frame is invalid, drop one byte and search again for the header.
-- [ ] **Step 4:** Run `bash test/run.sh`. Expected: PASS.
-- [ ] **Step 5:** Commit: `read LD2412 and LD2450 messages`
+- [x] **Step 2:** Run `bash test/run.sh`. Expected: fails to compile, `radar_frames.h` missing.
+- [x] **Step 3:** Implement. Use a 64-byte buffer. When a frame is invalid, drop one byte and search again for the header.
+- [x] **Step 4:** Run `bash test/run.sh`. Expected: PASS.
+- [x] **Step 5:** Commit: `read LD2412 and LD2450 messages`
 
 ### Task 3: Presence logic
 
@@ -122,11 +122,11 @@ testLd2450Signs:     x bytes 0E 03 -> -782; y bytes B1 86 -> +1713; an all-zero 
 ```cpp
 class RoomPresence  { public: bool update(bool any, uint32_t nowMs, uint16_t holdS); };          // returns occupied
 class ClosePresence { public: bool update(uint16_t nearestCm, uint32_t nowMs, uint16_t closeCm, uint16_t onS, uint16_t offS); };
-struct LearnResult { bool ok; uint16_t closeCm; const char *error; };                            // error: "spread"
+struct LearnResult { bool ok; uint16_t closeCm; const char *error; };                            // error: "spread" or "range"
 LearnResult learnClose(std::vector<uint16_t> nearestCm);   // zeros are ignored
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 ```cpp
 testRoomOnAtOnce:     first target -> true
 testRoomHolds:        target at 0, none until 29.9 s -> true; at 30.1 s -> false
@@ -143,10 +143,10 @@ testLearnFew:         19 readings -> error "spread"
 testLearnSpread:      half at 80, half at 250 -> error "spread"   // 90th minus 10th percentile above 100
 testLearnLimits:      25 readings of 295 -> closeCm == 300
 ```
-- [ ] **Step 2:** Run `bash test/run.sh`. Expected: fails, header missing.
-- [ ] **Step 3:** Implement. Compare times only as `uint32_t(now - then) >= limit`.
-- [ ] **Step 4:** Run `bash test/run.sh`. Expected: PASS.
-- [ ] **Step 5:** Commit: `room and close presence`
+- [x] **Step 2:** Run `bash test/run.sh`. Expected: fails, header missing.
+- [x] **Step 3:** Implement. Compare times only as `uint32_t(now - then) >= limit`.
+- [x] **Step 4:** Run `bash test/run.sh`. Expected: PASS.
+- [x] **Step 5:** Commit: `room and close presence`
 
 ### Task 4: Climate logic
 
@@ -158,14 +158,14 @@ testLearnLimits:      25 readings of 295 -> closeCm == 300
 struct Climate { float tempC, humidity, takenOffC; };
 Climate correctHeat(float sensorC, float sensorRh, float chipC, float heatFactor, float offsetC);
 struct HeatLearn { bool ok; float factor; const char *error; };                                  // error: "warmup" or "range"
-HeatLearn learnHeat(float sensorC, float chipC, float referenceC, uint32_t uptimeS);
+HeatLearn learnHeat(float sensorC, float chipC, float referenceC, float offsetC, uint32_t uptimeS);
 bool worthSending(float last, float now, float step);                                            // true when last is NAN
 float luxToSend(float lux);                                                                      // never below 1.0
 enum class AirLevel : uint8_t { Good = 1, Fair, Moderate, Poor, VeryPoor };                      // matches Matter's values
 AirLevel airLevel(uint16_t co2ppm);
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 ```cpp
 testNoCorrection:   factor 0, offset 0 -> unchanged
 testHeat:           sensor 22.0, chip 42.0, factor 0.10 -> 20.0
@@ -180,10 +180,10 @@ testLearnRange:     needed factor below 0 or above 0.5 -> "range"
 testLux:            0 -> 1.0;  0.4 -> 1.0;  12 -> 12
 testAir:            799 Good, 800 Fair, 1000 Moderate, 1400 Poor, 2000 VeryPoor
 ```
-- [ ] **Step 2:** Run `bash test/run.sh`. Expected: fails, header missing.
-- [ ] **Step 3:** Implement. Saturation pressure: `6.112 * exp(17.62 * t / (243.12 + t))`.
-- [ ] **Step 4:** Run `bash test/run.sh`. Expected: PASS.
-- [ ] **Step 5:** Commit: `heat correction and air quality levels`
+- [x] **Step 2:** Run `bash test/run.sh`. Expected: fails, header missing.
+- [x] **Step 3:** Implement. Saturation pressure: `6.112 * exp(17.62 * t / (243.12 + t))`.
+- [x] **Step 4:** Run `bash test/run.sh`. Expected: PASS.
+- [x] **Step 5:** Commit: `heat correction and air quality levels`
 
 ### Task 5: Settings and the module list
 
@@ -204,7 +204,7 @@ std::vector<Ep> endpointsFor(uint8_t list, bool closeEnabled);
 namespace Store { Settings load(); bool save(const Settings &); uint8_t modules(); bool saveModules(uint8_t); }
 ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 ```cpp
 testDefaults:       every default in the interface spec's settings table
 testSetGood:        close_cm 120 -> ok, no restart;  close_enabled 1 -> ok, restart
@@ -220,11 +220,11 @@ testNewModule:      planModules(LD2412|SHT41, LD2412|SHT41|SCD41) -> list unchan
 testOrder:          LD2412|SHT41|BH1750|SCD41, close on -> Room, Temperature, Humidity, Light, Close, Air
 testOrderSmall:     LD2412|SHT41, close off -> Room, Temperature, Humidity
 ```
-- [ ] **Step 2:** Run `bash test/run.sh`. Expected: fails, headers missing.
-- [ ] **Step 3:** Implement the two headers, then `Store` with `Preferences`, namespace `sensor`.
-- [ ] **Step 4:** Add `get`, `set`, `defaults` and `restart` to the console, with the replies in the interface spec.
-- [ ] **Step 5:** Run `bash test/run.sh && pio run`. Expected: PASS and SUCCESS.
-- [ ] **Step 6:** Commit: `settings and module list`
+- [x] **Step 2:** Run `bash test/run.sh`. Expected: fails, headers missing.
+- [x] **Step 3:** Implement the two headers, then `Store` with `Preferences`, namespace `sensor`.
+- [x] **Step 4:** Add `get`, `set`, `defaults` and `restart` to the console, with the replies in the interface spec.
+- [x] **Step 5:** Run `bash test/run.sh && pio run`. Expected: PASS and SUCCESS.
+- [x] **Step 6:** Commit: `settings and module list`
 
 ### Task 6: Radar on the bench
 

@@ -12,11 +12,12 @@ struct Climate {
 
 inline float saturationPressure(float c) { return 6.112f * std::exp(17.62f * c / (243.12f + c)); }
 
+static constexpr float kMostHeatC = 6.0f;  // the most the correction takes off
+
 // room = sensor - heatFactor x (chip - sensor) + offset, with humidity recalculated for the new temperature.
 inline Climate correctHeat(float sensorC, float sensorRh, float chipC, float heatFactor, float offsetC) {
-  static constexpr float kMostC = 6.0f;
   float extra = std::isnan(chipC) ? 0.0f : std::max(0.0f, chipC - sensorC);
-  float takenOff = std::min(kMostC, heatFactor * extra);
+  float takenOff = std::min(kMostHeatC, heatFactor * extra);
   float room = sensorC - takenOff + offsetC;
   float humidity = sensorRh * saturationPressure(sensorC) / saturationPressure(room);
   return {room, std::clamp(humidity, 0.0f, 100.0f), takenOff};
@@ -28,14 +29,15 @@ struct HeatLearn {
   const char *error;
 };
 
-// Works out the heat factor from a trusted thermometer.
-inline HeatLearn learnHeat(float sensorC, float chipC, float referenceC, uint32_t uptimeS) {
+// Works out the heat factor from a trusted thermometer, so that the corrected value, offset included, matches it.
+inline HeatLearn learnHeat(float sensorC, float chipC, float referenceC, float offsetC, uint32_t uptimeS) {
   static constexpr uint32_t kWarmS = 7200;
   static constexpr float kLeastC = 5.0f, kHighest = 0.5f;
   bool warm = uptimeS >= kWarmS && chipC - sensorC >= kLeastC;  // false when either was never read
   if (!warm) return {false, 0.0f, "warmup"};
-  float factor = (sensorC - referenceC) / (chipC - sensorC);
-  if (!(factor >= 0.0f && factor <= kHighest)) return {false, 0.0f, "range"};
+  float heatC = sensorC + offsetC - referenceC;
+  float factor = heatC / (chipC - sensorC);
+  if (!(factor >= 0.0f && factor <= kHighest && heatC <= kMostHeatC)) return {false, 0.0f, "range"};
   return {true, factor, nullptr};
 }
 
