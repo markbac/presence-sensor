@@ -14,10 +14,12 @@ Status: design, with the firmware on the `breadboard` branch. It compiles and it
 
 ## Change the settings
 
-- **With a USB cable:** open `web/index.html` in Chrome or Edge on a computer, and choose Connect.
+- **With a USB cable:** open [the settings page](https://markbac.github.io/presence-sensor/) in Chrome or Edge on a computer, and choose Connect. The settings go straight from the browser to the unit.
 - **Over Wi-Fi:** hold the button for 3 to 10 seconds and let go. Then open the unit's page, as described under [Web page and API](docs/api/00_interfaces.md#web-page-and-api).
 
 To try the page without a unit, run `python test/fake_unit.py`.
+
+The settings page is the `web` folder, published from the `gh-pages` branch. After a change to it, run `git subtree push --prefix web origin gh-pages`.
 
 Build the documents with [techwright](https://github.com/markbac/techwright): `py-doc build` from this folder.
 
