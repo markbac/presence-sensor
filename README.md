@@ -2,6 +2,14 @@
 
 A modular mmWave presence sensor with temperature and humidity, and optional light and CO2 sensing. It reports over Matter on Thread. In Wi-Fi mode it has a web page and an API instead. One circuit board and one firmware serve every unit, with a small and a large enclosure.
 
+![Small and large case on their feet](docs/architecture/images/enclosures.png)
+
+| Front of the board | Back of the board |
+|---|---|
+| ![Front of the board, with the radar sockets and logo](docs/architecture/images/board-front.png) | ![Back of the board, with the XIAO sockets, button and sensor sockets](docs/architecture/images/board-back.png) |
+
+These are computer drawings. No board or case has been made yet.
+
 Status: design, with the firmware on the `breadboard` branch. It compiles and its logic is tested on a PC, but nothing has run on a board yet.
 
 | Document | Covers |

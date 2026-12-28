@@ -2,6 +2,14 @@
 
 A small and a large case, each on a weighted foot. **Nothing has been printed yet**, so expect to adjust the fits. They were designed as solid models and checked there for clashes.
 
+![Small and large case on their feet](../../docs/architecture/images/enclosures.png)
+
+![Back of both cases, with the cable clamped in the foot](../../docs/architecture/images/enclosure-cable.png)
+
+![Inside the large case](../../docs/architecture/images/enclosure-inside.png)
+
+The foot is a separate part. The case stands without it, but then it tips easily, the cable is not held, and the bottom slots are blocked. Without the foot, stick rubber feet on the case.
+
 | Folder | What it holds |
 |---|---|
 | `print/` | An STL for each part, and two 3MF plates with everything except the light window |

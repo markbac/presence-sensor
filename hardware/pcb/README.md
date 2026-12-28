@@ -15,6 +15,10 @@ Run `KICAD=/path/to/KiCad ./build.sh` in Git Bash. It takes about a minute. Chan
 
 ## What is printed on it
 
+![Front of the board](images/board-top.png)
+
+![Back of the board](images/board-bottom.png)
+
 - **Front:** pin names for both radars and the XIAO, which way the LD2450 lies, the Neutralino logo, and a box to write the room in.
 - **Back:** part numbers and values, pin names, test pads, the sensor pin order, and what holding the button does.
 
