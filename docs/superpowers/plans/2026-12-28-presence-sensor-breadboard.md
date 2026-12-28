@@ -234,11 +234,11 @@ testOrderSmall:     LD2412|SHT41, close off -> Room, Temperature, Humidity
 - Consumes: Tasks 2, 3 and 5
 - Produces: `namespace Radar { void begin(const Settings &); void poll(); bool latest(RadarReading &); bool silent(); bool outPin(); bool found2412(); bool found2450(); bool configure(const Settings &); }`
 
-- [ ] **Step 1:** Implement. LD2412 on `Serial1` (RX 17, TX 16, 115200) and LD2450 on `Serial0` (RX 21, TX 2, 256000). OUT uses `INPUT_PULLDOWN`. `silent()` is true after 10 s without a reading.
-- [ ] **Step 2:** `configure` sends, between `FF` and `FE`: step `01`, range `02` (first step 1, last step `range_cm / radar_step_cm` rounded up and at most 14, timeout 5 s, OUT high when present), thresholds `03` and `04` with ignored steps at 100, then Bluetooth `A4`, then restart `A3`. It checks each reply for success.
-- [ ] **Step 3:** Add `status`, `watch` and `learn close` to the console. When the radar is silent, the room uses `outPin()`.
-- [ ] **Step 4:** Write `watch_log.py <port> <minutes> <label>`: turns `watch on` and saves time, state, distances, energies, room and close to `build/<label>.csv`.
-- [ ] **Step 5:** Run `pio run`. Expected: SUCCESS.
+- [x] **Step 1:** Implement. LD2412 on `Serial1` (RX 17, TX 16, 115200) and LD2450 on `Serial0` (RX 21, TX 2, 256000). OUT uses `INPUT_PULLDOWN`. `silent()` is true after 10 s without a reading.
+- [x] **Step 2:** `configure` sends, between `FF` and `FE`: step `01`, range `02` (first step 1, last step `range_cm / radar_step_cm` rounded up and at most 14, timeout 5 s, OUT high when present), thresholds `03` and `04` with ignored steps at 100, then Bluetooth `A4`, then restart `A3`. It checks each reply for success.
+- [x] **Step 3:** Add `status`, `watch` and `learn close` to the console. When the radar is silent, the room uses `outPin()`.
+- [x] **Step 4:** Write `watch_log.py <port> <minutes> <label>`: turns `watch on` and saves time, state, distances, energies, room and close to `build/<label>.csv`.
+- [x] **Step 5:** Run `pio run`. Expected: SUCCESS.
 - [ ] **Step 6 (parts needed):** Photograph the module and note its pin order, pin spacing and size in `docs/architecture/02_hardware.md`. **Check the 5V and GND pins on the module's own markings before connecting.**
 - [ ] **Step 7:** Wire the LD2412 with 100 uF and 100 nF across its 5V and GND. Measure the USB current. Expected: below 700 mA.
 - [ ] **Step 8:** Flash with `pio run -t upload`. Run `watch on` and walk to 1, 2 and 4 m. Expected: each distance within 0.5 m.
@@ -253,9 +253,9 @@ testOrderSmall:     LD2412|SHT41, close off -> Room, Temperature, Humidity
 - Consumes: Tasks 4 and 5
 - Produces: `namespace Climates { uint8_t probe(); void begin(uint8_t modules); void poll(const Settings &); struct Values { float tempC, humidity, lux, rawC, rawRh, chipC; int co2; }; Values values(); uint8_t faults(); }` where NAN or -1 means never read
 
-- [ ] **Step 1:** Implement at 100 kHz without a library. SHT41: command `FD`, read 6 bytes after 10 ms, check both CRCs (polynomial 31, start FF). BH1750: command `10`, lux is the count divided by 1.2. Start a reading in one pass and collect it in a later one.
-- [ ] **Step 2:** Average the chip temperature over 5 minutes. Add `learn temp`, `rescan`, and the faults `heat` and `hot`.
-- [ ] **Step 3:** Run `bash test/run.sh && pio run`. Expected: PASS and SUCCESS.
+- [x] **Step 1:** Implement at 100 kHz without a library. SHT41: command `FD`, read 6 bytes after 10 ms, check both CRCs (polynomial 31, start FF). BH1750: command `20`, one reading at a time so that it recovers after its cable was pulled, lux is the count divided by 1.2. Start a reading in one pass and collect it in a later one.
+- [x] **Step 2:** Average the chip temperature over 5 minutes. Add `learn temp`, `rescan`, and the faults `heat` and `hot`.
+- [x] **Step 3:** Run `bash test/run.sh && pio run`. Expected: PASS and SUCCESS.
 - [ ] **Step 4 (parts needed):** Fit both modules. Cover the BH1750 completely. Expected: `lux` is 0 in `status`, with no error in the log.
 - [ ] **Step 5:** Pull out the BH1750 cable. Expected: fault `bh1750` within 30 s, the last value kept, and recovery within 30 s of refitting.
 - [ ] **Step 6:** Commit: `temperature, humidity and light`

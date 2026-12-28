@@ -76,7 +76,7 @@ class Ld2412Parser {
       if (buffer_.size() < length + kAround) return false;
       const uint8_t *data = d + 6;
       bool good = std::memcmp(data + length, kFooter, 4) == 0 && (data[0] == 0x01 || data[0] == 0x02) &&
-                  data[1] == 0xAA && data[2] <= 3 && data[length - 2] == 0x55;
+                  data[1] == 0xAA && data[2] <= 3 && data[length - 2] == 0x55 && data[length - 1] == 0x00;
       if (!good) { buffer_.drop(1); continue; }
       out.moving = data[2] & 1;
       out.still = data[2] & 2;
@@ -84,6 +84,41 @@ class Ld2412Parser {
       out.movingEnergy = data[5];
       out.stillCm = radar_detail::u16(data + 6);
       out.stillEnergy = data[8];
+      buffer_.drop(length + kAround);
+      return true;
+    }
+    return false;
+  }
+
+ private:
+  radar_detail::FrameBuffer buffer_;
+};
+
+struct CommandReply {
+  uint8_t command;
+  bool ok;
+};
+
+// Reads the LD2412's answers to commands. They arrive between readings, so both parsers see every byte.
+class Ld2412ReplyParser {
+ public:
+  bool feed(uint8_t b, CommandReply &out) {
+    static constexpr uint8_t kHeader[4] = {0xFD, 0xFC, 0xFB, 0xFA};
+    static constexpr uint8_t kFooter[4] = {0x04, 0x03, 0x02, 0x01};
+    static constexpr size_t kAround = 10;
+    static constexpr size_t kShortest = 4;  // command and status
+    buffer_.push(b);
+    while (buffer_.size() > 0) {
+      const uint8_t *d = buffer_.data();
+      if (!buffer_.headerFits(kHeader)) { buffer_.drop(1); continue; }
+      if (buffer_.size() < 6) return false;
+      size_t length = radar_detail::u16(d + 4);
+      if (length < kShortest || length + kAround > buffer_.kSize) { buffer_.drop(1); continue; }
+      if (buffer_.size() < length + kAround) return false;
+      bool good = std::memcmp(d + 6 + length, kFooter, 4) == 0 && d[7] == 0x01;
+      if (!good) { buffer_.drop(1); continue; }
+      out.command = d[6];
+      out.ok = radar_detail::u16(d + 8) == 0;
       buffer_.drop(length + kAround);
       return true;
     }

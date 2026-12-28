@@ -1,18 +1,15 @@
 #include <Arduino.h>
 
 #include "console.h"
-#include "store.h"
-
-namespace {
-Settings settings;
-}
+#include "unit.h"
 
 void setup() {
-  settings = Store::load();
-  Console::begin(settings);
+  Console::begin();
+  Unit::begin();
 }
 
 void loop() {
   Console::poll();
+  Unit::poll();
   delay(1);
 }

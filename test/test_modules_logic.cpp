@@ -1,3 +1,4 @@
+#include <string>
 #include <vector>
 
 #include "check.h"
@@ -37,7 +38,13 @@ static void testOrderSmall() {
   CHECK(endpointsFor(LD2412 | SHT41, false) == (std::vector<Ep>{Ep::Room, Ep::Temperature, Ep::Humidity}));
 }
 
+static void testNames() {
+  CHECK(moduleNames(LD2412 | BH1750) == (std::vector<std::string>{"ld2412", "bh1750"}));
+  CHECK(moduleNames(0).empty() && moduleNames(63).size() == 6);
+}
+
 int main() {
+  testNames();
   testFirstStart();
   testFirstBare();
   testFirstWithoutRadar();

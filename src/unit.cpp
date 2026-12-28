@@ -1,0 +1,134 @@
+#include "unit.h"
+
+#include <Arduino.h>
+
+#include "radar.h"
+#include "radar_setup.h"
+#include "store.h"
+
+namespace {
+
+constexpr uint32_t kProbeMs = 2000, kProbeAgainMs = 5000, kLearnMs = 10000;
+constexpr float kMuchHeatC = 3.0f;
+
+Settings live;
+ModulePlan plan{};
+uint32_t probeAtMs = 0;
+
+RoomPresence roomLogic;
+ClosePresence closeLogic;
+RadarReading radar{};
+bool room = false, isClose = false;
+std::function<void()> readingCallback;
+
+std::vector<uint16_t> learned;
+std::function<void(const LearnResult &)> learnDone;
+uint32_t learnStartMs = 0;
+
+uint8_t findModules() {
+  uint8_t found = Climates::probe();
+  if (Radar::found2412()) found |= LD2412;
+  if (Radar::found2450()) found |= LD2450;
+  return found;
+}
+
+void start() {
+  Climates::begin(plan.list);
+}
+
+// A new unit keeps looking until the required modules answer, so a cable can be fitted while it runs.
+void pollModules() {
+  if (plan.ready || int32_t(millis() - probeAtMs) < 0) return;
+  probeAtMs = millis() + kProbeAgainMs;
+  plan = planModules(0, findModules());
+  if (!plan.ready) return;
+  if (plan.save && !Store::saveModules(plan.list)) Serial.println("# modules: the list could not be stored");
+  start();
+}
+
+void updatePresence(bool any, uint16_t nearestCm) {
+  uint32_t now = millis();
+  room = roomLogic.update(any, now, live.room_hold_s);
+  isClose = closeLogic.update(nearestCm, now, live.close_cm, live.close_on_s, live.close_off_s);
+}
+
+void pollLearn() {
+  if (!learnDone || millis() - learnStartMs < kLearnMs) return;
+  LearnResult result = Radar::silent() ? LearnResult{false, 0, "radar"} : learnClose(learned);
+  std::function<void(const LearnResult &)> done;
+  done.swap(learnDone);
+  done(result);
+}
+
+}  // namespace
+
+void Unit::begin() {
+  live = Store::load();
+  Radar::begin(live);
+  uint8_t saved = Store::modules();
+  probeAtMs = millis() + kProbeMs;  // time for the radar to send something
+  if (!saved) return;
+  plan = planModules(saved, saved);
+  start();
+}
+
+void Unit::poll() {
+  Radar::poll();
+  if (Radar::latest(radar)) {
+    updatePresence(radar.any(), radar.nearestCm());
+    if (learnDone) learned.push_back(radar.nearestCm());
+    if (readingCallback) readingCallback();
+  } else if (Radar::silent()) {
+    radar = RadarReading{};
+    updatePresence(Radar::outPin(), 0);  // the pin still tells whether anyone is there
+  }
+  pollModules();
+  Climates::poll();
+  pollLearn();
+}
+
+Unit::State Unit::state() {
+  State s{room, isClose, radar, plan.list, {}, Climates::values(live)};
+  uint8_t missing = plan.ready ? Climates::faults() : plan.faults;
+  if (Radar::silent()) missing |= LD2412;
+  s.faults = moduleNames(missing);
+  if (Radar::setupFailed()) s.faults.push_back("radar_setup");
+  if (s.climate.takenOffC > kMuchHeatC) s.faults.push_back("heat");
+  if (s.climate.chipHot) s.faults.push_back("hot");
+  return s;
+}
+
+const Settings &Unit::settings() { return live; }
+
+bool Unit::apply(const Settings &changed) {
+  if (!Store::save(changed)) {
+    Store::save(live);
+    return false;
+  }
+  bool radarChanged = radarSetup(live, true) != radarSetup(changed, true);
+  live = changed;
+  if (radarChanged) Radar::configure(live);
+  return true;
+}
+
+bool Unit::learnClose(std::function<void(const LearnResult &)> done) {
+  if (learnDone) return false;
+  learned.clear();
+  learnStartMs = millis();
+  learnDone = done;
+  return true;
+}
+
+HeatLearn Unit::learnHeatFrom(float referenceC) {
+  Climates::Values v = Climates::values(live);
+  return learnHeat(v.rawC, v.chipC, referenceC, live.temp_offset_c, uptimeS());
+}
+
+bool Unit::rescan() {
+  ModulePlan found = planModules(0, findModules());
+  return found.ready && Store::saveModules(found.list);
+}
+
+uint32_t Unit::uptimeS() { return esp_timer_get_time() / 1000000; }  // does not wrap, unlike millis()
+
+void Unit::onReading(std::function<void()> callback) { readingCallback = callback; }

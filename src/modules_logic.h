@@ -2,9 +2,19 @@
 // Why the list is saved: ADR-007.
 #pragma once
 #include <cstdint>
+#include <string>
 #include <vector>
 
 enum Module : uint8_t { LD2412 = 1, LD2450 = 2, SHT41 = 4, BH1750 = 8, VL53L1X = 16, SCD41 = 32 };
+
+// As shown by the status command, for modules and faults.
+inline std::vector<std::string> moduleNames(uint8_t list) {
+  static constexpr const char *kNames[] = {"ld2412", "ld2450", "sht41", "bh1750", "vl53l1x", "scd41"};
+  std::vector<std::string> out;
+  for (int bit = 0; bit < 6; ++bit)
+    if (list & (1 << bit)) out.push_back(kNames[bit]);
+  return out;
+}
 
 enum class Ep : uint8_t { Room, Temperature, Humidity, Light, Close, Air };
 

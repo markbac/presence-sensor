@@ -2,112 +2,70 @@
 
 #include <Arduino.h>
 
-#include <string>
-
+#include "commands.h"
 #include "line_reader.h"
-#include "store.h"
+#include "radar.h"
+#include "unit.h"
 
 namespace {
 
+constexpr uint32_t kWatchEveryMs = 200;
+
 LineReader reader;
-Settings *settings = nullptr;
+bool watching = false;
+uint32_t watchedMs = 0;
 
-void replyError(const char *error, const std::string &message) {
-  JsonDocument doc;
-  doc["ok"] = false;
-  doc["error"] = error;
-  doc["message"] = message;
-  Console::reply(doc);
+void send(const JsonDocument &doc) {
+  String text;
+  serializeJson(doc, text);
+  Serial.println(text);
 }
 
-void replyOk(bool restart) {
+void sendReading() {
+  if (!watching || millis() - watchedMs < kWatchEveryMs) return;
+  watchedMs = millis();
+  Unit::State s = Unit::state();
   JsonDocument doc;
-  doc["ok"] = true;
-  doc["restart"] = restart;
-  Console::reply(doc);
-}
-
-void help() {
-  JsonDocument doc;
-  doc["ok"] = true;
-  JsonArray commands = doc["commands"].to<JsonArray>();
-  for (const char *command : {"help", "get", "get <key>", "set <key> <value>", "defaults", "restart"}) commands.add(command);
-  Console::reply(doc);
-}
-
-// Numbers are sent as numbers, and the name and network as text.
-void putValue(JsonVariant out, const std::string &key) {
-  std::string value;
-  getSetting(*settings, key, value);
-  if (settingIsText(key)) out.set(value);
-  else out.set(serialized(value));
-}
-
-void get(const std::string &key) {
-  JsonDocument doc;
-  doc["ok"] = true;
-  std::string value;
-  if (key.empty()) {
-    JsonObject all = doc["settings"].to<JsonObject>();
-    for (const std::string &each : settingKeys()) putValue(all[each].to<JsonVariant>(), each);
-  } else if (getSetting(*settings, key, value)) {
-    doc["key"] = key;
-    putValue(doc["value"].to<JsonVariant>(), key);
-  } else {
-    return replyError("key", "Unknown setting: " + key);
+  JsonObject w = doc["watch"].to<JsonObject>();
+  w["ms"] = millis();
+  w["moving_cm"] = s.radar.moving ? s.radar.movingCm : 0;
+  w["moving_energy"] = s.radar.moving ? s.radar.movingEnergy : 0;
+  w["still_cm"] = s.radar.still ? s.radar.stillCm : 0;
+  w["still_energy"] = s.radar.still ? s.radar.stillEnergy : 0;
+  w["room"] = s.room;
+  w["close"] = s.close;
+  if (Radar::found2450()) {
+    JsonArray targets = w["targets_mm"].to<JsonArray>();
+    for (int i = 0; i < 3; ++i) {
+      const Position &p = Radar::positions()[i];
+      if (!p.present) continue;
+      JsonArray xy = targets.add<JsonArray>();
+      xy.add(p.xMm);
+      xy.add(p.yMm);
+    }
   }
-  Console::reply(doc);
-}
-
-// Takes effect only once it is in flash, so what `get` shows is what survives a restart.
-bool keep(const Settings &changed) {
-  if (!Store::save(changed)) {
-    Store::save(*settings);
-    replyError("save", "The setting could not be stored");
-    return false;
-  }
-  *settings = changed;
-  return true;
-}
-
-void set(const std::string &key, const std::string &value) {
-  Settings changed = *settings;
-  SetResult result = setSetting(changed, key, value);
-  if (!result.ok) return replyError(result.error, result.message);
-  if (!keep(changed)) return;
-  JsonDocument doc;
-  doc["ok"] = true;
-  doc["key"] = key;
-  putValue(doc["value"].to<JsonVariant>(), key);
-  doc["restart"] = result.restart;
-  Console::reply(doc);
-}
-
-void restart() {
-  replyOk(true);
-  delay(200);  // time for the reply to leave
-  ESP.restart();
+  send(doc);
 }
 
 void run(const std::string &line) {
-  Command command = splitCommand(line);
-  if (command.verb == "help") help();
-  else if (command.verb == "get") get(command.key);
-  else if (command.verb == "set") set(command.key, command.value);
-  else if (command.verb == "defaults") {
-    if (keep(Settings())) replyOk(true);
-  } else if (command.verb == "restart") restart();
-  else replyError("command", "Unknown command. Send help for the list");
+  Command c = splitCommand(line);
+  if (c.verb != "watch") return Commands::run(line, send);
+  if (c.key != "on" && c.key != "off") return Commands::refuse(send, "value", "Send watch on or watch off");
+  watching = c.key == "on";
+  JsonDocument doc;
+  doc["ok"] = true;
+  doc["watch"] = watching;
+  send(doc);
 }
 
 }  // namespace
 
-void Console::begin(Settings &live) {
-  settings = &live;
-  // With no wait for the PC, a reply longer than the send buffer would be cut short.
+void Console::begin() {
+  // With no wait for the PC, a reply longer than the send buffer would be lost.
   Serial.setTxBufferSize(2048);
   Serial.begin(115200);
   Serial.setTxTimeoutMs(0);  // or the loop stalls when no PC is listening
+  Unit::onReading(sendReading);
 }
 
 void Console::poll() {
@@ -116,14 +74,8 @@ void Console::poll() {
     std::string line;
     switch (reader.feed(static_cast<char>(Serial.read()), line)) {
       case LineReader::Line: run(line); return;
-      case LineReader::TooLong: replyError("command", "The line is longer than 96 characters"); return;
+      case LineReader::TooLong: Commands::refuse(send, "command", "The line is longer than 96 characters"); return;
       case LineReader::None: break;
     }
   }
-}
-
-void Console::reply(const JsonDocument &doc) {
-  String text;
-  serializeJson(doc, text);
-  Serial.println(text);
 }

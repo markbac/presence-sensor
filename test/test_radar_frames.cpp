@@ -170,7 +170,44 @@ static void testLd2450Resync() {
   CHECK(frames == 1);
 }
 
+static void testBadTail() {
+  Ld2412Parser p;
+  RadarReading r{};
+  Bytes bad = kStillFrame;
+  bad[16] = 0x77;  // should be 00
+  CHECK(feed(p, bad, r) == 0);
+}
+
+static int feedReplies(Ld2412ReplyParser &parser, const Bytes &bytes, CommandReply &out) {
+  int replies = 0;
+  for (uint8_t b : bytes) replies += parser.feed(b, out);
+  return replies;
+}
+
+static void testReply() {
+  Ld2412ReplyParser p;
+  CommandReply r{};
+  // Between readings, as it arrives while the module is still sending them.
+  Bytes bytes = kStillFrame;
+  for (uint8_t b : {0xFD, 0xFC, 0xFB, 0xFA, 0x08, 0x00, 0xFF, 0x01, 0x00, 0x00, 0x01, 0x00, 0x40, 0x00, 0x04, 0x03, 0x02, 0x01})
+    bytes.push_back(b);
+  CHECK(feedReplies(p, bytes, r) == 1);
+  CHECK(r.command == 0xFF && r.ok);
+}
+
+static void testReplyFailure() {
+  Ld2412ReplyParser p;
+  CommandReply r{};
+  CHECK(feedReplies(p, {0xFD, 0xFC, 0xFB, 0xFA, 0x04, 0x00, 0x02, 0x01, 0x01, 0x00, 0x04, 0x03, 0x02, 0x01}, r) == 1);
+  CHECK(r.command == 0x02 && !r.ok);
+  // Our own command, echoed by a crossed wire, is not a reply.
+  CHECK(feedReplies(p, ld2412Command(0xFF, {1, 0}), r) == 0);
+}
+
 int main() {
+  testBadTail();
+  testReply();
+  testReplyFailure();
   testStillFrame();
   testBothTargets();
   testStateMasks();

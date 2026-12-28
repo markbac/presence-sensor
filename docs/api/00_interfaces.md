@@ -99,6 +99,7 @@ The first line answers `set`, the second `get close_cm`, and the third `get`, wh
 | `busy` | A learn is already running |
 | `spread` | The learn readings varied too much, or there were fewer than 20 |
 | `radar` | The LD2412 is not answering |
+| `modules` | `rescan` did not find both the LD2412 and the SHT41. The saved list is kept |
 | `warmup` | `learn temp` was sent before the unit had run for 2 hours, or the chip is not warm enough |
 
 ## Status
@@ -113,6 +114,14 @@ The first line answers `set`, the second `get close_cm`, and the third `get`, wh
 ```
 
 It is sent as one line. A value that has never been read is `null`.
+
+A fault is the name of a module that should answer but does not, or one of these:
+
+| Fault | Meaning |
+|---|---|
+| `radar_setup` | The LD2412 did not accept its settings. The unit tries again every 30 s |
+| `heat` | The heat correction takes off more than 3 °C |
+| `hot` | The chip is above 85 °C |
 
 ## Settings
 
