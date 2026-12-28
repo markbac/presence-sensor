@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-app-type="docs" data-base="../../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>001 Plug-in modules on a carrier board - Presence sensor</title>
+  <meta name="description" content="Build a mmWave presence sensor with temperature and humidity, for Matter or Wi-Fi.">
+  <link rel="canonical" href="https://markbac.github.io/presence-sensor/design/decisions/001-plug-in-modules-on-a-carrier-board/">
+  <meta name="nt-app-version" content="0.1.0">
+  <meta name="nt-app-date" content="2026-12-28">
+  <meta name="nt-app-info" content="https://github.com/markbac/presence-sensor">
+  <link rel="icon" href="../../../assets/logo.svg">
+  <link rel="stylesheet" href="../../../nt/nt.css">
+  <link rel="stylesheet" href="../../../css/docs.css">
+  <link rel="stylesheet" href="../../../assets/wiki.css">
+  <script src="../../../nt/nt.js"></script>
+  <script src="../../../js/docs.js" defer></script>
+</head>
+<body class="nt-shell-page nt-docs" data-nt-nav="side">
+  <a class="nt-docs-skip" href="#content">Skip to the text</a>
+  <header class="nt-top">
+    <div class="nt-header">
+      <a class="nt-brand" href="../../..">
+        <span class="nt-app-logo" aria-hidden="true"><img src="../../../assets/logo.svg" alt=""></span>
+        <span class="nt-brand-app">Presence sensor</span>
+      </a>
+      <div class="nt-spacer"></div>
+      <div class="nt-actions">
+        <button type="button" class="nt-docs-find" data-nt-find aria-label="Search" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nt-hide-sm">Search</span><kbd class="nt-hide-sm">/</kbd></button>
+        <a class="nt-btn nt-btn-ghost nt-hide-sm" href="https://github.com/markbac/presence-sensor">GitHub</a>
+        <button type="button" class="nt-icon-btn" data-nt-appearance aria-label="Appearance" title="Appearance">◐</button>
+        <button type="button" class="nt-icon-btn nt-suite-mark" data-nt-about aria-label="About" title="About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 25V7l5.1 5.6M23.5 7v18l-5.1-5.6"/><circle cx="16" cy="16" r="3.4"/><ellipse cx="16" cy="16" rx="13.4" ry="5" transform="rotate(-24 16 16)" stroke="var(--nt-accent)" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+    <nav class="nt-nav" aria-label="Pages">
+<a href="../../..">Home</a>
+<div class="nt-kicker">Build</div><a href="../../../build/">Choose a build</a><a href="../../../build/parts/">Parts to buy</a><a href="../../../build/breadboard/">Try it on a breadboard</a><a href="../../../build/board/">Circuit board</a><a href="../../../build/case/">Case</a>
+<div class="nt-kicker">Set up</div><a href="../../../setup/">Load the firmware</a><a href="../../../setup/matter/">Thread and Matter</a><a href="../../../setup/wifi/">Wi-Fi</a><a href="../../../setup/tune/">Tune it</a>
+<div class="nt-kicker">Use</div><a href="../../../use/">Where to put it</a><a href="../../../use/button/">The button</a><a href="../../../use/lights/">Light rules</a><a href="../../../use/problems/">Fix a problem</a>
+<div class="nt-kicker">Reference</div><a href="../../../reference/">Interfaces</a><a href="../../../reference/matter/">Matter</a><a href="../../../reference/commands/">Commands and settings</a><a href="../../../reference/web-api/">Web page and API</a><a href="../../../reference/rules/">Home Assistant rules</a><a href="../../../reference/ld2412/">LD2412 messages</a><a href="../../../reference/ld2450/">LD2450 messages</a><a href="../../../reference/glossary/">Glossary</a>
+<div class="nt-kicker">Design</div><a href="../../">Overview</a><a href="../../c4/">C4 model</a><a href="../../hardware/">Hardware</a><a href="../../enclosures/">Enclosures</a><a href="../../firmware/">Firmware</a><details class="nt-docs-fold" open><summary>Decisions</summary><a href="../">All decisions</a><a href="./" aria-current="page">001 Plug-in modules on a carrier board</a><a href="../002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../003-matter-over-thread/">003 Matter over Thread</a><a href="../004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../009-settings-over-usb/">009 Settings over USB serial</a><a href="../010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../011-single-app-partition/">011 One 3 MB application partition</a><a href="../012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../019-free-standing-case/">019 A free-standing case that holds its cable</a></details>
+
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="nt-docs-columns nt-docs-with-toc">
+      <article class="nt-docs-text">
+        <div class="nt-kicker">Design / Decisions</div>
+        <details class="nt-docs-toc-small"><summary>On this page</summary><ul>
+  <li><a href="#context">Context</a></li>
+  <li><a href="#options-considered">Options considered</a></li>
+  <li><a href="#decision">Decision</a></li>
+  <li><a href="#why-this-option">Why this option</a></li>
+  <li><a href="#consequences">Consequences</a></li>
+</ul></details>
+        <h1 id="adr-001-plug-in-modules-on-a-carrier-board">ADR-001: Plug-in modules on a carrier board<a class="headerlink" href="#adr-001-plug-in-modules-on-a-carrier-board" title="Permanent link">#</a></h1>
+<p><em>Accepted on 2026-12-28</em></p>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">#</a></h2>
+<p>Several units are needed, with different parts fitted. They are soldered by hand.</p>
+<h2 id="options-considered">Options considered<a class="headerlink" href="#options-considered" title="Permanent link">#</a></h2>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Option</th>
+<th>For</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Carrier board with plug-in modules</strong></td>
+<td>Hand-soldered; modules can be swapped; one board for every unit</td>
+<td>Larger; depends on the shape of bought modules</td>
+</tr>
+<tr>
+<td>Bare chips on one board</td>
+<td>Smallest; cheapest in large numbers</td>
+<td>Factory assembly; radio layout work; one mistake costs the whole board</td>
+</tr>
+<tr>
+<td>Hand wiring, no board</td>
+<td>No wait for a board</td>
+<td>Slow to repeat; joints fail; every unit differs</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">#</a></h2>
+<p>A two-layer board carries sockets for a Seeed XIAO ESP32-C6, the radars and the I2C sensors.</p>
+<h2 id="why-this-option">Why this option<a class="headerlink" href="#why-this-option" title="Permanent link">#</a></h2>
+<p>Only a handful of units will be built, so ease of building and repair matter more than size.</p>
+<h2 id="consequences">Consequences<a class="headerlink" href="#consequences" title="Permanent link">#</a></h2>
+<ul>
+<li>A faulty or outdated module can be swapped.</li>
+<li>The cases are larger than those of a bare-chip design.</li>
+<li>Module shapes must be measured before the board is ordered.</li>
+</ul>
+        <p class="nt-docs-edit"><a href="https://github.com/markbac/presence-sensor/edit/breadboard/docs/architecture/decisions/001-plug-in-modules-on-a-carrier-board.md">Edit this page</a></p>
+        <nav class="nt-docs-turn" aria-label="Previous and next page">
+          <a rel="prev" href="../"><span>Previous</span>All decisions</a>
+          <a rel="next" href="../002-one-usb-cable-powers-everything/"><span>Next</span>002 One USB cable powers everything</a>
+        </nav>
+      </article>
+      <aside class="nt-docs-toc" aria-label="On this page"><div class="nt-kicker">On this page</div><ul>
+  <li><a href="#context">Context</a></li>
+  <li><a href="#options-considered">Options considered</a></li>
+  <li><a href="#decision">Decision</a></li>
+  <li><a href="#why-this-option">Why this option</a></li>
+  <li><a href="#consequences">Consequences</a></li>
+</ul></aside>
+    </div>
+    <footer class="nt-docs-foot">Documents and firmware: MIT. Hardware design: CERN-OHL-P-2.0.</footer>
+  </main>
+  <dialog class="nt-dialog nt-docs-search" id="nt-search" aria-label="Search">
+    <label class="nt-sr-only" for="nt-search-input">Search these pages</label>
+    <input class="nt-input" id="nt-search-input" type="search" placeholder="Search these pages" autocomplete="off" spellcheck="false">
+    <p class="nt-hint" id="nt-search-state" role="status">Type a word or two.</p>
+    <div id="nt-search-results"></div>
+    <div class="nt-dialog-actions"><button type="button" class="nt-btn" data-nt-close>Close</button></div>
+  </dialog>
+</body>
+</html>

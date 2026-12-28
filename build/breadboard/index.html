@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-app-type="docs" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Try it on a breadboard - Presence sensor</title>
+  <meta name="description" content="Build a mmWave presence sensor with temperature and humidity, for Matter or Wi-Fi.">
+  <link rel="canonical" href="https://markbac.github.io/presence-sensor/build/breadboard/">
+  <meta name="nt-app-version" content="0.1.0">
+  <meta name="nt-app-date" content="2026-12-28">
+  <meta name="nt-app-info" content="https://github.com/markbac/presence-sensor">
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../nt/nt.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <script src="../../nt/nt.js"></script>
+  <script src="../../js/docs.js" defer></script>
+</head>
+<body class="nt-shell-page nt-docs" data-nt-nav="side">
+  <a class="nt-docs-skip" href="#content">Skip to the text</a>
+  <header class="nt-top">
+    <div class="nt-header">
+      <a class="nt-brand" href="../..">
+        <span class="nt-app-logo" aria-hidden="true"><img src="../../assets/logo.svg" alt=""></span>
+        <span class="nt-brand-app">Presence sensor</span>
+      </a>
+      <div class="nt-spacer"></div>
+      <div class="nt-actions">
+        <button type="button" class="nt-docs-find" data-nt-find aria-label="Search" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nt-hide-sm">Search</span><kbd class="nt-hide-sm">/</kbd></button>
+        <a class="nt-btn nt-btn-ghost nt-hide-sm" href="https://github.com/markbac/presence-sensor">GitHub</a>
+        <button type="button" class="nt-icon-btn" data-nt-appearance aria-label="Appearance" title="Appearance">◐</button>
+        <button type="button" class="nt-icon-btn nt-suite-mark" data-nt-about aria-label="About" title="About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 25V7l5.1 5.6M23.5 7v18l-5.1-5.6"/><circle cx="16" cy="16" r="3.4"/><ellipse cx="16" cy="16" rx="13.4" ry="5" transform="rotate(-24 16 16)" stroke="var(--nt-accent)" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+    <nav class="nt-nav" aria-label="Pages">
+<a href="../..">Home</a>
+<div class="nt-kicker">Build</div><a href="../">Choose a build</a><a href="../parts/">Parts to buy</a><a href="./" aria-current="page">Try it on a breadboard</a><a href="../board/">Circuit board</a><a href="../case/">Case</a>
+<div class="nt-kicker">Set up</div><a href="../../setup/">Load the firmware</a><a href="../../setup/matter/">Thread and Matter</a><a href="../../setup/wifi/">Wi-Fi</a><a href="../../setup/tune/">Tune it</a>
+<div class="nt-kicker">Use</div><a href="../../use/">Where to put it</a><a href="../../use/button/">The button</a><a href="../../use/lights/">Light rules</a><a href="../../use/problems/">Fix a problem</a>
+<div class="nt-kicker">Reference</div><a href="../../reference/">Interfaces</a><a href="../../reference/matter/">Matter</a><a href="../../reference/commands/">Commands and settings</a><a href="../../reference/web-api/">Web page and API</a><a href="../../reference/rules/">Home Assistant rules</a><a href="../../reference/ld2412/">LD2412 messages</a><a href="../../reference/ld2450/">LD2450 messages</a><a href="../../reference/glossary/">Glossary</a>
+<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a></details>
+
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="nt-docs-columns nt-docs-with-toc">
+      <article class="nt-docs-text">
+        <div class="nt-kicker">Build</div>
+        <details class="nt-docs-toc-small"><summary>On this page</summary><ul>
+  <li><a href="#wire-it">Wire it</a></li>
+  <li><a href="#see-it-work">See it work</a></li>
+  <li><a href="#decide-whether-to-go-on">Decide whether to go on</a></li>
+</ul></details>
+        <h1 id="try-it-on-a-breadboard">Try it on a breadboard<a class="headerlink" href="#try-it-on-a-breadboard" title="Permanent link">#</a></h1>
+<p>Do this before you order a board or print a case. It answers the question that matters most: does the radar see you when you sit or lie still, in your own room?</p>
+<p>You need the XIAO, the LD2412, the SHT41, a breadboard, wires and a 100 uF capacitor.</p>
+<h2 id="wire-it">Wire it<a class="headerlink" href="#wire-it" title="Permanent link">#</a></h2>
+<div class="admonition danger">
+<p class="admonition-title">Check 5V and GND on your radar first</p>
+<p>Compare the names printed on the module with this table. Swapping them can destroy it. The pin order here comes from the maker's manual, not from a real module.</p>
+</div>
+<figure class="nt-diagram"><div class="nt-diagram-art" role="img" aria-label="Breadboard wiring"><svg width="100%" style="max-width:984px; min-width:571px"
+ viewBox="0.00 0.00 738.00 257.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d2aa1cfffd04c-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 252.83)">
+
+
+<g id="d2aa1cfffd04c-node1" class="node">
+
+<path fill="var(--nt-accent-border)" stroke="var(--nt-text)" d="M106.05,-220.6C106.05,-220.6 12,-220.6 12,-220.6 6,-220.6 0,-214.6 0,-208.6 0,-208.6 0,-45.4 0,-45.4 0,-39.4 6,-33.4 12,-33.4 12,-33.4 106.05,-33.4 106.05,-33.4 112.05,-33.4 118.05,-39.4 118.05,-45.4 118.05,-45.4 118.05,-208.6 118.05,-208.6 118.05,-214.6 112.05,-220.6 106.05,-220.6"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="59.02" y="-122.72" font-family="Arial, Helvetica, sans-serif" font-size="12.00">XIAO ESP32&#45;C6</text>
+</g>
+
+<g id="d2aa1cfffd04c-node2" class="node">
+
+<path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M403.1,-200C403.1,-200 355.55,-200 355.55,-200 349.55,-200 343.55,-194 343.55,-188 343.55,-188 343.55,-176 343.55,-176 343.55,-170 349.55,-164 355.55,-164 355.55,-164 403.1,-164 403.1,-164 409.1,-164 415.1,-170 415.1,-176 415.1,-176 415.1,-188 415.1,-188 415.1,-194 409.1,-200 403.1,-200"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="379.32" y="-177.72" font-family="Arial, Helvetica, sans-serif" font-size="12.00">LD2412</text>
+</g>
+
+<g id="d2aa1cfffd04c-edge1" class="edge">
+
+<path fill="none" stroke="var(--nt-bad)" stroke-width="1.6" d="M118.3,-189.71C135.37,-204.07 155.13,-217.35 176.05,-225 221.75,-241.72 238.02,-235.48 285.55,-225 307.39,-220.18 330.21,-209.69 347.75,-200.28"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="230.8" y="-238.38" font-family="Arial, Helvetica, sans-serif" font-size="11.00">5V and GND</text>
+</g>
+
+<g id="d2aa1cfffd04c-edge3" class="edge">
+
+<path fill="none" stroke="var(--nt-accent)" stroke-width="1.6" d="M118.35,-152.44C136.51,-159.31 156.81,-165.96 176.05,-170 233.72,-182.12 302.52,-183.51 343.19,-183.03"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="230.8" y="-185.27" font-family="Arial, Helvetica, sans-serif" font-size="11.00">D6 to RX</text>
+</g>
+
+<g id="d2aa1cfffd04c-edge4" class="edge">
+
+<path fill="none" stroke="var(--nt-accent)" stroke-width="1.6" d="M118.5,-129.99C164.35,-133.13 229.54,-139.39 285.55,-151.5 304.94,-155.69 325.98,-162.42 343.12,-168.5"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="230.8" y="-154.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">D7 to TX</text>
+</g>
+
+<g id="d2aa1cfffd04c-edge5" class="edge">
+
+<path fill="none" stroke="var(--nt-accent)" stroke-width="1.6" d="M118.1,-111.44C164.59,-101.76 230.83,-94.28 285.55,-112.5 315.72,-122.55 343.99,-146.67 361.21,-163.66"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="230.8" y="-115.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">D0 to OUT</text>
+</g>
+
+<g id="d2aa1cfffd04c-node4" class="node">
+
+<path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M400.85,-36C400.85,-36 357.8,-36 357.8,-36 351.8,-36 345.8,-30 345.8,-24 345.8,-24 345.8,-12 345.8,-12 345.8,-6 351.8,0 357.8,0 357.8,0 400.85,0 400.85,0 406.85,0 412.85,-6 412.85,-12 412.85,-12 412.85,-24 412.85,-24 412.85,-30 406.85,-36 400.85,-36"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="379.32" y="-13.72" font-family="Arial, Helvetica, sans-serif" font-size="12.00">SHT41</text>
+</g>
+
+<g id="d2aa1cfffd04c-edge6" class="edge">
+
+<path fill="none" stroke="var(--nt-warn)" stroke-width="1.6" d="M118.28,-101.24C136.61,-93.51 157.03,-85.3 176.05,-78.5 234.9,-57.47 305.08,-37.61 345.4,-26.7"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="230.8" y="-81.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">3V3 and GND</text>
+</g>
+
+<g id="d2aa1cfffd04c-edge7" class="edge">
+
+<path fill="none" stroke="var(--nt-ok)" stroke-width="1.6" d="M118.29,-59.27C135.23,-44.02 154.92,-29.88 176.05,-21.5 232.2,0.77 304.21,-5.3 345.42,-11.69"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="230.8" y="-24.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">D4 to SDA, D5 to SCL</text>
+</g>
+
+<g id="d2aa1cfffd04c-node3" class="node">
+
+<path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M718.15,-204.89C718.15,-204.89 639.85,-204.89 639.85,-204.89 633.85,-204.89 627.85,-198.89 627.85,-192.89 627.85,-192.89 627.85,-171.11 627.85,-171.11 627.85,-165.11 633.85,-159.11 639.85,-159.11 639.85,-159.11 718.15,-159.11 718.15,-159.11 724.15,-159.11 730.15,-165.11 730.15,-171.11 730.15,-171.11 730.15,-192.89 730.15,-192.89 730.15,-198.89 724.15,-204.89 718.15,-204.89"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="679" y="-184.85" font-family="Arial, Helvetica, sans-serif" font-size="12.00">100 uF</text>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="679" y="-170.6" font-family="Arial, Helvetica, sans-serif" font-size="12.00">long leg to 5V</text>
+</g>
+
+<g id="d2aa1cfffd04c-edge2" class="edge">
+
+<path fill="none" stroke="var(--nt-bad)" stroke-width="1.6" d="M415.35,-182C467.83,-182 567.15,-182 627.48,-182"/>
+<text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="521.47" y="-185.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">across 5V and GND</text>
+</g>
+</g>
+</svg>
+</div><figcaption>Breadboard wiring</figcaption></figure>
+
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>XIAO</th>
+<th>Goes to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5V</td>
+<td>LD2412 5V, and the long leg of the capacitor</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>LD2412 GND, SHT41 GND, and the short leg of the capacitor</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>LD2412 RX</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>LD2412 TX</td>
+</tr>
+<tr>
+<td>D0</td>
+<td>LD2412 OUT</td>
+</tr>
+<tr>
+<td>3V3</td>
+<td>SHT41 power. Leave the LD2412's own 3.3 V pin empty</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>SHT41 SDA</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>SHT41 SCL</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>A push button to GND, if you want one</td>
+</tr>
+</tbody>
+</table></div>
+<p>Put the capacitor close to the radar.</p>
+<h2 id="see-it-work">See it work<a class="headerlink" href="#see-it-work" title="Permanent link">#</a></h2>
+<ol>
+<li><a href="../../setup/">Load the firmware</a>.</li>
+<li>Open the <a href="../../settings/">settings page</a> in Chrome or Edge, choose <strong>Connect</strong>, and pick the unit.</li>
+<li>Walk to 1, 2 and 4 m from the radar. The distance shown should be within 0.5 m each time.</li>
+<li>Measure the current from the USB plug. It should stay below 700 mA.</li>
+<li>Cover the radar with a flat piece of the plastic you will print with, 0.8 mm thick. The readings should not change.</li>
+</ol>
+<h2 id="decide-whether-to-go-on">Decide whether to go on<a class="headerlink" href="#decide-whether-to-go-on" title="Permanent link">#</a></h2>
+<p>Stand the unit where it will live, then try these. <strong>All of them must pass before you order a board.</strong></p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Try</th>
+<th>It passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sit still at the mirror or desk for 30 minutes</td>
+<td>Room never turns off</td>
+</tr>
+<tr>
+<td>Lie still in bed for 60 minutes</td>
+<td>Room never turns off</td>
+</tr>
+<tr>
+<td>Sit down in the close seat 20 times</td>
+<td>Close turns on 20 times, within 5 seconds</td>
+</tr>
+<tr>
+<td>Walk past the seat 20 times</td>
+<td>Close never turns on</td>
+</tr>
+<tr>
+<td>One person in bed, another in the seat</td>
+<td>Close turns on and stays on</td>
+</tr>
+<tr>
+<td>Leave the room empty for 60 minutes with a fan on</td>
+<td>Room never turns on</td>
+</tr>
+<tr>
+<td>Leave it paired for 48 hours</td>
+<td>Thread is never lost for more than 5 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<p>If a check fails, <a href="../../setup/tune/">tune the unit</a> and try again. If lying still fails after tuning, stop and <a href="../../design/decisions/004-ld2412-as-the-room-radar/">choose another radar</a> before you spend anything on a board.</p>
+        <p class="nt-docs-edit"><a href="https://github.com/markbac/presence-sensor/edit/breadboard/wiki/docs/build/breadboard.md">Edit this page</a></p>
+        <nav class="nt-docs-turn" aria-label="Previous and next page">
+          <a rel="prev" href="../parts/"><span>Previous</span>Parts to buy</a>
+          <a rel="next" href="../board/"><span>Next</span>Circuit board</a>
+        </nav>
+      </article>
+      <aside class="nt-docs-toc" aria-label="On this page"><div class="nt-kicker">On this page</div><ul>
+  <li><a href="#wire-it">Wire it</a></li>
+  <li><a href="#see-it-work">See it work</a></li>
+  <li><a href="#decide-whether-to-go-on">Decide whether to go on</a></li>
+</ul></aside>
+    </div>
+    <footer class="nt-docs-foot">Documents and firmware: MIT. Hardware design: CERN-OHL-P-2.0.</footer>
+  </main>
+  <dialog class="nt-dialog nt-docs-search" id="nt-search" aria-label="Search">
+    <label class="nt-sr-only" for="nt-search-input">Search these pages</label>
+    <input class="nt-input" id="nt-search-input" type="search" placeholder="Search these pages" autocomplete="off" spellcheck="false">
+    <p class="nt-hint" id="nt-search-state" role="status">Type a word or two.</p>
+    <div id="nt-search-results"></div>
+    <div class="nt-dialog-actions"><button type="button" class="nt-btn" data-nt-close>Close</button></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-app-type="docs" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Case - Presence sensor</title>
+  <meta name="description" content="Build a mmWave presence sensor with temperature and humidity, for Matter or Wi-Fi.">
+  <link rel="canonical" href="https://markbac.github.io/presence-sensor/build/case/">
+  <meta name="nt-app-version" content="0.1.0">
+  <meta name="nt-app-date" content="2026-12-28">
+  <meta name="nt-app-info" content="https://github.com/markbac/presence-sensor">
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../nt/nt.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <script src="../../nt/nt.js"></script>
+  <script src="../../js/docs.js" defer></script>
+</head>
+<body class="nt-shell-page nt-docs" data-nt-nav="side">
+  <a class="nt-docs-skip" href="#content">Skip to the text</a>
+  <header class="nt-top">
+    <div class="nt-header">
+      <a class="nt-brand" href="../..">
+        <span class="nt-app-logo" aria-hidden="true"><img src="../../assets/logo.svg" alt=""></span>
+        <span class="nt-brand-app">Presence sensor</span>
+      </a>
+      <div class="nt-spacer"></div>
+      <div class="nt-actions">
+        <button type="button" class="nt-docs-find" data-nt-find aria-label="Search" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nt-hide-sm">Search</span><kbd class="nt-hide-sm">/</kbd></button>
+        <a class="nt-btn nt-btn-ghost nt-hide-sm" href="https://github.com/markbac/presence-sensor">GitHub</a>
+        <button type="button" class="nt-icon-btn" data-nt-appearance aria-label="Appearance" title="Appearance">◐</button>
+        <button type="button" class="nt-icon-btn nt-suite-mark" data-nt-about aria-label="About" title="About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 25V7l5.1 5.6M23.5 7v18l-5.1-5.6"/><circle cx="16" cy="16" r="3.4"/><ellipse cx="16" cy="16" rx="13.4" ry="5" transform="rotate(-24 16 16)" stroke="var(--nt-accent)" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+    <nav class="nt-nav" aria-label="Pages">
+<a href="../..">Home</a>
+<div class="nt-kicker">Build</div><a href="../">Choose a build</a><a href="../parts/">Parts to buy</a><a href="../breadboard/">Try it on a breadboard</a><a href="../board/">Circuit board</a><a href="./" aria-current="page">Case</a>
+<div class="nt-kicker">Set up</div><a href="../../setup/">Load the firmware</a><a href="../../setup/matter/">Thread and Matter</a><a href="../../setup/wifi/">Wi-Fi</a><a href="../../setup/tune/">Tune it</a>
+<div class="nt-kicker">Use</div><a href="../../use/">Where to put it</a><a href="../../use/button/">The button</a><a href="../../use/lights/">Light rules</a><a href="../../use/problems/">Fix a problem</a>
+<div class="nt-kicker">Reference</div><a href="../../reference/">Interfaces</a><a href="../../reference/matter/">Matter</a><a href="../../reference/commands/">Commands and settings</a><a href="../../reference/web-api/">Web page and API</a><a href="../../reference/rules/">Home Assistant rules</a><a href="../../reference/ld2412/">LD2412 messages</a><a href="../../reference/ld2450/">LD2450 messages</a><a href="../../reference/glossary/">Glossary</a>
+<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a></details>
+
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="nt-docs-columns nt-docs-with-toc">
+      <article class="nt-docs-text">
+        <div class="nt-kicker">Build</div>
+        <details class="nt-docs-toc-small"><summary>On this page</summary><ul>
+  <li><a href="#which-parts-to-print">Which parts to print</a></li>
+  <li><a href="#what-to-buy-for-each-case">What to buy for each case</a></li>
+  <li><a href="#put-it-together">Put it together</a></li>
+  <li><a href="#check-on-real-parts">Check on real parts</a></li>
+</ul></details>
+        <h1 id="enclosures">Enclosures<a class="headerlink" href="#enclosures" title="Permanent link">#</a></h1>
+<p>A small and a large case, each on a weighted foot. <strong>Nothing has been printed yet</strong>, so expect to adjust the fits. They were designed as solid models and checked there for clashes.</p>
+<p><img alt="Small and large case on their feet" src="../../images/enclosures.png" /></p>
+<p><img alt="Back of both cases, with the cable clamped in the foot" src="../../images/enclosure-cable.png" /></p>
+<p><img alt="Inside the large case" src="../../images/enclosure-inside.png" /></p>
+<p>The foot is a separate part. The case stands without it, but then it tips easily, the cable is not held, and the bottom slots are blocked. Without the foot, stick rubber feet on the case.</p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Folder</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>print/</code></td>
+<td>An STL for each part, and two 3MF plates with everything except the light window</td>
+</tr>
+<tr>
+<td><code>step/</code></td>
+<td>The same parts and the whole assembly, to open in CAD software</td>
+</tr>
+<tr>
+<td><code>source/</code></td>
+<td>The model as text, in Partdown format</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="which-parts-to-print">Which parts to print<a class="headerlink" href="#which-parts-to-print" title="Permanent link">#</a></h2>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Part</th>
+<th>Small</th>
+<th>Large</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>small_case_body</code>, <code>small_case_cover</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>large_case_body</code>, <code>large_case_cover</code></td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>weighted_foot</code>, <code>weight_lid</code>, <code>cable_clamp</code>, <code>button_cap</code></td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>light_window</code> in clear filament, <code>laser_hole_plug</code></td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>ld2450_rest</code></td>
+<td></td>
+<td>With an LD2450</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use plain PETG, with no metallic or carbon-filled filament. Print the covers solid and front face down, because gaps inside the plastic disturb the radar. No supports are needed.</p>
+<p>The logo is 0.5 mm deep. For a second colour, change the filament at that height, or paint it.</p>
+<p><strong>Print one small cover first.</strong> Hold it in front of the breadboard radar, and check that the readings stay the same.</p>
+<h2 id="what-to-buy-for-each-case">What to buy for each case<a class="headerlink" href="#what-to-buy-for-each-case" title="Permanent link">#</a></h2>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Small</th>
+<th>Large</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M12 washers, 24 x 13 x 2.5 mm, about 176 g</td>
+<td>28</td>
+<td>28</td>
+</tr>
+<tr>
+<td>M2.5 x 16 countersunk screws</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>M2.5 x 12 pan-head screws</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>M2.5 x 6 pan-head screws</td>
+<td>-</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Stick-on rubber feet, 10 x 3 mm</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>USB-C cable with a right-angle plug, 3 to 5 mm thick</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any steel that fills the foot will do. A lighter foot tips more easily.</p>
+<p>The cable must leave the plug along its wide side, so that it points down when plugged in.</p>
+<h2 id="put-it-together">Put it together<a class="headerlink" href="#put-it-together" title="Permanent link">#</a></h2>
+<ol>
+<li>Push the button cap into its hole from inside.</li>
+<li>Slide the sensor breakouts into the vented bay, and lead the cables through the slot.</li>
+<li>Fix the board from the front with four M2.5 x 12 pan-head screws.</li>
+<li>In the large case, fix the light sensor with two M2.5 x 6 pan-head screws. Put the rest and a little foam tape under the free end of the LD2450.</li>
+<li>Hook the cover under the roof, close it, and fit one M2.5 x 16 countersunk screw from the back.</li>
+<li>Screw the foot to the case from below with four M2.5 x 16 countersunk screws.</li>
+<li>Put four washers in each of the seven wells of the foot. Glue the lid on, and stick on the rubber feet.</li>
+<li>Plug in the cable, lay it in the channel of the foot, and fit the clamp with two M2.5 x 12 pan-head screws. Leave a little slack at the plug.</li>
+</ol>
+<h2 id="check-on-real-parts">Check on real parts<a class="headerlink" href="#check-on-real-parts" title="Permanent link">#</a></h2>
+<ul>
+<li>The breakouts were taken as 25.4 x 17.8 mm, with holes 20.3 x 12.7 mm apart.</li>
+<li>The plug was taken as 20.5 x 7.5 x 9.5 mm. Measure yours before you print the body.</li>
+<li>Pull the cable and press the button, and check that the unit stays up.</li>
+</ul>
+        <p class="nt-docs-edit"><a href="https://github.com/markbac/presence-sensor/edit/breadboard/hardware/enclosure/README.md">Edit this page</a></p>
+        <nav class="nt-docs-turn" aria-label="Previous and next page">
+          <a rel="prev" href="../board/"><span>Previous</span>Circuit board</a>
+          <a rel="next" href="../../setup/"><span>Next</span>Load the firmware</a>
+        </nav>
+      </article>
+      <aside class="nt-docs-toc" aria-label="On this page"><div class="nt-kicker">On this page</div><ul>
+  <li><a href="#which-parts-to-print">Which parts to print</a></li>
+  <li><a href="#what-to-buy-for-each-case">What to buy for each case</a></li>
+  <li><a href="#put-it-together">Put it together</a></li>
+  <li><a href="#check-on-real-parts">Check on real parts</a></li>
+</ul></aside>
+    </div>
+    <footer class="nt-docs-foot">Documents and firmware: MIT. Hardware design: CERN-OHL-P-2.0.</footer>
+  </main>
+  <dialog class="nt-dialog nt-docs-search" id="nt-search" aria-label="Search">
+    <label class="nt-sr-only" for="nt-search-input">Search these pages</label>
+    <input class="nt-input" id="nt-search-input" type="search" placeholder="Search these pages" autocomplete="off" spellcheck="false">
+    <p class="nt-hint" id="nt-search-state" role="status">Type a word or two.</p>
+    <div id="nt-search-results"></div>
+    <div class="nt-dialog-actions"><button type="button" class="nt-btn" data-nt-close>Close</button></div>
+  </dialog>
+</body>
+</html>

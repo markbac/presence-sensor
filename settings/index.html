@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presence sensor</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f4;--card:#fff;--ink:#17211f;--soft:#5b6966;--line:#d5dcda;--on:#0b6e5c;--on-ink:#fff;--zone:#bfe3da;--warn:#8a4b00;--warn-bg:#fdf0dc;--bad:#a3222a}
+@media(prefers-color-scheme:dark){:root{--bg:#101614;--card:#19211f;--ink:#e6edeb;--soft:#9aa9a5;--line:#2f3b38;--on:#5cc9b2;--on-ink:#06231d;--zone:#1f4a41;--warn:#f0bd74;--warn-bg:#33270f;--bad:#f28b91}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1rem 1rem 4rem;display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+header{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;justify-content:space-between}
+h1{font-size:1.5rem;margin:0;overflow-wrap:anywhere}
+h2{font-size:1.05rem;margin:0 0 .75rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
+p{margin:0 0 .75rem}
+.soft,small{color:var(--soft)}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:.6rem .8rem;margin:0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem}
+.state{border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem}
+.state b{display:block;font-size:1.25rem}
+.state.on{background:var(--on);color:var(--on-ink);border-color:var(--on)}
+#strip{position:relative;height:44px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#strip i{position:absolute;top:0;bottom:0}
+#zone{left:0;background:var(--zone)}
+#band{background:repeating-linear-gradient(45deg,transparent 0 5px,var(--line) 5px 7px)}
+#strip .dot{width:14px;height:14px;top:14px;margin-left:-7px;border-radius:50%;border:3px solid var(--on)}
+#strip .moving{background:var(--on)}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft);margin:.25rem 0 1rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;margin:0}
+dt{color:var(--soft);font-size:.875rem}
+dd{margin:0;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;align-items:start}
+label{display:block;font-weight:600;font-size:.94rem}
+label small{display:block;font-weight:400}
+input,select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:6px;padding:.5rem .6rem;margin-top:.25rem;min-height:44px}
+button{font:inherit;font-weight:600;min-height:44px;padding:.5rem 1rem;border-radius:6px;border:1px solid var(--on);background:transparent;color:var(--on);cursor:pointer}
+button.main{background:var(--on);color:var(--on-ink)}
+button.danger{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem;align-items:end}
+#message{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:44rem;margin:auto;padding:.7rem 1rem;border-radius:8px;background:var(--ink);color:var(--bg)}
+#message.bad{background:var(--bad);color:var(--bg)}
+code{font-size:1.1em;letter-spacing:.03em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="title">Presence sensor</h1><span class="soft" id="link">Looking for the unit…</span></header>
+
+  <section id="connect" hidden>
+    <h2>Connect with a USB cable</h2>
+    <p>Plug the unit into this computer, choose Connect, then pick it from the list.</p>
+    <button class="main" id="connectButton">Connect</button>
+    <p id="noSerial" hidden>This browser cannot use USB devices. Open this page in Chrome or Edge on a computer.</p>
+  </section>
+
+  <div id="unit" hidden style="display:contents">
+    <p class="note" id="restartNote" hidden><span>Restart the unit to use your changes.</span><button data-run="restart">Restart now</button></p>
+    <p class="note" id="faults" role="status" hidden></p>
+
+    <section>
+      <h2>Now</h2>
+      <div class="states">
+        <div class="state" id="room">Room<b>–</b></div>
+        <div class="state" id="close">Close to the unit<b>–</b></div>
+      </div>
+      <div id="strip" role="img" aria-label="Distance"><i id="zone"></i><i id="band"></i><i class="dot moving" id="moving" hidden></i><i class="dot" id="still" hidden></i></div>
+      <div class="scale"><span>Unit</span><span id="seen">Nobody seen</span><span id="far"></span></div>
+      <dl id="values"></dl>
+    </section>
+
+    <form id="settings">
+      <section style="margin-bottom:1rem">
+        <h2>Room and close presence</h2>
+        <div class="fields" data-group="presence"></div>
+        <div class="row"><button type="button" id="learnClose">Measure my seat</button><small>Sit in your usual place and keep still for 10 seconds.</small></div>
+      </section>
+      <section style="margin-bottom:1rem">
+        <h2>Radar</h2>
+        <div class="fields" data-group="radar"></div>
+      </section>
+      <section style="margin-bottom:1rem">
+        <h2>Temperature</h2>
+        <div class="fields" data-group="climate"></div>
+        <div class="row"><label>Room temperature from a trusted thermometer, °C<input id="reference" inputmode="decimal" placeholder="20.5"></label><button type="button" id="learnTemp">Correct the heat</button></div>
+        <small>Let the unit run for 2 hours first, so that it is fully warm.</small>
+      </section>
+      <section style="margin-bottom:1rem">
+        <h2>Name and network</h2>
+        <div class="fields" data-group="network"></div>
+        <label style="display:flex;gap:.6rem;align-items:center;margin-top:1rem"><input type="checkbox" id="openWifi" style="width:22px;min-height:22px;margin:0">My home Wi-Fi has no password</label>
+        <p id="pairing" style="margin-top:1rem" hidden></p>
+        <div class="row" id="usbOnly" hidden><button type="button" id="showPassword">Show the page password</button><code id="password"></code></div>
+      </section>
+      <button class="main" id="save">Save changes</button>
+    </form>
+
+    <section>
+      <h2>Unit</h2>
+      <div class="row" style="margin:0">
+        <button data-run="rescan" data-ask="Find the fitted modules again? Do this after you add or remove one. The unit then needs a restart, and pairing again if it uses Matter.">Find modules</button>
+        <button data-run="restart" data-ask="Restart the unit?">Restart</button>
+        <button class="danger" data-run="defaults" data-ask="Put every setting back to its first value? The network details and pairing stay.">Restore first settings</button>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="message" role="status" hidden></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const FIELDS = {
+  presence: [
+    ["room_hold_s", "Room empty after", "seconds without anyone, 5 to 600", 5, 600],
+    ["close_enabled", "Report someone close", "for a mirror light", {0: "No", 1: "Yes"}],
+    ["close_cm", "Close means within", "cm, 30 to 300", 30, 300],
+    ["close_on_s", "Close turns on after", "seconds, 1 to 30", 1, 30],
+    ["close_off_s", "Close turns off after", "seconds, 5 to 600", 5, 600]],
+  radar: [
+    ["range_cm", "Furthest distance", "cm, 100 to 1050", 100, 1050],
+    ["radar_step_cm", "Step size", "smaller is finer, with less range", {20: "20 cm", 50: "50 cm", 75: "75 cm"}],
+    ["move_threshold", "Moving threshold", "0 to 100, lower is more sensitive", 0, 100],
+    ["still_threshold", "Still threshold", "0 to 100, lower is more sensitive", 0, 100],
+    ["ignore_from_cm", "Ignore from", "cm, such as a fan", 0, 1050],
+    ["ignore_to_cm", "Ignore to", "cm, 0 is off", 0, 1050],
+    ["radar_bluetooth", "Radar's own Bluetooth", "off is safer", {0: "Off", 1: "On"}]],
+  climate: [
+    ["temp_offset_c", "Add to the temperature", "°C, -10 to 10", -10, 10],
+    ["heat_factor", "Heat correction", "0 to 0.5, set by the button below", 0, .5]],
+  network: [
+    ["name", "Name", "letters, digits and -"],
+    ["network", "Mode", "choose how the unit connects", {thread: "Thread: Matter, no web page", wifi: "Wi-Fi: web page and API"}],
+    ["wifi_ssid", "Home Wi-Fi name", "empty: the unit makes its own Wi-Fi"],
+    ["wifi_password", "Home Wi-Fi password", "leave empty to keep it"],
+    ["web_password", "New page password", "10 characters or more, or empty to keep it"]]
+};
+const FAULTS = {storage: "The page password could not be stored, so it changes at the next start", radar_setup: "The radar did not accept its settings", heat: "The unit is warm inside. Improve its ventilation",
+  hot: "The chip is too hot", ld2412: "The radar (LD2412) does not answer", sht41: "The temperature sensor (SHT41) does not answer",
+  bh1750: "The light sensor (BH1750) does not answer", scd41: "The CO2 sensor (SCD41) does not answer",
+  ld2450: "The second radar (LD2450) does not answer", vl53l1x: "The laser sensor (VL53L1X) does not answer"};
+let link = null, saved = {}, passwordSet = false, failures = 0;
+const wait = ms => new Promise(done => setTimeout(done, ms));
+
+// ---- Two ways to reach the unit. Both take a command and give back its JSON reply.
+const web = {
+  text: "Connected over Wi-Fi",
+  async call(path, body) {
+    const reply = await fetch(path, body && {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    return reply.json();
+  },
+  async run(line) {
+    if (line === "status") return this.call("/api/status");
+    if (line === "get") return this.call("/api/settings");
+    let reply = await this.call("/api/command", {command: line});
+    for (let i = 0; reply.pending && i < 20; ++i) { await wait(1000); reply = await this.call("/api/result"); }
+    return reply;
+  },
+  change(changes) { return this.call("/api/settings", changes); }
+};
+
+const usb = {
+  text: "Connected over USB", port: null, reader: null, queue: Promise.resolve(), answer: null,
+  async open(port) {
+    await port.open({baudRate: 115200, bufferSize: 8192});
+    this.port = port;
+    this.read(port);
+  },
+  async read(port) {
+    const decoder = new TextDecoder();
+    const reader = this.reader = port.readable.getReader();
+    let text = "";
+    try {
+      for (;;) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        text += decoder.decode(value, {stream: true});
+        const lines = text.split("\n");
+        text = lines.pop();
+        lines.forEach(line => this.take(line.trim()));
+      }
+    } catch (e) { /* unplugged or restarting */ }
+    try { reader.releaseLock(); await port.close(); } catch (e) { /* already gone */ }
+    if (this.port === port) { this.port = null; lost(); }
+  },
+  take(line) {
+    let reply;
+    try { reply = JSON.parse(line); } catch (e) { return; }   // a log message
+    if (reply && "ok" in reply && this.answer) this.answer(reply);
+  },
+  run(line) {
+    // The first reply can be spoilt by half a line sent before the page was listening. Only reading is safe to repeat.
+    const again = ["status", "get", "pair", "password"].includes(line);
+    const next = this.queue.then(() => this.ask(line)).catch(e => { if (again && this.port) return this.ask(line); throw e; });
+    this.queue = next.catch(() => {});
+    return next;
+  },
+  async ask(line) {
+    if (!this.port) throw new Error("The unit is not connected");
+    const reply = new Promise((done, fail) => {
+      const timer = setTimeout(() => fail(new Error("The unit did not answer")), line === "learn close" ? 15000 : 2000);
+      this.answer = r => { clearTimeout(timer); this.answer = null; done(r); };
+    });
+    reply.catch(() => { this.answer = null; });
+    const writer = this.port.writable.getWriter();
+    try { await writer.write(new TextEncoder().encode(line + "\n")); } finally { writer.releaseLock(); }
+    return reply;
+  },
+  async change(changes) {
+    let restart = false;
+    for (const [key, value] of Object.entries(changes)) {
+      const reply = await this.run(`set ${key} ${value}`);
+      if (!reply.ok) return reply;
+      saved[key] = reply.value ?? "";   // so that a later refusal does not send this one again
+      restart = restart || reply.restart;
+    }
+    return {ok: true, restart};
+  }
+};
+
+// ---- What is shown
+let messageTimer;
+function say(text, bad) {
+  $("message").textContent = text;
+  $("message").className = bad ? "bad" : "";
+  $("message").hidden = false;
+  clearTimeout(messageTimer);
+  messageTimer = setTimeout(() => $("message").hidden = true, bad ? 8000 : 4000);
+}
+
+function lost() {
+  $("link").textContent = "Not connected";
+  if (link !== usb) return;
+  link = null;
+  $("unit").hidden = true;
+  $("connect").hidden = false;
+}
+
+function buildFields() {
+  for (const [group, fields] of Object.entries(FIELDS)) {
+    const box = document.querySelector(`[data-group=${group}]`);
+    for (const [key, title, hint, low, high] of fields) {
+      const label = document.createElement("label"), small = document.createElement("small");
+      let input;
+      if (low && typeof low === "object") {
+        input = document.createElement("select");
+        for (const [value, text] of Object.entries(low)) input.add(new Option(text, value));
+      } else {
+        input = document.createElement("input");
+        if (typeof low === "number") Object.assign(input, {type: "number", min: low, max: high, step: group === "climate" ? "any" : 1, required: true});
+        if (key.endsWith("password")) Object.assign(input, {type: "password", autocomplete: "new-password"});
+        if (key === "wifi_ssid") input.autocomplete = "off";
+      }
+      input.name = key;
+      small.textContent = hint;
+      label.append(title, small, input);
+      box.append(label);
+    }
+  }
+}
+
+const inputs = () => [...$("settings").elements].filter(e => e.name);
+
+async function loadSettings() {
+  const reply = await link.run("get");
+  if (!reply.ok) throw new Error(reply.message);
+  saved = reply.settings;
+  passwordSet = reply.wifi_password_set;
+  $("openWifi").checked = Boolean(saved.wifi_ssid) && !passwordSet;
+  for (const input of inputs()) input.value = saved[input.name] ?? "";
+}
+
+function show(s) {
+  $("title").textContent = document.title = s.name;
+  $("link").textContent = link.text;
+  const word = (id, on, yes, no) => { $(id).className = "state" + (on ? " on" : ""); $(id).querySelector("b").textContent = on ? yes : no; };
+  word("room", s.room, "Occupied", "Empty");
+  word("close", s.close, "Someone close", "Nobody close");
+
+  const range = Number(saved.range_cm) || 700, at = cm => Math.min(100, cm / range * 100) + "%";
+  $("zone").style.width = at(saved.close_cm);
+  const banded = saved.ignore_to_cm > 0 && saved.ignore_from_cm <= saved.ignore_to_cm;
+  $("band").hidden = !banded;
+  $("band").style.left = at(saved.ignore_from_cm);
+  $("band").style.width = at(saved.ignore_to_cm - saved.ignore_from_cm);
+  for (const kind of ["moving", "still"]) {
+    $(kind).hidden = !s[kind + "_cm"];
+    $(kind).style.left = at(s[kind + "_cm"]);
+  }
+  const seen = [s.moving_cm && `Moving at ${s.moving_cm} cm`, s.still_cm && `Still at ${s.still_cm} cm`].filter(Boolean).join(", ") || "Nobody seen";
+  $("seen").textContent = seen;
+  $("strip").setAttribute("aria-label", `${seen}. Close means within ${saved.close_cm} cm`);
+  $("far").textContent = range / 100 + " m";
+
+  const values = [["Temperature", s.temp_c, "°C"], ["Humidity", s.humidity, "%"], ["Light", s.lux, "lux"], ["CO₂", s.co2_ppm, "ppm"],
+    ["Before correction", s.temp_raw_c, "°C"], ["Chip", s.chip_c, "°C"]].filter(v => v[1] !== null && v[1] !== undefined);
+  $("values").replaceChildren(...values.map(([title, value, unit]) => {
+    const box = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = title; dd.textContent = `${value} ${unit}`;
+    box.append(dt, dd);
+    return box;
+  }));
+  $("faults").hidden = !s.faults.length;
+  $("faults").textContent = s.faults.map(f => FAULTS[f] || f).join(". ");
+  let network = "";
+  if (s.network === "wifi") network = [s.ip && `On your home Wi-Fi: http://${s.address}.local or http://${s.ip}`,
+    s.own_wifi && `Its own Wi-Fi: join “${s.address}”, then open http://192.168.4.1`].filter(Boolean).join(". ") || "Joining your home Wi-Fi…";
+  else if (s.network === "thread") network = s.paired ? "Matter: paired" + (s.online ? " and online" : ", not online") : "Matter: not paired. " + (s.code ? `Pairing code: ${s.code}` : "");
+  $("pairing").hidden = !network;
+  $("pairing").textContent = network;
+}
+
+let code = "";
+async function refresh() {
+  const s = await link.run("status");
+  if (!s.ok) throw new Error(s.message);
+  if (s.network === "thread" && !s.paired && !code) code = (await link.run("pair")).code || "";
+  show({...s, code});
+}
+
+async function start(chosen) {
+  link = chosen;
+  code = "";
+  await loadSettings();
+  await refresh();
+  $("usbOnly").hidden = link !== usb;
+  $("password").textContent = "";
+  $("restartNote").hidden = true;
+  failures = 0;
+  $("connect").hidden = true;
+  $("unit").hidden = false;
+}
+
+async function keepFresh() {
+  for (;;) {
+    await wait(link === web ? 2000 : 1000);
+    if (!link || $("unit").hidden || document.hidden || busy) continue;
+    try {
+      await refresh();
+      failures = 0;
+    } catch (e) {
+      if (++failures >= 3 && link) $("link").textContent = "The unit does not answer";
+    }
+  }
+}
+
+// ---- Buttons
+let busy = false;
+async function act(button, work) {
+  if (busy || !link) return;
+  busy = button.disabled = true;
+  try { await work(); } catch (e) { say(e.message, true); }
+  busy = button.disabled = false;
+}
+
+function restarting() {
+  say("The unit is restarting");
+  $("restartNote").hidden = true;
+  code = "";
+}
+
+$("settings").addEventListener("submit", event => {
+  event.preventDefault();
+  act($("save"), async () => {
+    const changes = {};
+    for (const input of inputs()) {
+      const same = input.type === "number" ? Number(input.value) === Number(saved[input.name]) : input.value === String(saved[input.name] ?? "");
+      if (!same) changes[input.name] = input.value;
+    }
+    if (!changes.wifi_password && $("openWifi").checked && passwordSet) changes.wifi_password = "";
+    if (!Object.keys(changes).length) return say("Nothing has changed");
+    if (changes.network === "thread" && link === web && !confirm("In Thread mode the unit has no web page. To change settings after the restart you need a USB cable, or the button. Continue?")) return;
+    const reply = await link.change(changes);
+    if (!reply.ok) return say(reply.message, true);
+    if (reply.restart) $("restartNote").hidden = false;
+    await loadSettings();
+    say("Saved");
+  });
+});
+
+$("learnClose").addEventListener("click", event => act(event.target, async () => {
+  say("Measuring. Keep still for 10 seconds");
+  const reply = await link.run("learn close");
+  if (!reply.ok) return say(reply.message, true);
+  await loadSettings();
+  say(`Close now means within ${reply.value} cm`);
+}));
+
+$("learnTemp").addEventListener("click", event => act(event.target, async () => {
+  const text = $("reference").value.trim().replace(",", ".");
+  if (!text) return say("Enter the room temperature first", true);
+  const reply = await link.run(`learn temp ${text}`);
+  if (!reply.ok) return say(reply.message, true);
+  await loadSettings();
+  say("Heat correction set");
+}));
+
+$("showPassword").addEventListener("click", event => act(event.target, async () => {
+  $("password").textContent = (await link.run("password")).web_password;
+}));
+
+for (const button of document.querySelectorAll("[data-run]")) button.addEventListener("click", () => {
+  if (button.dataset.ask && !confirm(button.dataset.ask)) return;
+  act(button, async () => {
+    const reply = await link.run(button.dataset.run);
+    if (!reply.ok) return say(reply.message, true);
+    if (button.dataset.run === "restart") return restarting();
+    await loadSettings();
+    $("restartNote").hidden = false;
+    say("Done");
+  });
+});
+
+async function connectUsb(port) {
+  try {
+    await usb.open(port);
+    await start(usb);
+  } catch (e) {
+    say(e.message, true);
+    if (usb.port) usb.reader.cancel().catch(() => {});  // closes the port, so that Connect works again
+  }
+}
+
+// ---- Start: a unit answers at /api/status. Anywhere else, this page uses the USB cable.
+(async () => {
+  buildFields();
+  keepFresh();
+  try {
+    const reply = await fetch("/api/status");
+    if ((await reply.json()).fw) return await start(web);
+  } catch (e) { /* not served by a unit */ }
+  $("link").textContent = "Not connected";
+  $("connect").hidden = false;
+  if (!navigator.serial) { $("connectButton").hidden = true; $("noSerial").hidden = false; return; }
+  $("connectButton").addEventListener("click", async () => {
+    let port;
+    try { port = await navigator.serial.requestPort({filters: [{usbVendorId: 0x303a}, {usbVendorId: 0x2886}]}); } catch (e) { return; }
+    connectUsb(port);
+  });
+  navigator.serial.addEventListener("connect", event => { if (!usb.port) connectUsb(event.target); });  // back after a restart
+})();
+</script>
+</body>
+</html>

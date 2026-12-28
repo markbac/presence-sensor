@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-app-type="docs" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Commands and settings - Presence sensor</title>
+  <meta name="description" content="Build a mmWave presence sensor with temperature and humidity, for Matter or Wi-Fi.">
+  <link rel="canonical" href="https://markbac.github.io/presence-sensor/reference/commands/">
+  <meta name="nt-app-version" content="0.1.0">
+  <meta name="nt-app-date" content="2026-12-28">
+  <meta name="nt-app-info" content="https://github.com/markbac/presence-sensor">
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../nt/nt.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <script src="../../nt/nt.js"></script>
+  <script src="../../js/docs.js" defer></script>
+</head>
+<body class="nt-shell-page nt-docs" data-nt-nav="side">
+  <a class="nt-docs-skip" href="#content">Skip to the text</a>
+  <header class="nt-top">
+    <div class="nt-header">
+      <a class="nt-brand" href="../..">
+        <span class="nt-app-logo" aria-hidden="true"><img src="../../assets/logo.svg" alt=""></span>
+        <span class="nt-brand-app">Presence sensor</span>
+      </a>
+      <div class="nt-spacer"></div>
+      <div class="nt-actions">
+        <button type="button" class="nt-docs-find" data-nt-find aria-label="Search" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nt-hide-sm">Search</span><kbd class="nt-hide-sm">/</kbd></button>
+        <a class="nt-btn nt-btn-ghost nt-hide-sm" href="https://github.com/markbac/presence-sensor">GitHub</a>
+        <button type="button" class="nt-icon-btn" data-nt-appearance aria-label="Appearance" title="Appearance">◐</button>
+        <button type="button" class="nt-icon-btn nt-suite-mark" data-nt-about aria-label="About" title="About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 25V7l5.1 5.6M23.5 7v18l-5.1-5.6"/><circle cx="16" cy="16" r="3.4"/><ellipse cx="16" cy="16" rx="13.4" ry="5" transform="rotate(-24 16 16)" stroke="var(--nt-accent)" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+    <nav class="nt-nav" aria-label="Pages">
+<a href="../..">Home</a>
+<div class="nt-kicker">Build</div><a href="../../build/">Choose a build</a><a href="../../build/parts/">Parts to buy</a><a href="../../build/breadboard/">Try it on a breadboard</a><a href="../../build/board/">Circuit board</a><a href="../../build/case/">Case</a>
+<div class="nt-kicker">Set up</div><a href="../../setup/">Load the firmware</a><a href="../../setup/matter/">Thread and Matter</a><a href="../../setup/wifi/">Wi-Fi</a><a href="../../setup/tune/">Tune it</a>
+<div class="nt-kicker">Use</div><a href="../../use/">Where to put it</a><a href="../../use/button/">The button</a><a href="../../use/lights/">Light rules</a><a href="../../use/problems/">Fix a problem</a>
+<div class="nt-kicker">Reference</div><a href="../">Interfaces</a><a href="../matter/">Matter</a><a href="./" aria-current="page">Commands and settings</a><a href="../web-api/">Web page and API</a><a href="../rules/">Home Assistant rules</a><a href="../ld2412/">LD2412 messages</a><a href="../ld2450/">LD2450 messages</a><a href="../glossary/">Glossary</a>
+<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a></details>
+
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="nt-docs-columns nt-docs-with-toc">
+      <article class="nt-docs-text">
+        <div class="nt-kicker">Reference</div>
+        <details class="nt-docs-toc-small"><summary>On this page</summary><ul>
+  <li><a href="#replies">Replies</a></li>
+  <li><a href="#status">Status</a></li>
+  <li><a href="#settings">Settings</a></li>
+</ul></details>
+        <h1 id="serial-console">Serial console<a class="headerlink" href="#serial-console" title="Permanent link">#</a></h1>
+<p>USB serial, 115200 baud. A command is one line of text ending in a newline, up to 96 characters. The reply is one line of JSON. Other lines start with <code>#</code> and are log messages.</p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Needs a restart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>help</code></td>
+<td>Lists the commands</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Shows readings, modules, faults and network state</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>get</code></td>
+<td>Shows every setting</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>get &lt;key&gt;</code></td>
+<td>Shows one setting</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>set &lt;key&gt; &lt;value&gt;</code></td>
+<td>Checks and saves one setting</td>
+<td>See the settings table</td>
+</tr>
+<tr>
+<td><code>defaults</code></td>
+<td>Restores every setting except <code>network</code>. Keeps the pairing and the Wi-Fi details</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>learn close</code></td>
+<td>Measures the seat for 10 s and sets <code>close_cm</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>learn temp &lt;c&gt;</code></td>
+<td>Sets <code>heat_factor</code> from a trusted thermometer reading</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>rescan</code></td>
+<td>Finds modules again and saves the list</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>watch on</code>, <code>watch off</code></td>
+<td>Sends each radar reading, at most 5 a second</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>pair</code></td>
+<td>Shows the pairing code, or that the unit is paired</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>unpair confirm</code></td>
+<td>Clears the pairing</td>
+<td>Restarts itself</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>Shows the password of the web page. Only over USB</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>restart</code></td>
+<td>Restarts the unit</td>
+<td>Restarts itself</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="replies">Replies<a class="headerlink" href="#replies" title="Permanent link">#</a></h2>
+<p>Success has <code>"ok":true</code>. Failure has <code>"ok":false</code>, a code and a message, and changes nothing.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;ok&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&quot;key&quot;</span><span class="p">:</span><span class="s2">&quot;close_cm&quot;</span><span class="p">,</span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="mi">120</span><span class="p">,</span><span class="nt">&quot;restart&quot;</span><span class="p">:</span><span class="kc">false</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">&quot;ok&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&quot;key&quot;</span><span class="p">:</span><span class="s2">&quot;close_cm&quot;</span><span class="p">,</span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="mi">120</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">&quot;ok&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&quot;settings&quot;</span><span class="p">:{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="s2">&quot;presence&quot;</span><span class="p">,</span><span class="nt">&quot;network&quot;</span><span class="p">:</span><span class="s2">&quot;thread&quot;</span><span class="p">,</span><span class="nt">&quot;room_hold_s&quot;</span><span class="p">:</span><span class="mi">30</span><span class="p">}}</span>
+<span class="p">{</span><span class="nt">&quot;ok&quot;</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="s2">&quot;range&quot;</span><span class="p">,</span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="s2">&quot;close_cm must be 30 to 300&quot;</span><span class="p">}</span>
+</code></pre></div>
+<p>The first line answers <code>set</code>, the second <code>get close_cm</code>, and the third <code>get</code>, which lists every setting. <code>restart</code> is true when the change needs a restart.</p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Error</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command</code></td>
+<td>Unknown command, or the line is too long</td>
+</tr>
+<tr>
+<td><code>key</code></td>
+<td>Unknown setting</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>Not a number, or not one of the choices</td>
+</tr>
+<tr>
+<td><code>range</code></td>
+<td>Outside the limits, or a learn gave a result outside them</td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td>The setting could not be stored. The old value stays</td>
+</tr>
+<tr>
+<td><code>busy</code></td>
+<td>A learn is already running, or the API has too many requests waiting</td>
+</tr>
+<tr>
+<td><code>login</code></td>
+<td>API only: the password is missing or wrong</td>
+</tr>
+<tr>
+<td><code>spread</code></td>
+<td>The learn readings varied too much, or there were fewer than 20</td>
+</tr>
+<tr>
+<td><code>radar</code></td>
+<td>The LD2412 is not answering</td>
+</tr>
+<tr>
+<td><code>network</code></td>
+<td>Matter commands were sent in Wi-Fi mode</td>
+</tr>
+<tr>
+<td><code>modules</code></td>
+<td><code>rescan</code> did not find both the LD2412 and the SHT41. The saved list is kept</td>
+</tr>
+<tr>
+<td><code>warmup</code></td>
+<td><code>learn temp</code> was sent before the unit had run for 2 hours, or the chip is not warm enough</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">#</a></h2>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;ok&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&quot;fw&quot;</span><span class="p">:</span><span class="s2">&quot;0.1.0&quot;</span><span class="p">,</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="s2">&quot;presence&quot;</span><span class="p">,</span><span class="nt">&quot;uptime_s&quot;</span><span class="p">:</span><span class="mi">4210</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">&quot;room&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&quot;close&quot;</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">&quot;moving_cm&quot;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="nt">&quot;still_cm&quot;</span><span class="p">:</span><span class="mi">240</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">&quot;temp_c&quot;</span><span class="p">:</span><span class="mf">20.4</span><span class="p">,</span><span class="nt">&quot;humidity&quot;</span><span class="p">:</span><span class="mf">48.1</span><span class="p">,</span><span class="nt">&quot;lux&quot;</span><span class="p">:</span><span class="mf">12.0</span><span class="p">,</span><span class="nt">&quot;co2_ppm&quot;</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">&quot;temp_raw_c&quot;</span><span class="p">:</span><span class="mf">22.1</span><span class="p">,</span><span class="nt">&quot;humidity_raw&quot;</span><span class="p">:</span><span class="mf">43.3</span><span class="p">,</span><span class="nt">&quot;chip_c&quot;</span><span class="p">:</span><span class="mf">44.0</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">&quot;modules&quot;</span><span class="p">:[</span><span class="s2">&quot;ld2412&quot;</span><span class="p">,</span><span class="s2">&quot;sht41&quot;</span><span class="p">,</span><span class="s2">&quot;bh1750&quot;</span><span class="p">],</span><span class="nt">&quot;faults&quot;</span><span class="p">:[],</span>
+<span class="w"> </span><span class="nt">&quot;network&quot;</span><span class="p">:</span><span class="s2">&quot;thread&quot;</span><span class="p">,</span><span class="nt">&quot;paired&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&quot;online&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">}</span>
+</code></pre></div>
+<p>In Wi-Fi mode, <code>online</code> means that the unit is on the home network, and three values are added:</p>
+<div class="highlight"><pre><span></span><code><span class="w"> </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="s2">&quot;presence-ab0c&quot;</span><span class="p">,</span><span class="nt">&quot;ip&quot;</span><span class="p">:</span><span class="s2">&quot;192.0.2.10&quot;</span><span class="p">,</span><span class="nt">&quot;own_wifi&quot;</span><span class="p">:</span><span class="kc">false</span>
+</code></pre></div>
+<p>It is sent as one line. <code>network</code> is the running mode. A changed setting waits for the restart. A value that has never been read is <code>null</code>.</p>
+<p>A fault is the name of a module that should answer but does not, or one of these:</p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Fault</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>radar_setup</code></td>
+<td>The LD2412 did not accept its settings. The unit tries again every 30 s</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td>The page password could not be stored, so it changes at the next start</td>
+</tr>
+<tr>
+<td><code>heat</code></td>
+<td>The heat correction takes off more than 3 °C</td>
+</tr>
+<tr>
+<td><code>hot</code></td>
+<td>The chip is above 85 °C</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">#</a></h2>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Limits</th>
+<th>Restart</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>presence</code></td>
+<td>1 to 31 letters, digits, <code>-</code></td>
+<td>Yes</td>
+<td>Name shown in Home Assistant</td>
+</tr>
+<tr>
+<td><code>network</code></td>
+<td><code>thread</code></td>
+<td><code>thread</code>, <code>wifi</code></td>
+<td>Yes</td>
+<td>Thread with Matter, or Wi-Fi with the web page and API</td>
+</tr>
+<tr>
+<td><code>room_hold_s</code></td>
+<td>30</td>
+<td>5 to 600</td>
+<td>No</td>
+<td>Time until the room is empty</td>
+</tr>
+<tr>
+<td><code>close_enabled</code></td>
+<td>0</td>
+<td>0, 1</td>
+<td>Yes</td>
+<td>Adds the close endpoint</td>
+</tr>
+<tr>
+<td><code>close_cm</code></td>
+<td>100</td>
+<td>30 to 300</td>
+<td>No</td>
+<td>Distance that counts as close</td>
+</tr>
+<tr>
+<td><code>close_on_s</code></td>
+<td>3</td>
+<td>1 to 30</td>
+<td>No</td>
+<td>Time until close turns on</td>
+</tr>
+<tr>
+<td><code>close_off_s</code></td>
+<td>30</td>
+<td>5 to 600</td>
+<td>No</td>
+<td>Time until close turns off</td>
+</tr>
+<tr>
+<td><code>radar_step_cm</code></td>
+<td>50</td>
+<td>20, 50, 75</td>
+<td>No</td>
+<td>Size of one distance step</td>
+</tr>
+<tr>
+<td><code>range_cm</code></td>
+<td>700</td>
+<td>100 to 1050</td>
+<td>No</td>
+<td>Furthest distance used, up to 14 steps</td>
+</tr>
+<tr>
+<td><code>ignore_from_cm</code></td>
+<td>0</td>
+<td>0 to 1050</td>
+<td>No</td>
+<td>Start of an ignored band, for a fan</td>
+</tr>
+<tr>
+<td><code>ignore_to_cm</code></td>
+<td>0</td>
+<td>0 to 1050</td>
+<td>No</td>
+<td>End of the ignored band. 0 is off</td>
+</tr>
+<tr>
+<td><code>move_threshold</code></td>
+<td>40</td>
+<td>0 to 100</td>
+<td>No</td>
+<td>Energy needed for a moving target. Lower is more sensitive</td>
+</tr>
+<tr>
+<td><code>still_threshold</code></td>
+<td>30</td>
+<td>0 to 100</td>
+<td>No</td>
+<td>Energy needed for a still target. Lower is more sensitive</td>
+</tr>
+<tr>
+<td><code>radar_bluetooth</code></td>
+<td>0</td>
+<td>0, 1</td>
+<td>No</td>
+<td>The LD2412's own Bluetooth</td>
+</tr>
+<tr>
+<td><code>heat_factor</code></td>
+<td>0.00</td>
+<td>0.00 to 0.50</td>
+<td>No</td>
+<td>Heat correction. Set by <code>learn temp</code></td>
+</tr>
+<tr>
+<td><code>temp_offset_c</code></td>
+<td>0.0</td>
+<td>-10.0 to 10.0</td>
+<td>No</td>
+<td>Added after the heat correction</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two thresholds are starting points, to be tuned on the breadboard.</p>
+<p>Three more keys hold the Wi-Fi details. They need a restart. <code>get</code> shows <code>wifi_ssid</code>, and <code>"wifi_password_set"</code> beside the settings. No command shows the home Wi-Fi password. Over USB, everything after the one space that follows the key counts, including more spaces.</p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Key</th>
+<th>Limits</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wifi_ssid</code></td>
+<td>Up to 32 characters</td>
+<td>Home Wi-Fi name. Empty: the unit makes its own Wi-Fi</td>
+</tr>
+<tr>
+<td><code>wifi_password</code></td>
+<td>8 to 63 plain characters, or empty</td>
+<td>Home Wi-Fi password</td>
+</tr>
+<tr>
+<td><code>web_password</code></td>
+<td>10 to 63 plain characters</td>
+<td>Password of the page, the API and the unit's own Wi-Fi</td>
+</tr>
+</tbody>
+</table></div>
+        <p class="nt-docs-edit"><a href="https://github.com/markbac/presence-sensor/edit/breadboard/docs/api/00_interfaces.md">Edit this page</a></p>
+        <nav class="nt-docs-turn" aria-label="Previous and next page">
+          <a rel="prev" href="../matter/"><span>Previous</span>Matter</a>
+          <a rel="next" href="../web-api/"><span>Next</span>Web page and API</a>
+        </nav>
+      </article>
+      <aside class="nt-docs-toc" aria-label="On this page"><div class="nt-kicker">On this page</div><ul>
+  <li><a href="#replies">Replies</a></li>
+  <li><a href="#status">Status</a></li>
+  <li><a href="#settings">Settings</a></li>
+</ul></aside>
+    </div>
+    <footer class="nt-docs-foot">Documents and firmware: MIT. Hardware design: CERN-OHL-P-2.0.</footer>
+  </main>
+  <dialog class="nt-dialog nt-docs-search" id="nt-search" aria-label="Search">
+    <label class="nt-sr-only" for="nt-search-input">Search these pages</label>
+    <input class="nt-input" id="nt-search-input" type="search" placeholder="Search these pages" autocomplete="off" spellcheck="false">
+    <p class="nt-hint" id="nt-search-state" role="status">Type a word or two.</p>
+    <div id="nt-search-results"></div>
+    <div class="nt-dialog-actions"><button type="button" class="nt-btn" data-nt-close>Close</button></div>
+  </dialog>
+</body>
+</html>

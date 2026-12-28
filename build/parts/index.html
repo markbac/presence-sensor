@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-app-type="docs" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Parts to buy - Presence sensor</title>
+  <meta name="description" content="Build a mmWave presence sensor with temperature and humidity, for Matter or Wi-Fi.">
+  <link rel="canonical" href="https://markbac.github.io/presence-sensor/build/parts/">
+  <meta name="nt-app-version" content="0.1.0">
+  <meta name="nt-app-date" content="2026-12-28">
+  <meta name="nt-app-info" content="https://github.com/markbac/presence-sensor">
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../nt/nt.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <script src="../../nt/nt.js"></script>
+  <script src="../../js/docs.js" defer></script>
+</head>
+<body class="nt-shell-page nt-docs" data-nt-nav="side">
+  <a class="nt-docs-skip" href="#content">Skip to the text</a>
+  <header class="nt-top">
+    <div class="nt-header">
+      <a class="nt-brand" href="../..">
+        <span class="nt-app-logo" aria-hidden="true"><img src="../../assets/logo.svg" alt=""></span>
+        <span class="nt-brand-app">Presence sensor</span>
+      </a>
+      <div class="nt-spacer"></div>
+      <div class="nt-actions">
+        <button type="button" class="nt-docs-find" data-nt-find aria-label="Search" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nt-hide-sm">Search</span><kbd class="nt-hide-sm">/</kbd></button>
+        <a class="nt-btn nt-btn-ghost nt-hide-sm" href="https://github.com/markbac/presence-sensor">GitHub</a>
+        <button type="button" class="nt-icon-btn" data-nt-appearance aria-label="Appearance" title="Appearance">◐</button>
+        <button type="button" class="nt-icon-btn nt-suite-mark" data-nt-about aria-label="About" title="About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 25V7l5.1 5.6M23.5 7v18l-5.1-5.6"/><circle cx="16" cy="16" r="3.4"/><ellipse cx="16" cy="16" rx="13.4" ry="5" transform="rotate(-24 16 16)" stroke="var(--nt-accent)" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+    <nav class="nt-nav" aria-label="Pages">
+<a href="../..">Home</a>
+<div class="nt-kicker">Build</div><a href="../">Choose a build</a><a href="./" aria-current="page">Parts to buy</a><a href="../breadboard/">Try it on a breadboard</a><a href="../board/">Circuit board</a><a href="../case/">Case</a>
+<div class="nt-kicker">Set up</div><a href="../../setup/">Load the firmware</a><a href="../../setup/matter/">Thread and Matter</a><a href="../../setup/wifi/">Wi-Fi</a><a href="../../setup/tune/">Tune it</a>
+<div class="nt-kicker">Use</div><a href="../../use/">Where to put it</a><a href="../../use/button/">The button</a><a href="../../use/lights/">Light rules</a><a href="../../use/problems/">Fix a problem</a>
+<div class="nt-kicker">Reference</div><a href="../../reference/">Interfaces</a><a href="../../reference/matter/">Matter</a><a href="../../reference/commands/">Commands and settings</a><a href="../../reference/web-api/">Web page and API</a><a href="../../reference/rules/">Home Assistant rules</a><a href="../../reference/ld2412/">LD2412 messages</a><a href="../../reference/ld2450/">LD2450 messages</a><a href="../../reference/glossary/">Glossary</a>
+<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a></details>
+
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="nt-docs-columns nt-docs-with-toc">
+      <article class="nt-docs-text">
+        <div class="nt-kicker">Build</div>
+        <details class="nt-docs-toc-small"><summary>On this page</summary><ul>
+  <li><a href="#for-every-unit">For every unit</a></li>
+  <li><a href="#for-the-sensor-cables">For the sensor cables</a></li>
+  <li><a href="#only-in-the-large-case">Only in the large case</a></li>
+  <li><a href="#check-before-you-pay">Check before you pay</a></li>
+</ul></details>
+        <h1 id="parts-to-buy">Parts to buy<a class="headerlink" href="#parts-to-buy" title="Permanent link">#</a></h1>
+<p>This list is for one unit. It is written for new parts, bought as ready-made modules. No chips have to be soldered.</p>
+<h2 id="for-every-unit">For every unit<a class="headerlink" href="#for-every-unit" title="Permanent link">#</a></h2>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Part</th>
+<th>Number</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seeed XIAO ESP32-C6</td>
+<td>1</td>
+<td>The processor and both radios. Its own aerial is used</td>
+</tr>
+<tr>
+<td>HLK-LD2412 radar</td>
+<td>1</td>
+<td>Get the bare module. Solder pins to it if it comes without</td>
+</tr>
+<tr>
+<td>SHT41 breakout with JST-SH sockets</td>
+<td>1</td>
+<td>Temperature and humidity. JST-SH is also sold as Qwiic or STEMMA QT</td>
+</tr>
+<tr>
+<td>Carrier board</td>
+<td>1</td>
+<td>See <a href="../board/">Circuit board</a></td>
+</tr>
+<tr>
+<td>2.54 mm sockets, 5 mm high</td>
+<td>2 x 7 pins, 1 x 3, 1 x 4</td>
+<td>For the XIAO and the radar. The height matters: the case depends on it</td>
+</tr>
+<tr>
+<td>Push button, C&amp;K PTS645VL31-2 LFS</td>
+<td>1</td>
+<td>Pressed from the side</td>
+</tr>
+<tr>
+<td>Capacitor, 100 uF, 10 V or more</td>
+<td>1</td>
+<td>Two legs, 2.5 mm apart. The factory can fit it</td>
+</tr>
+<tr>
+<td>USB plug, 5 V 1 A</td>
+<td>1</td>
+<td>One unit for each plug</td>
+</tr>
+<tr>
+<td>USB-C cable with a right-angle plug</td>
+<td>1</td>
+<td>3 to 5 mm thick, and pointing down when plugged in</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="for-the-sensor-cables">For the sensor cables<a class="headerlink" href="#for-the-sensor-cables" title="Permanent link">#</a></h2>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>If the factory fits the sockets</th>
+<th>If you fit J6 yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One cable for each sensor, JST-SH at both ends</td>
+<td>One 4-pin right-angle header, 2.54 mm</td>
+</tr>
+<tr>
+<td></td>
+<td>One cable from JST-SH to four female sockets</td>
+</tr>
+<tr>
+<td></td>
+<td>One cable for each further sensor, JST-SH at both ends</td>
+</tr>
+</tbody>
+</table></div>
+<p>With J6 the sensors are linked in a line, so every sensor board except the last needs two sockets.</p>
+<h2 id="only-in-the-large-case">Only in the large case<a class="headerlink" href="#only-in-the-large-case" title="Permanent link">#</a></h2>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Part</th>
+<th>Adds</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BH1750 breakout, JST-SH</td>
+<td>Light level</td>
+<td>The usual reason to choose the large case</td>
+</tr>
+<tr>
+<td>SCD41 breakout, JST-SH</td>
+<td>CO2</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>HLK-LD2450 radar</td>
+<td>Position</td>
+<td>Optional. Add a 2 x 4 pin, 2 mm socket and a second 100 uF capacitor. The firmware only logs it</td>
+</tr>
+<tr>
+<td>VL53L1X breakout, JST-SH</td>
+<td>Laser distance</td>
+<td>Optional spare. The hole is ready, but the firmware does not use it yet</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">Leave the optional parts until later</p>
+<p>A module can be added at any time without a new board or case. After you add one, choose <strong>Find modules</strong> on the settings page. A unit on Thread must then be paired again.</p>
+</div>
+<p>Screws, washers and rubber feet are listed under <a href="../case/#what-to-buy-for-each-case">Case</a>.</p>
+<h2 id="check-before-you-pay">Check before you pay<a class="headerlink" href="#check-before-you-pay" title="Permanent link">#</a></h2>
+<ul>
+<li>Both radars have look-alikes with other pins. The names must be exactly <strong>LD2412</strong> and <strong>LD2450</strong>.</li>
+<li>The XIAO must be the <strong>C6</strong>. The C3 and S3 have no Thread radio.</li>
+<li>Part numbers can go out of stock. The full list with factory numbers is in <a href="https://github.com/markbac/presence-sensor/blob/breadboard/hardware/pcb/fab/jlcpcb-bom.csv"><code>jlcpcb-bom.csv</code></a>.</li>
+</ul>
+        <p class="nt-docs-edit"><a href="https://github.com/markbac/presence-sensor/edit/breadboard/wiki/docs/build/parts.md">Edit this page</a></p>
+        <nav class="nt-docs-turn" aria-label="Previous and next page">
+          <a rel="prev" href="../"><span>Previous</span>Choose a build</a>
+          <a rel="next" href="../breadboard/"><span>Next</span>Try it on a breadboard</a>
+        </nav>
+      </article>
+      <aside class="nt-docs-toc" aria-label="On this page"><div class="nt-kicker">On this page</div><ul>
+  <li><a href="#for-every-unit">For every unit</a></li>
+  <li><a href="#for-the-sensor-cables">For the sensor cables</a></li>
+  <li><a href="#only-in-the-large-case">Only in the large case</a></li>
+  <li><a href="#check-before-you-pay">Check before you pay</a></li>
+</ul></aside>
+    </div>
+    <footer class="nt-docs-foot">Documents and firmware: MIT. Hardware design: CERN-OHL-P-2.0.</footer>
+  </main>
+  <dialog class="nt-dialog nt-docs-search" id="nt-search" aria-label="Search">
+    <label class="nt-sr-only" for="nt-search-input">Search these pages</label>
+    <input class="nt-input" id="nt-search-input" type="search" placeholder="Search these pages" autocomplete="off" spellcheck="false">
+    <p class="nt-hint" id="nt-search-state" role="status">Type a word or two.</p>
+    <div id="nt-search-results"></div>
+    <div class="nt-dialog-actions"><button type="button" class="nt-btn" data-nt-close>Close</button></div>
+  </dialog>
+</body>
+</html>
