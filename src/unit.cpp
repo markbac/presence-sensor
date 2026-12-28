@@ -19,6 +19,7 @@ constexpr uint32_t kProbeMs = 2000, kProbeAgainMs = 5000, kLearnMs = 10000;
 constexpr float kMuchHeatC = 3.0f;
 
 Settings live;
+std::string runningNetwork;  // the mode since the start. live.network may already hold the next one
 Access wifi;
 ModulePlan plan{};
 uint32_t probeAtMs = 0, sensorsStartedMs = 0;
@@ -46,7 +47,7 @@ void start() {
   sensorsStartedMs = millis();
 }
 
-bool matterWanted() { return live.network == "thread"; }
+bool matterWanted() { return runningNetwork == "thread"; }
 
 // Matter starts after the first temperature reading, so that nobody is told it is 0 degrees after a power cut.
 void pollMatter() {
@@ -74,9 +75,11 @@ void switchMode() {
 
 // In thread mode this clears the Matter pairing, and in wifi mode the Wi-Fi details. The settings stay.
 void clearNetwork() {
-  Serial.println("# button: network details cleared");
   if (Node::running()) return Node::unpair();
-  if (matterWanted() || !Store::clearAccess()) return;
+  if (matterWanted() || !Store::clearAccess()) {
+    Serial.println("# button: there was nothing to clear, or it failed");
+    return;
+  }
   delay(500);  // long enough to see the steady light
   ESP.restart();
 }
@@ -117,6 +120,7 @@ void pollLearn() {
 
 void Unit::begin() {
   live = Store::load();
+  runningNetwork = live.network;
   wifi = Store::access();
   pinMode(kButtonPin, INPUT_PULLUP);
   digitalWrite(LED_BUILTIN, HIGH);
@@ -149,7 +153,7 @@ void Unit::poll() {
 }
 
 Unit::State Unit::state() {
-  State s{room, isClose, radar, plan.list, {}, Climates::values(live)};
+  State s{runningNetwork, room, isClose, radar, plan.list, {}, Climates::values(live)};
   uint8_t missing = plan.ready ? Climates::faults() : plan.faults;
   if (Radar::silent()) missing |= LD2412;
   s.faults = moduleNames(missing);

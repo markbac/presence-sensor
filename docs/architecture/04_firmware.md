@@ -47,7 +47,7 @@ stateDiagram-v2
     [*] --> Own: none saved
     state "On the home network" as Home
     state "Its own Wi-Fi" as Own
-    Home --> Own: not reached for 60 s
+    Home --> Own: away for 60 s
     Own --> Home: back for 60 s
   }
   [*] --> T
@@ -136,6 +136,7 @@ flowchart LR
 | SHT41 or BH1750 stops answering | Keeps the last value, reports a fault, tries again every 30 s |
 | Saved module missing at start-up | Keeps its endpoint, reports a fault |
 | Thread lost | Keeps sensing; the Matter library reconnects |
+| The unit restarts while it is setting up the LD2412 | Closes the module's configuration at the start, so that readings return |
 | Home Wi-Fi lost | Tries every 15 s, and makes its own Wi-Fi after a minute |
 | Setting out of range | Refuses it and keeps the old value |
 | Power returns | Starts as empty, then reports the first reading |

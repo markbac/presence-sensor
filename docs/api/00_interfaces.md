@@ -100,7 +100,8 @@ The first line answers `set`, the second `get close_cm`, and the third `get`, wh
 | `value` | Not a number, or not one of the choices |
 | `range` | Outside the limits, or a learn gave a result outside them |
 | `save` | The setting could not be stored. The old value stays |
-| `busy` | A learn is already running |
+| `busy` | A learn is already running, or the API has too many requests waiting |
+| `login` | API only: the password is missing or wrong |
 | `spread` | The learn readings varied too much, or there were fewer than 20 |
 | `radar` | The LD2412 is not answering |
 | `network` | Matter commands were sent in Wi-Fi mode |
@@ -124,7 +125,7 @@ In Wi-Fi mode, `online` means that the unit is on the home network, and three va
  "address":"presence-ab0c","ip":"192.0.2.10","own_wifi":false
 ```
 
-It is sent as one line. A value that has never been read is `null`.
+It is sent as one line. `network` is the running mode. A changed setting waits for the restart. A value that has never been read is `null`.
 
 A fault is the name of a module that should answer but does not, or one of these:
 
@@ -206,6 +207,7 @@ curl -u admin -H "Content-Type: application/json" \
 | 202 | Still running. Read `/api/result` until it no longer says `"pending":true` |
 | 400 | Refused. `error` and `message` say why |
 | 401 | The password is missing or wrong |
+| 404 | `/api/result` only: no reply is waiting |
 | 409 | A learn is already running |
 | 413, 415 | The body is too long or empty, or is not JSON |
 | 500 | The setting could not be stored |

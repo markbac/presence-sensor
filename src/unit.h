@@ -12,6 +12,7 @@
 
 namespace Unit {
 struct State {
+  std::string network;              // the running mode. A changed setting waits for the restart
   bool room, close;
   RadarReading radar;
   uint8_t modules;                  // the modules this unit has

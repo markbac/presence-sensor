@@ -287,7 +287,7 @@ testOrderSmall:     LD2412|SHT41, close off -> Room, Temperature, Humidity
 - [x] **Step 1:** Build an empty endpoint with `endpoint::air_quality_sensor::create` and `cluster::carbon_dioxide_concentration_measurement::create`, with the numeric measurement feature in ppm. Both are in the 3.3.12 headers. If it does not link or pair, stop, record it in ADR-013, and leave the module detected but not reported.
 - [x] **Step 2:** Read the SCD41 in its low-power mode, one reading every 30 s, checking each CRC (polynomial 31, start FF).
 - [x] **Step 3:** Create the endpoint as a class based on `MatterEndPoint`, and add `Ep::Air`.
-- [ ] **Step 4 (parts needed):** Run `rescan`, restart and pair. Expected: outdoors or at an open window 400 to 500 ppm, and Home Assistant shows the same value.
+- [ ] **Step 4 (parts needed):** Run `rescan`, restart and pair. Expected: outdoors or at an open window 400 to 500 ppm, and Home Assistant shows the same value and an air quality level. No errors repeat in the log.
 - [ ] **Step 5:** Measure the 3V3 pin while the SCD41 measures and Matter is busy. Expected: never below 3.1 V.
 - [ ] **Step 6:** Commit: `CO2 over Matter`
 

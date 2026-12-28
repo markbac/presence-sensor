@@ -147,7 +147,7 @@ void rescan(const Reply &reply) {
 
 bool matterRuns(const Reply &reply) {
   if (Node::running()) return true;
-  if (Unit::settings().network != "thread") refuse(reply, "network", "Matter runs only when network is thread");
+  if (Unit::state().network != "thread") refuse(reply, "network", "Matter runs only in thread mode");
   else refuse(reply, "modules", "Matter starts when the LD2412 and SHT41 have both answered");
   return false;
 }
@@ -218,11 +218,11 @@ void Commands::status(JsonDocument &doc) {
   for (const std::string &name : moduleNames(s.modules)) modules.add(name);
   JsonArray faults = doc["faults"].to<JsonArray>();
   for (const std::string &fault : s.faults) faults.add(fault);
-  doc["network"] = Unit::settings().network;
+  doc["network"] = s.network;
   doc["paired"] = Node::paired();
   Net::State net = Net::state();
   doc["online"] = Node::online() || net.connected;
-  if (Unit::settings().network == "wifi") {
+  if (s.network == "wifi") {
     doc["address"] = net.address;
     doc["ip"] = net.ip;
     doc["own_wifi"] = net.ownWifi;

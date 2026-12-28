@@ -1,8 +1,11 @@
 #include "matter_node.h"
 
 #include <Matter.h>
+#include <app/clusters/air-quality-server/air-quality-server.h>
+#include <app/util/attribute-storage.h>
 
 #include <cmath>
+#include <memory>
 
 using namespace chip::app::Clusters;
 
@@ -32,19 +35,34 @@ class MatterAir : public MatterEndPoint {
     return started_ = co2::create(endpoint, &co2Config, CLUSTER_FLAG_SERVER) != nullptr;
   }
 
-  bool set(int ppm, AirLevel level) {
+  bool setCo2(int ppm) {
     if (!started_) return false;
     esp_matter_attr_val_t value = esp_matter_nullable_float(nullable<float>(static_cast<float>(ppm)));
-    esp_matter_attr_val_t quality = esp_matter_enum8(static_cast<uint8_t>(level));
-    bool ok = updateAttributeVal(CarbonDioxideConcentrationMeasurement::Id,
+    return updateAttributeVal(CarbonDioxideConcentrationMeasurement::Id,
                                  CarbonDioxideConcentrationMeasurement::Attributes::MeasuredValue::Id, &value);
-    return updateAttributeVal(AirQuality::Id, AirQuality::Attributes::AirQuality::Id, &quality) && ok;
+  }
+
+  // The level is kept by the cluster's own server, not as an ordinary attribute. That server needs a running endpoint.
+  bool setLevel(AirLevel level) {
+    using Feature = AirQuality::Feature;
+    if (!started_) return false;
+    esp_matter::lock::ScopedChipStackLock lock(portMAX_DELAY);
+    if (!server_) {
+      if (!emberAfContainsServer(getEndPointId(), AirQuality::Id)) return false;
+      auto server = std::make_unique<AirQuality::Instance>(
+          getEndPointId(), chip::BitMask<Feature>(Feature::kFair, Feature::kModerate, Feature::kVeryPoor));
+      if (server->Init() != CHIP_NO_ERROR) return false;
+      server_ = std::move(server);
+    }
+    return server_->UpdateAirQuality(static_cast<AirQuality::AirQualityEnum>(level)) ==
+           chip::Protocols::InteractionModel::Status::Success;
   }
 
   bool attributeChangeCB(uint16_t, uint32_t, uint32_t, esp_matter_attr_val_t *) override { return true; }
 
  private:
   bool started_ = false;
+  std::unique_ptr<AirQuality::Instance> server_;
 };
 
 MatterOccupancySensor roomEp, closeEp;
@@ -56,6 +74,8 @@ MatterAir airEp;
 bool started = false, hasClose = false, hasLight = false, hasAir = false;
 float sentC = NAN, sentRh = NAN, sentLux = NAN;
 int sentCo2 = -1;
+AirLevel sentLevel = AirLevel(0);  // unknown
+uint32_t airTriedMs = 0;
 
 bool create(Ep ep) {
   switch (ep) {
@@ -102,8 +122,12 @@ void Node::light(float lux) {
 }
 
 void Node::air(int co2ppm) {
-  if (!started || !hasAir || !co2WorthSending(sentCo2, co2ppm)) return;
-  if (airEp.set(co2ppm, airLevel(static_cast<uint16_t>(co2ppm)))) sentCo2 = co2ppm;
+  static constexpr uint32_t kEveryMs = 5000;  // so that a failure is not repeated in every pass of the loop
+  if (!started || !hasAir || co2ppm < 0 || millis() - airTriedMs < kEveryMs) return;
+  airTriedMs = millis();
+  if (co2WorthSending(sentCo2, co2ppm) && airEp.setCo2(co2ppm)) sentCo2 = co2ppm;
+  AirLevel level = airLevel(static_cast<uint16_t>(co2ppm));
+  if (level != sentLevel && airEp.setLevel(level)) sentLevel = level;
 }
 
 bool Node::paired() { return started && Matter.isDeviceCommissioned(); }

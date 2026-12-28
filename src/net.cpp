@@ -218,7 +218,7 @@ void startServer() {
 }
 
 void pollWifi() {
-  bool connected = WiFi.status() == WL_CONNECTED;
+  bool connected = WiFi.STA.hasIP();  // WiFi.status() misses some lost connections
   WifiPolicy::Want want = policy.update(!details.ssid.empty(), connected, millis());
   if (want.ownWifi != ownWifi) {
     ownWifi = want.ownWifi;
@@ -266,6 +266,6 @@ void Net::poll() {
 }
 
 Net::State Net::state() {
-  bool connected = started && WiFi.status() == WL_CONNECTED;
+  bool connected = started && WiFi.STA.hasIP();
   return {connected, ownWifi, address, connected ? WiFi.localIP().toString().c_str() : ""};
 }
