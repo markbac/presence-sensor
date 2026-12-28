@@ -20,7 +20,7 @@ The LD2450 uses more than one receive antenna and reports positions. It runs fro
 
 ## Decision
 
-The board has a 2 x 4 pin, 2 mm header for an LD2450 on its own serial port. Version 1 detects and logs it, and does not use its positions.
+The board has a 2 x 4 pin, 2 mm socket for an LD2450 on its own serial port. Version 1 detects and logs it, and does not use its positions.
 
 ## Why this option
 

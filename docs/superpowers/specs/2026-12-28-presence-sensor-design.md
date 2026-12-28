@@ -37,10 +37,10 @@ One PCB and one firmware. Two enclosures.
 | Module | Small case | Large case | Connects by |
 |---|---|---|---|
 | Seeed XIAO ESP32-C6 | yes | yes | sockets on the PCB |
-| HLK-LD2412 (room presence) | yes | yes | 2.54 mm socket on the PCB |
+| HLK-LD2412 (room presence) | yes | yes | 3-pin and 4-pin sockets, 2.54 mm, on the PCB |
 | SHT41 (temperature, humidity) | yes | yes | plug-in I2C cable |
 | BH1750 (light level) | - | yes | plug-in I2C cable |
-| HLK-LD2450 (position) | - | optional | 2 x 4 pin, 2 mm header on the PCB |
+| HLK-LD2450 (position) | - | optional | 2 x 4 pin, 2 mm socket on the PCB |
 | VL53L1X (laser distance) | - | optional | plug-in I2C cable |
 | SCD41 (CO2) | - | optional | plug-in I2C cable |
 
@@ -97,9 +97,8 @@ its own 3.3 V 1 A supply, so ruled out).
 I2C addresses do not clash: BH1750 0x23, SHT41 0x44, SCD41 0x62.
 Serial speeds: LD2412 115200, LD2450 256000. Logging uses the C6's own USB.
 
-**Check on real parts before ordering the PCB:** pin order, pin spacing and
-outline of both radars. Published sources disagree. Reported sizes are 28 x 11 mm
-(LD2412) and 44 x 15 mm (LD2450).
+**Check on real parts before ordering the PCB:** both radars against Hi-Link's
+manuals, which give 28 x 11 mm (LD2412) and 44 x 15 mm (LD2450) and the pin order.
 
 ## Housing
 
@@ -109,7 +108,7 @@ outline of both radars. Published sources disagree. Reported sizes are 28 x 11 m
 - **Large:** adds the light window and space for every optional module. Target
   about 68 x 85 x 30 mm.
 - **Upper bay:** PCB and radar, antenna facing the room through a plain,
-  flat plastic front about 2 mm thick, with an air gap. No metal, metallic
+  flat plastic window 0.8 mm thick, 6.2 mm from the antenna (ADR-016). No metal, metallic
   paint or carbon-filled filament.
 - **Lower bay:** SHT41 and optional SCD41, behind vents and separated from the
   upper bay by a wall with a small cable slot. Heat rises away from them. The

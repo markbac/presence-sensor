@@ -1,0 +1,28 @@
+# Circuit board
+
+Revision A, 55 x 42 mm, two layers. **It has not been built. Do not order it before the bench steps of the [breadboard plan](../../docs/superpowers/plans/2026-12-28-presence-sensor-breadboard.md) are done.**
+
+| File | What it is |
+|---|---|
+| `design.py` | The parts, nets and positions. Change the board here |
+| `build.sh` | Makes everything below, and stops if a check finds anything |
+| `presence-sensor.kicad_pro` | The project, to open in KiCad 10 |
+| `fab/presence-sensor-gerbers.zip` | The file to send to a board factory |
+| `fab/presence-sensor-bom.csv`, `fab/presence-sensor-positions.csv` | Parts list, and part positions |
+
+Run `KICAD=/path/to/KiCad ./build.sh` in Git Bash. It takes about a minute. Changes made by hand in KiCad are lost at the next build.
+
+## Before you order
+
+1. Lay the real LD2412 and LD2450 on a print of the board at 100 % size, and check that every pin meets its hole.
+2. Check the 5V and GND markings on both radars against the board.
+3. Check that the sockets are 5 mm high. The case depends on it.
+4. Order with 1.6 mm thickness and 1 oz copper. No special options are needed.
+
+## Fit the parts
+
+1. Solder J3, J4 and J5 first. They are the only surface-mounted parts.
+2. Solder the capacitors and the button on the back. The long leg of C1, C3 and C5 goes to the hole marked `+`.
+3. Solder the sockets for the XIAO on the back, and those for the radars on the front. Trim every leg close to the board.
+4. Before you fit any module, use a multimeter to check that +5V, +3V3 and GND are not joined.
+5. Fit the XIAO alone, connect USB, and measure 5 V and 3.3 V on the test pads. Then fit the radar and the sensors.

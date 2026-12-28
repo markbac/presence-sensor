@@ -51,8 +51,8 @@ digraph pcb {
   subgraph cluster_board {
     label="Carrier board"; style="rounded"; color="#1168bd"; fontname="Helvetica";
     u1 [label="U1 sockets, 2 x 7 pin\nXIAO ESP32-C6", fillcolor="#85bbf0"];
-    j1 [label="J1 socket, 2.54 mm\nLD2412"];
-    j2 [label="J2 header, 2 x 4 pin, 2 mm\nLD2450"];
+    j1 [label="J1 sockets, 3 and 4 pin, 2.54 mm\nLD2412"];
+    j2 [label="J2 socket, 2 x 4 pin, 2 mm\nLD2450"];
     j3 [label="J3, J4, J5 JST-SH 4 pin\nI2C modules"];
     j6 [label="J6 2.54 mm, not fitted\nspare I2C"];
     sw [label="SW1\nmode button"];
@@ -75,11 +75,33 @@ digraph pcb {
 
 ## Board layout
 
-The radars sit on the front, facing the room. The XIAO, the I2C sockets and the capacitors sit on the back. Nothing metal sits in front of the radars or around the XIAO's antenna.
+The board is 55 x 42 mm with two layers. The radars sit on the front, facing the room. The XIAO, the capacitors, the button and the sensor sockets sit on the back. The sockets are on the bottom edge, next to the vented bay.
 
-![Board layout concept, front and back, 55 x 42 mm](images/board-layout.svg)
+![Front of the board, with the sockets for both radars](images/board-front.png)
 
-The outline is a target. Radar outlines, pin order and pin spacing are *to check* on real modules, because published sources disagree.
+![Back of the board, with the XIAO sockets, button, capacitors and sensor sockets](images/board-back.png)
+
+There is no copper around the XIAO's antenna on either side. The rest of both sides is ground.
+
+![Schematic](images/schematic.svg)
+
+The KiCad project, the factory files and the script that makes them are in [hardware/pcb](https://github.com/markbac/presence-sensor/tree/breadboard/hardware/pcb).
+
+**Do not order the board yet.** It passes KiCad's electrical and layout checks, but it has not been built. First check the radars against the tables below, and finish the bench steps of the breadboard plan.
+
+## Radar modules
+
+Sizes and pins are from Hi-Link's manuals for the LD2412 and the LD2450, as seen from the antenna side.
+
+| | HLK-LD2412 | HLK-LD2450 |
+|---|---|---|
+| Size | 28 x 11 mm | 44 x 15 mm |
+| Pins | Two rows at the ends, 2.54 mm apart | 2 x 4 header on the back, 2 mm apart |
+| Left, top to bottom | OUT, GND, +5V | RX, TX, DP, DM, then 5V, 3V3, PA9, GND |
+| Right, top to bottom | TX, RX, G, 3V3 | None |
+| Row position | 0.9 mm from each end | 4 and 6 mm from the left end |
+
+Both modules also have a 3.3 V pin. The board leaves it open, because they run from 5 V.
 
 ## Pins
 
@@ -131,9 +153,9 @@ The radars use about 210 mA on average with both fitted. The maker asks for a su
 
 | Ref | Part | Small | Large |
 |---|---|---|---|
-| U1 | Seeed XIAO ESP32-C6 and two 7-pin sockets | 1 | 1 |
-| J1 | HLK-LD2412 and a 2.54 mm socket | 1 | 1 |
-| J2 | 2 x 4 pin, 2 mm header; HLK-LD2450 optional | - | optional |
+| U1 | Seeed XIAO ESP32-C6 and two 7-pin sockets, 2.54 mm, 5 mm high | 1 | 1 |
+| J1 | HLK-LD2412 and a 3-pin and a 4-pin socket, 2.54 mm, 5 mm high | 1 | 1 |
+| J2 | 2 x 4 pin, 2 mm socket; HLK-LD2450 with its header, optional | - | optional |
 | J3 to J5 | JST-SH 4-pin sockets | 1 or more | 3 |
 | - | SHT41 breakout with JST-SH socket and cable | 1 | 1 |
 | - | SCD41 breakout with JST-SH socket and cable | - | optional |
@@ -141,5 +163,5 @@ The radars use about 210 mA on average with both fitted. The maker asks for a su
 | C1, C3 | 100 uF, 10 V or more | 1 | 2 |
 | C2, C4 | 100 nF | 1 | 2 |
 | C5 | 22 uF | 1 | 1 |
-| SW1 | 6 mm push button, side-pressed, at the board edge | 1 | 1 |
+| SW1 | Side-pressed push button, C&K PTS645VL31-2 LFS | 1 | 1 |
 | - | USB plug, 5 V 1 A, and a USB-C cable | 1 | 1 |

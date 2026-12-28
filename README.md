@@ -8,7 +8,8 @@ Status: design, with the firmware on the `breadboard` branch. It compiles and it
 |---|---|
 | [Architecture](docs/architecture/00_introduction.md) | C4 model, product and board block diagrams, enclosures, ventilation, firmware behaviour |
 | [Interfaces](docs/api/00_interfaces.md) | Matter endpoints, serial console, web page and API, settings, radar messages, Home Assistant rules |
-| [Decisions](docs/architecture/decisions/) | Fifteen decision records, with the options considered |
+| [Decisions](docs/architecture/decisions/) | Seventeen decision records, with the options considered |
+| [Circuit board](hardware/pcb/README.md) | KiCad project, factory files, and how to fit the parts |
 | [Agreed design](docs/superpowers/specs/2026-12-28-presence-sensor-design.md) | Requirements and acceptance checks |
 | [Breadboard plan](docs/superpowers/plans/2026-12-28-presence-sensor-breadboard.md) | The first stage of the build |
 
