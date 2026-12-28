@@ -55,7 +55,7 @@ PARTS = {
         5: ("PA9", None), 6: ("DP", None), 7: ("GND", "GND"), 8: ("DM", None)}),
     **{ref: ("Connector_Generic:Conn_01x04", "I2C JST-SH",
              "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", I2C) for ref in ("J3", "J4", "J5")},
-    "J6": ("Connector_Generic:Conn_01x04", "I2C spare, not fitted",
+    "J6": ("Connector_Generic:Conn_01x04", "I2C, DIY build only",
            "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical", I2C),
     "C1": ("Device:C_Polarized", "100uF 10V", "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm", {1: "+5V", 2: "GND"}),
     "C2": ("Device:C", "100nF", "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm", {1: "+5V", 2: "GND"}),
@@ -67,6 +67,14 @@ PARTS = {
     **{f"TP{i}": ("Connector:TestPoint", net, "TestPoint:TestPoint_Pad_D1.5mm", {1: net}) for i, net in enumerate(
         ("+5V", "+3V3", "GND", "RAD1_RX", "RAD1_TX", "RAD2_RX", "RAD2_TX", "SPARE1", "SPARE2", "SPARE3"), 1)},
     **{f"H{i}": ("Mechanical:MountingHole", "M2.5", "MountingHole:MountingHole_2.7mm_M2.5", {}) for i in range(1, 5)},
+}
+
+# What the factory fits, if asked: reference, LCSC part number, maker's part. All on the back.
+FACTORY = {
+    **{ref: ("C160404", "JST SM04B-SRSS-TB(LF)(SN)") for ref in ("J3", "J4", "J5")},
+    **{ref: ("C108856", "Rubycon 25YXF100MEFC6.3X11, 100uF 25V") for ref in ("C1", "C3")},
+    **{ref: ("C1620173", "Vishay K104K15X7RF53L2, 100nF 50V") for ref in ("C2", "C4")},
+    "C5": ("C88755", "Rubycon 50YXF22MEFC5X11, 22uF 50V"),
 }
 
 # Reference: x, y, side, turn. Modules are placed by the top left corner of their outline, the others by their origin.
@@ -99,7 +107,7 @@ WORDS = [
     ("Room:", 30.0, 32.9, 0.8, "front"),
     ("XIAO ESP32-C6", 8.5, 24.5, 1.0, "back"), ("USB >", 3.0, 27.2, 0.9, "back"),
     ("HOLD BUTTON", 43.6, 27.2, 0.8, "back"), ("3 s mode", 45.0, 28.6, 0.8, "back"), ("10 s clear", 45.0, 30.0, 0.8, "back"),
-    ("SPARE I2C", 40.8, 1.3, 0.8, "back"), ("C  D  3V  G", 40.8, 5.8, 0.8, "back"),
+    ("I2C, DIY BUILD", 40.8, 1.3, 0.8, "back"), ("C  D  3V  G", 40.8, 5.8, 0.8, "back"),
     ("I2C SENSORS 3.3 V", 25.6, 33.0, 0.8, "back"), ("G 3V D C", 35.5, 34.2, 0.8, "back"),
     ("TEST PADS", 31.0, 7.4, 0.8, "back"),
     ("100uF", 38.4, 20.1, 0.8, "back"), ("100nF", 38.0, 25.0, 0.8, "back"), ("100uF", 22.9, 5.5, 0.8, "back"),

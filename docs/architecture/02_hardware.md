@@ -54,7 +54,7 @@ digraph pcb {
     j1 [label="J1 sockets, 3 and 4 pin, 2.54 mm\nLD2412"];
     j2 [label="J2 socket, 2 x 4 pin, 2 mm\nLD2450"];
     j3 [label="J3, J4, J5 JST-SH 4 pin\nI2C modules"];
-    j6 [label="J6 2.54 mm, not fitted\nspare I2C"];
+    j6 [label="J6 2.54 mm\nI2C for a DIY build"];
     sw [label="SW1\nmode button"];
     c1 [label="C1 100 uF + C2 100 nF"];
     c3 [label="C3 100 uF + C4 100 nF"];
@@ -156,12 +156,13 @@ The radars use about 210 mA on average with both fitted. The maker asks for a su
 | U1 | Seeed XIAO ESP32-C6 and two 7-pin sockets, 2.54 mm, 5 mm high | 1 | 1 |
 | J1 | HLK-LD2412 and a 3-pin and a 4-pin socket, 2.54 mm, 5 mm high | 1 | 1 |
 | J2 | 2 x 4 pin, 2 mm socket; HLK-LD2450 with its header, optional | - | optional |
-| J3 to J5 | JST-SH 4-pin sockets | 1 or more | 3 |
+| J3 to J5 | JST-SH 4-pin sockets, fitted by the factory | 1 or more | 3 |
+| J6 | 4-pin right-angle header, 2.54 mm, in a DIY build instead of J3 to J5 | 1 | 1 |
 | - | SHT41 breakout with JST-SH socket and cable | 1 | 1 |
 | - | SCD41 breakout with JST-SH socket and cable | - | optional |
 | - | BH1750 breakout with JST-SH socket and cable | - | 1 |
 | C1, C3 | 100 uF, 10 V or more | 1 | 2 |
-| C2, C4 | 100 nF | 1 | 2 |
-| C5 | 22 uF | 1 | 1 |
+| C2, C4 | 100 nF, optional | 1 | 2 |
+| C5 | 22 uF, optional | 1 | 1 |
 | SW1 | Side-pressed push button, C&K PTS645VL31-2 LFS | 1 | 1 |
 | - | USB plug, 5 V 1 A, and a USB-C cable | 1 | 1 |

@@ -19,6 +19,7 @@ rm -rf build/gerbers && mkdir build/gerbers
 "$python" -m zipfile -c fab/$name-gerbers.zip build/gerbers/*
 "$cli" sch export bom --fields 'Reference,Value,Footprint,${QUANTITY},${DNP}' --labels 'Ref,Part,Footprint,Quantity,Not fitted' \
   --group-by Value,Footprint -o fab/$name-bom.csv $name.kicad_sch >> build/fab.log
+"$python" make_assembly.py
 "$cli" pcb export pos --format csv --units mm -o fab/$name-positions.csv $name.kicad_pcb >> build/fab.log &
 "$cli" sch export svg --no-background-color -o build/ $name.kicad_sch >> build/fab.log &
 "$cli" pcb export step --subst-models --force -o build/$name.step $name.kicad_pcb > build/step.log 2>&1 &

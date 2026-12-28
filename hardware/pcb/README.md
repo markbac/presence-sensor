@@ -8,6 +8,7 @@ Revision A, 55 x 42 mm, two layers. **It has not been built. Do not order it bef
 | `build.sh` | Makes everything below, and stops if a check finds anything |
 | `presence-sensor.kicad_pro` | The project, to open in KiCad 10 |
 | `fab/presence-sensor-gerbers.zip` | The file to send to a board factory |
+| `fab/jlcpcb-bom.csv`, `fab/jlcpcb-positions.csv` | Small parts for the factory to fit |
 | `fab/presence-sensor-bom.csv`, `fab/presence-sensor-positions.csv` | Parts list, and part positions |
 
 Run `KICAD=/path/to/KiCad ./build.sh` in Git Bash. It takes about a minute. Changes made by hand in KiCad are lost at the next build.
@@ -24,12 +25,41 @@ Pin names are taken from the same list as the wiring. The logo sits on the bare 
 1. Lay the real LD2412 and LD2450 on a print of the board at 100 % size, and check that every pin meets its hole.
 2. Check the 5V and GND markings on both radars against the board.
 3. Check that the sockets are 5 mm high. The case depends on it.
-4. Order with 1.6 mm thickness and 1 oz copper. No special options are needed.
+4. Choose who fits the small parts, as below. Use 1.6 mm thickness and 1 oz copper either way.
 
-## Fit the parts
+## Two ways to build it
 
-1. Solder J3, J4 and J5 first. They are the only surface-mounted parts.
-2. Solder the capacitors and the button on the back. The long leg of C1, C3 and C5 goes to the hole marked `+`.
+The same board serves both.
+
+| | Factory fits the small parts | DIY |
+|---|---|---|
+| Send to the factory | Gerbers, `jlcpcb-bom.csv`, `jlcpcb-positions.csv` | Gerbers only |
+| J3, J4, J5: 1 mm sensor sockets | Factory | Leave empty |
+| J6: 2.54 mm sensor connector | Leave empty | You: 4-pin right-angle header |
+| C1, C3: 100 uF, one for each radar | Factory | You: two legs each, 2.5 mm apart |
+| C2, C4, C5 | Factory | Optional |
+| XIAO and radar sockets, button | You | You |
+| Sensor cables | JST-SH at both ends, one for each sensor | One JST-SH to female sockets, then JST-SH at both ends |
+
+Leave out C3 and C4 as well if you will not fit an LD2450. The breadboard tests decide whether C2, C4 and C5 are needed: run without them, and look for restarts or odd readings.
+
+### Factory
+
+1. Upload the Gerbers to JLCPCB and turn on assembly for the **bottom side**.
+2. Upload the two `jlcpcb` files.
+3. In the preview, check that J3 to J5 face the bottom edge, and that the plus leg of C1, C3 and C5 is at the hole marked `+`. Turn a part there if it is wrong. Factories do not all count turns the same way.
+4. Check the price before you pay. Parts with legs, and less common parts, can add a fee.
+
+### DIY
+
+1. Solder the header to J6 on the back, with its pins pointing towards the bottom edge.
+2. Plug in the cable by the names on the board: `G` black, `3V` red, `D` blue, `C` yellow.
+3. Plug its other end into the first sensor, and link each further sensor to the one before. This needs sensor boards with two sockets.
+
+## Fit the rest
+
+1. Fit the capacitors first, if the factory has not. The long leg of C1, C3 and C5 goes to the hole marked `+`.
+2. Solder the button on the back.
 3. Solder the sockets for the XIAO on the back, and those for the radars on the front. Trim every leg close to the board.
 4. Before you fit any module, use a multimeter to check that +5V, +3V3 and GND are not joined.
 5. Fit the XIAO alone, connect USB, and measure 5 V and 3.3 V on the test pads. Then fit the radar and the sensors.
