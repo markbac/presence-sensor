@@ -45,6 +45,10 @@
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
+         <loc>https://markbac.github.io/presence-sensor/reference/requirements/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://markbac.github.io/presence-sensor/reference/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
@@ -197,15 +201,15 @@
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
+         <loc>https://markbac.github.io/presence-sensor/design/decisions/023-xiao-esp32-c5/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://markbac.github.io/presence-sensor/design/decisions/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://markbac.github.io/presence-sensor/reference/glossary/</loc>
-         <lastmod>2027-01-01</lastmod>
-    </url>
-    <url>
-         <loc>https://markbac.github.io/presence-sensor/reference/requirements/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>

@@ -39,7 +39,7 @@
 <div class="nt-kicker">Set up</div><a href="../../setup/">Load the firmware</a><a href="../../setup/matter/">Thread and Matter</a><a href="../../setup/wifi/">Wi-Fi</a><a href="../../setup/tune/">Tune it</a>
 <div class="nt-kicker">Use</div><a href="../../use/">Where to put it</a><a href="../../use/button/">The button</a><a href="../../use/lights/">Light rules</a><a href="../../use/problems/">Fix a problem</a>
 <div class="nt-kicker">Reference</div><a href="../../reference/">Interfaces</a><a href="../../reference/matter/">Matter</a><a href="../../reference/commands/">Commands and settings</a><a href="../../reference/web-api/">Web page and API</a><a href="../../reference/rules/">Home Assistant rules</a><a href="../../reference/requirements/">Requirements</a><a href="../../reference/ld2412/">LD2412 messages</a><a href="../../reference/ld2420/">LD2420 messages</a><a href="../../reference/ld2450/">LD2450 messages</a><a href="../../reference/test-cases/">Test cases</a><a href="../../reference/glossary/">Glossary</a>
-<div class="nt-kicker">Design</div><a href="../">Overview</a><a href="../c4/">C4 model</a><a href="./" aria-current="page">Hardware</a><a href="../enclosures/">Enclosures</a><a href="../firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../decisions/">All decisions</a><a href="../decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a><a href="../decisions/020-parts-a-uk-builder-can-buy/">020 Parts a UK builder can buy cheaply</a><a href="../decisions/021-a-second-board-for-the-breadboard/">021 Second board</a><a href="../decisions/022-ld2420-for-comparison/">022 LD2420 to compare</a></details>
+<div class="nt-kicker">Design</div><a href="../">Overview</a><a href="../c4/">C4 model</a><a href="./" aria-current="page">Hardware</a><a href="../enclosures/">Enclosures</a><a href="../firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../decisions/">All decisions</a><a href="../decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a><a href="../decisions/020-parts-a-uk-builder-can-buy/">020 Parts a UK builder can buy cheaply</a><a href="../decisions/021-a-second-board-for-the-breadboard/">021 Second board</a><a href="../decisions/022-ld2420-for-comparison/">022 LD2420 to compare</a><a href="../decisions/023-xiao-esp32-c5/">023 XIAO ESP32-C5</a></details>
 
     </nav>
   </header>
@@ -55,42 +55,43 @@
   <li><a href="#pins">Pins</a></li>
   <li><a href="#power">Power</a></li>
   <li><a href="#parts">Parts</a></li>
+  <li><a href="#requirements">Requirements</a></li>
 </ul></details>
         <h1 id="hardware">Hardware<a class="headerlink" href="#hardware" title="Permanent link">#</a></h1>
 <h2 id="product-block-diagram">Product block diagram<a class="headerlink" href="#product-block-diagram" title="Permanent link">#</a></h2>
 <figure class="nt-diagram"><div class="nt-diagram-art" role="img" aria-label="Product block diagram"><svg width="100%" style="max-width:933px; min-width:541px"
  viewBox="0.00 0.00 700.00 557.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="dfeb38c795d43-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 553.5)">
+<g id="dcaff077e8d8a-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 553.5)">
 
-<g id="dfeb38c795d43-clust1" class="cluster">
+<g id="dcaff077e8d8a-clust1" class="cluster">
 
 <path fill="none" stroke="var(--nt-accent)" d="M20,-57.75C20,-57.75 672.18,-57.75 672.18,-57.75 678.18,-57.75 684.18,-63.75 684.18,-69.75 684.18,-69.75 684.18,-479.75 684.18,-479.75 684.18,-485.75 678.18,-491.75 672.18,-491.75 672.18,-491.75 20,-491.75 20,-491.75 14,-491.75 8,-485.75 8,-479.75 8,-479.75 8,-69.75 8,-69.75 8,-63.75 14,-57.75 20,-57.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="66.62" y="-474.45" font-family="Helvetica,sans-Serif" font-size="14.00">Presence sensor</text>
 </g>
-<g id="dfeb38c795d43-clust2" class="cluster">
+<g id="dcaff077e8d8a-clust2" class="cluster">
 
 <path fill="none" stroke="var(--nt-border-control)" stroke-dasharray="5,2" d="M28,-65.75C28,-65.75 664.18,-65.75 664.18,-65.75 670.18,-65.75 676.18,-71.75 676.18,-77.75 676.18,-77.75 676.18,-179.75 676.18,-179.75 676.18,-185.75 670.18,-191.75 664.18,-191.75 664.18,-191.75 28,-191.75 28,-191.75 22,-191.75 16,-185.75 16,-179.75 16,-179.75 16,-77.75 16,-77.75 16,-71.75 22,-65.75 28,-65.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="83.25" y="-178.25" font-family="Helvetica,sans-Serif" font-size="10.00">Upper bay: board and radar</text>
 </g>
-<g id="dfeb38c795d43-clust3" class="cluster">
+<g id="dcaff077e8d8a-clust3" class="cluster">
 
 <path fill="none" stroke="var(--nt-border-control)" stroke-dasharray="5,2" d="M540.55,-199.75C540.55,-199.75 663.05,-199.75 663.05,-199.75 669.05,-199.75 675.05,-205.75 675.05,-211.75 675.05,-211.75 675.05,-313.75 675.05,-313.75 675.05,-319.75 669.05,-325.75 663.05,-325.75 663.05,-325.75 540.55,-325.75 540.55,-325.75 534.55,-325.75 528.55,-319.75 528.55,-313.75 528.55,-313.75 528.55,-211.75 528.55,-211.75 528.55,-205.75 534.55,-199.75 540.55,-199.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.8" y="-312.25" font-family="Helvetica,sans-Serif" font-size="10.00">Front window: large case only</text>
 </g>
-<g id="dfeb38c795d43-clust4" class="cluster">
+<g id="dcaff077e8d8a-clust4" class="cluster">
 
 <path fill="none" stroke="var(--nt-border-control)" stroke-dasharray="5,2" d="M545.18,-333.75C545.18,-333.75 657.43,-333.75 657.43,-333.75 663.43,-333.75 669.43,-339.75 669.43,-345.75 669.43,-345.75 669.43,-447.75 669.43,-447.75 669.43,-453.75 663.43,-459.75 657.43,-459.75 657.43,-459.75 545.18,-459.75 545.18,-459.75 539.18,-459.75 533.18,-453.75 533.18,-447.75 533.18,-447.75 533.18,-345.75 533.18,-345.75 533.18,-339.75 539.18,-333.75 545.18,-333.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="581.3" y="-446.25" font-family="Helvetica,sans-Serif" font-size="10.00">Lower bay: vented</text>
 </g>
 
-<g id="dfeb38c795d43-node1" class="node">
+<g id="dcaff077e8d8a-node1" class="node">
 
 <ellipse fill="var(--nt-surface)" stroke="var(--nt-text)" cx="62" cy="-524.75" rx="52.68" ry="24.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="62" y="-527.8" font-family="Arial, Helvetica, sans-serif" font-size="11.00">USB&#45;C plug</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="62" y="-514.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">5 V 1 A</text>
 </g>
 
-<g id="dfeb38c795d43-node2" class="node">
+<g id="dcaff077e8d8a-node2" class="node">
 
 <path fill="var(--nt-accent-border)" stroke="var(--nt-text)" d="M363.18,-164C363.18,-164 254.18,-164 254.18,-164 248.18,-164 242.18,-158 242.18,-152 242.18,-152 242.18,-127.5 242.18,-127.5 242.18,-121.5 248.18,-115.5 254.18,-115.5 254.18,-115.5 363.18,-115.5 363.18,-115.5 369.18,-115.5 375.18,-121.5 375.18,-127.5 375.18,-127.5 375.18,-152 375.18,-152 375.18,-158 369.18,-164 363.18,-164"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="308.68" y="-149.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">XIAO ESP32&#45;C6</text>
@@ -98,21 +99,21 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="308.68" y="-122.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">USB, 3.3 V supply</text>
 </g>
 
-<g id="dfeb38c795d43-edge1" class="edge">
+<g id="dcaff077e8d8a-edge1" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" d="M78.12,-500.96C119.9,-435.22 237.05,-250.89 285.88,-174.05"/>
 <polygon fill="var(--nt-text)" stroke="var(--nt-text)" points="288.81,-175.97 291.22,-165.65 282.9,-172.21 288.81,-175.97"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="178.43" y="-391.18" font-family="Arial, Helvetica, sans-serif" font-size="9.00">power, console</text>
 </g>
 
-<g id="dfeb38c795d43-node3" class="node">
+<g id="dcaff077e8d8a-node3" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M656.18,-109.75C656.18,-109.75 546.43,-109.75 546.43,-109.75 540.43,-109.75 534.43,-103.75 534.43,-97.75 534.43,-97.75 534.43,-85.75 534.43,-85.75 534.43,-79.75 540.43,-73.75 546.43,-73.75 546.43,-73.75 656.18,-73.75 656.18,-73.75 662.18,-73.75 668.18,-79.75 668.18,-85.75 668.18,-85.75 668.18,-97.75 668.18,-97.75 668.18,-103.75 662.18,-109.75 656.18,-109.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-94.8" font-family="Arial, Helvetica, sans-serif" font-size="11.00">HLK&#45;LD2412</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-81.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">room presence, distance</text>
 </g>
 
-<g id="dfeb38c795d43-edge2" class="edge">
+<g id="dcaff077e8d8a-edge2" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" d="M386.73,-127.02C428.77,-120.08 480.68,-111.51 522.79,-104.55"/>
 <polygon fill="var(--nt-text)" stroke="var(--nt-text)" points="386.42,-123.53 377.12,-128.61 387.56,-130.43 386.42,-123.53"/>
@@ -120,14 +121,14 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="450.93" y="-124.8" font-family="Arial, Helvetica, sans-serif" font-size="9.00">UART 115200</text>
 </g>
 
-<g id="dfeb38c795d43-node4" class="node">
+<g id="dcaff077e8d8a-node4" class="node">
 
 <path fill="var(--nt-ok-bg)" stroke="var(--nt-text)" stroke-dasharray="5,2" d="M639.68,-163.75C639.68,-163.75 562.93,-163.75 562.93,-163.75 556.93,-163.75 550.93,-157.75 550.93,-151.75 550.93,-151.75 550.93,-139.75 550.93,-139.75 550.93,-133.75 556.93,-127.75 562.93,-127.75 562.93,-127.75 639.68,-127.75 639.68,-127.75 645.68,-127.75 651.68,-133.75 651.68,-139.75 651.68,-139.75 651.68,-151.75 651.68,-151.75 651.68,-157.75 645.68,-163.75 639.68,-163.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-148.8" font-family="Arial, Helvetica, sans-serif" font-size="11.00">HLK&#45;LD2450</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-135.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">position (optional)</text>
 </g>
 
-<g id="dfeb38c795d43-edge3" class="edge">
+<g id="dcaff077e8d8a-edge3" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" d="M387.11,-141.35C434.67,-142.33 494.75,-143.57 539,-144.48"/>
 <polygon fill="var(--nt-text)" stroke="var(--nt-text)" points="387.21,-137.85 377.14,-141.14 387.07,-144.85 387.21,-137.85"/>
@@ -135,14 +136,14 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="450.93" y="-145.41" font-family="Arial, Helvetica, sans-serif" font-size="9.00">UART 256000</text>
 </g>
 
-<g id="dfeb38c795d43-node6" class="node">
+<g id="dcaff077e8d8a-node6" class="node">
 
 <path fill="var(--nt-ok-bg)" stroke="var(--nt-text)" stroke-dasharray="5,2" d="M619.43,-243.75C619.43,-243.75 583.18,-243.75 583.18,-243.75 577.18,-243.75 571.18,-237.75 571.18,-231.75 571.18,-231.75 571.18,-219.75 571.18,-219.75 571.18,-213.75 577.18,-207.75 583.18,-207.75 583.18,-207.75 619.43,-207.75 619.43,-207.75 625.43,-207.75 631.43,-213.75 631.43,-219.75 631.43,-219.75 631.43,-231.75 631.43,-231.75 631.43,-237.75 625.43,-243.75 619.43,-243.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-228.8" font-family="Arial, Helvetica, sans-serif" font-size="11.00">BH1750</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-215.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">light level</text>
 </g>
 
-<g id="dfeb38c795d43-edge5" class="edge">
+<g id="dcaff077e8d8a-edge5" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" d="M386.29,-162.42C441.96,-178.89 515.1,-200.54 559.86,-213.78"/>
 <polygon fill="var(--nt-text)" stroke="var(--nt-text)" points="387.66,-159.17 377.08,-159.69 385.67,-165.89 387.66,-159.17"/>
@@ -150,14 +151,14 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="450.93" y="-194.93" font-family="Arial, Helvetica, sans-serif" font-size="9.00">I2C</text>
 </g>
 
-<g id="dfeb38c795d43-node7" class="node">
+<g id="dcaff077e8d8a-node7" class="node">
 
 <path fill="var(--nt-ok-bg)" stroke="var(--nt-text)" stroke-dasharray="5,2" d="M654.3,-297.75C654.3,-297.75 548.3,-297.75 548.3,-297.75 542.3,-297.75 536.3,-291.75 536.3,-285.75 536.3,-285.75 536.3,-273.75 536.3,-273.75 536.3,-267.75 542.3,-261.75 548.3,-261.75 548.3,-261.75 654.3,-261.75 654.3,-261.75 660.3,-261.75 666.3,-267.75 666.3,-273.75 666.3,-273.75 666.3,-285.75 666.3,-285.75 666.3,-291.75 660.3,-297.75 654.3,-297.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-282.8" font-family="Arial, Helvetica, sans-serif" font-size="11.00">VL53L1X</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-269.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">laser distance (optional)</text>
 </g>
 
-<g id="dfeb38c795d43-edge6" class="edge">
+<g id="dcaff077e8d8a-edge6" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" d="M350.03,-170.94C367.33,-183.42 388.13,-197.28 408.18,-207.75 446.69,-227.86 492.11,-245.15 529.12,-257.75"/>
 <polygon fill="var(--nt-text)" stroke="var(--nt-text)" points="352.17,-168.17 342.03,-165.08 348.03,-173.82 352.17,-168.17"/>
@@ -165,14 +166,14 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="450.93" y="-245.84" font-family="Arial, Helvetica, sans-serif" font-size="9.00">I2C</text>
 </g>
 
-<g id="dfeb38c795d43-node8" class="node">
+<g id="dcaff077e8d8a-node8" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M649.43,-377.75C649.43,-377.75 553.18,-377.75 553.18,-377.75 547.18,-377.75 541.18,-371.75 541.18,-365.75 541.18,-365.75 541.18,-353.75 541.18,-353.75 541.18,-347.75 547.18,-341.75 553.18,-341.75 553.18,-341.75 649.43,-341.75 649.43,-341.75 655.43,-341.75 661.43,-347.75 661.43,-353.75 661.43,-353.75 661.43,-365.75 661.43,-365.75 661.43,-371.75 655.43,-377.75 649.43,-377.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-362.8" font-family="Arial, Helvetica, sans-serif" font-size="11.00">SHT41</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-349.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">temperature, humidity</text>
 </g>
 
-<g id="dfeb38c795d43-edge7" class="edge">
+<g id="dcaff077e8d8a-edge7" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" d="M332.67,-173.47C351.11,-198.9 378.7,-233.58 408.18,-258.75 455.35,-299.01 472.85,-301.98 528.3,-329.75 533.05,-332.13 538.03,-334.48 543.06,-336.76"/>
 <polygon fill="var(--nt-text)" stroke="var(--nt-text)" points="335.61,-171.56 326.95,-165.45 329.91,-175.62 335.61,-171.56"/>
@@ -180,14 +181,14 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="450.93" y="-313.98" font-family="Arial, Helvetica, sans-serif" font-size="9.00">I2C</text>
 </g>
 
-<g id="dfeb38c795d43-node9" class="node">
+<g id="dcaff077e8d8a-node9" class="node">
 
 <path fill="var(--nt-ok-bg)" stroke="var(--nt-text)" stroke-dasharray="5,2" d="M632.55,-431.75C632.55,-431.75 570.05,-431.75 570.05,-431.75 564.05,-431.75 558.05,-425.75 558.05,-419.75 558.05,-419.75 558.05,-407.75 558.05,-407.75 558.05,-401.75 564.05,-395.75 570.05,-395.75 570.05,-395.75 632.55,-395.75 632.55,-395.75 638.55,-395.75 644.55,-401.75 644.55,-407.75 644.55,-407.75 644.55,-419.75 644.55,-419.75 644.55,-425.75 638.55,-431.75 632.55,-431.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-416.8" font-family="Arial, Helvetica, sans-serif" font-size="11.00">SCD41</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-403.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">CO2 (optional)</text>
 </g>
 
-<g id="dfeb38c795d43-edge8" class="edge">
+<g id="dcaff077e8d8a-edge8" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" d="M320.81,-175.09C335.25,-216.06 363.95,-283.47 408.18,-326.75 446.74,-364.48 504.55,-387.6 546.68,-400.43"/>
 <polygon fill="var(--nt-text)" stroke="var(--nt-text)" points="324.15,-174.04 317.6,-165.71 317.53,-176.31 324.15,-174.04"/>
@@ -195,14 +196,14 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="450.93" y="-381.16" font-family="Arial, Helvetica, sans-serif" font-size="9.00">I2C</text>
 </g>
 
-<g id="dfeb38c795d43-node10" class="node">
+<g id="dcaff077e8d8a-node10" class="node">
 
 <ellipse fill="var(--nt-surface)" stroke="var(--nt-text)" cx="601.3" cy="-24.75" rx="64.88" ry="24.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-27.8" font-family="Arial, Helvetica, sans-serif" font-size="11.00">Thread or Wi&#45;Fi</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="601.3" y="-14.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">Home Assistant</text>
 </g>
 
-<g id="dfeb38c795d43-edge9" class="edge">
+<g id="dcaff077e8d8a-edge9" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" d="M359.25,-109.44C374.6,-100.78 391.8,-91.79 408.18,-84.75 449.52,-66.98 497.89,-51.9 535.76,-41.31"/>
 <polygon fill="var(--nt-text)" stroke="var(--nt-text)" points="357.7,-106.3 350.77,-114.31 361.19,-112.37 357.7,-106.3"/>
@@ -211,13 +212,13 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="450.93" y="-86.7" font-family="Arial, Helvetica, sans-serif" font-size="9.00">or web page and API</text>
 </g>
 
-<g id="dfeb38c795d43-node5" class="node">
+<g id="dcaff077e8d8a-node5" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M88,-157.75C88,-157.75 36,-157.75 36,-157.75 30,-157.75 24,-151.75 24,-145.75 24,-145.75 24,-133.75 24,-133.75 24,-127.75 30,-121.75 36,-121.75 36,-121.75 88,-121.75 88,-121.75 94,-121.75 100,-127.75 100,-133.75 100,-133.75 100,-145.75 100,-145.75 100,-151.75 94,-157.75 88,-157.75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="62" y="-136.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">Mode button</text>
 </g>
 
-<g id="dfeb38c795d43-edge4" class="edge">
+<g id="dcaff077e8d8a-edge4" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" d="M100.43,-139.75C134.96,-139.75 187.3,-139.75 230.74,-139.75"/>
 <polygon fill="var(--nt-text)" stroke="var(--nt-text)" points="230.64,-143.25 240.64,-139.75 230.64,-136.25 230.64,-143.25"/>
@@ -229,29 +230,29 @@
 <h2 id="pcb-block-diagram">PCB block diagram<a class="headerlink" href="#pcb-block-diagram" title="Permanent link">#</a></h2>
 <figure class="nt-diagram"><div class="nt-diagram-art" role="img" aria-label="PCB block diagram"><svg width="100%" style="max-width:1183px; min-width:686px"
  viewBox="0.00 0.00 887.00 478.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="d45fc580d269c-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 474)">
+<g id="d27dcf1945585-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 474)">
 
-<g id="d45fc580d269c-clust1" class="cluster">
+<g id="d27dcf1945585-clust1" class="cluster">
 
 <path fill="none" stroke="var(--nt-accent)" d="M20,-8C20,-8 858.75,-8 858.75,-8 864.75,-8 870.75,-14 870.75,-20 870.75,-20 870.75,-450 870.75,-450 870.75,-456 864.75,-462 858.75,-462 858.75,-462 20,-462 20,-462 14,-462 8,-456 8,-450 8,-450 8,-20 8,-20 8,-14 14,-8 20,-8"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="439.38" y="-444.7" font-family="Helvetica,sans-Serif" font-size="14.00">Carrier board</text>
 </g>
 
-<g id="d45fc580d269c-node1" class="node">
+<g id="d27dcf1945585-node1" class="node">
 
 <path fill="var(--nt-accent-border)" stroke="var(--nt-text)" d="M276,-242C276,-242 184.25,-242 184.25,-242 178.25,-242 172.25,-236 172.25,-230 172.25,-230 172.25,-218 172.25,-218 172.25,-212 178.25,-206 184.25,-206 184.25,-206 276,-206 276,-206 282,-206 288,-212 288,-218 288,-218 288,-230 288,-230 288,-236 282,-242 276,-242"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="230.12" y="-227.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">U1 sockets, 2 x 7 pin</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="230.12" y="-213.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">XIAO ESP32&#45;C6</text>
 </g>
 
-<g id="d45fc580d269c-node2" class="node">
+<g id="d27dcf1945585-node2" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M708.5,-75C708.5,-75 559,-75 559,-75 553,-75 547,-69 547,-63 547,-63 547,-51 547,-51 547,-45 553,-39 559,-39 559,-39 708.5,-39 708.5,-39 714.5,-39 720.5,-45 720.5,-51 720.5,-51 720.5,-63 720.5,-63 720.5,-69 714.5,-75 708.5,-75"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="633.75" y="-60.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">J1 sockets, 3 and 4 pin, 2.54 mm</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="633.75" y="-46.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">LD2412</text>
 </g>
 
-<g id="d45fc580d269c-edge7" class="edge">
+<g id="d27dcf1945585-edge7" class="edge">
 
 <path fill="none" stroke="var(--nt-accent)" d="M240.08,-194.9C254.15,-154.87 285.66,-84.38 340.5,-54.5 405.41,-19.13 491.09,-24.83 552.87,-36.31"/>
 <polygon fill="var(--nt-accent)" stroke="var(--nt-accent)" points="236.85,-193.53 236.97,-204.13 243.48,-195.77 236.85,-193.53"/>
@@ -259,14 +260,14 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="417.5" y="-56.45" font-family="Arial, Helvetica, sans-serif" font-size="9.00">D6 TX, D7 RX, D0 OUT</text>
 </g>
 
-<g id="d45fc580d269c-node3" class="node">
+<g id="d27dcf1945585-node3" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M692,-225C692,-225 575.5,-225 575.5,-225 569.5,-225 563.5,-219 563.5,-213 563.5,-213 563.5,-201 563.5,-201 563.5,-195 569.5,-189 575.5,-189 575.5,-189 692,-189 692,-189 698,-189 704,-195 704,-201 704,-201 704,-213 704,-213 704,-219 698,-225 692,-225"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="633.75" y="-210.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">J2 socket, 2 x 4 pin, 2 mm</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="633.75" y="-196.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">LD2450</text>
 </g>
 
-<g id="d45fc580d269c-edge8" class="edge">
+<g id="d27dcf1945585-edge8" class="edge">
 
 <path fill="none" stroke="var(--nt-accent)" d="M299.65,-221.1C369.52,-218.14 477.87,-213.56 551.89,-210.42"/>
 <polygon fill="var(--nt-accent)" stroke="var(--nt-accent)" points="299.6,-217.6 289.75,-221.52 299.89,-224.59 299.6,-217.6"/>
@@ -274,14 +275,14 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="417.5" y="-221.29" font-family="Arial, Helvetica, sans-serif" font-size="9.00">D2 TX, D3 RX</text>
 </g>
 
-<g id="d45fc580d269c-node4" class="node">
+<g id="d27dcf1945585-node4" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M686.38,-320C686.38,-320 581.12,-320 581.12,-320 575.12,-320 569.12,-314 569.12,-308 569.12,-308 569.12,-296 569.12,-296 569.12,-290 575.12,-284 581.12,-284 581.12,-284 686.38,-284 686.38,-284 692.38,-284 698.38,-290 698.38,-296 698.38,-296 698.38,-308 698.38,-308 698.38,-314 692.38,-320 686.38,-320"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="633.75" y="-305.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">J3, J4, J5 JST&#45;SH 4 pin</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="633.75" y="-291.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">I2C modules</text>
 </g>
 
-<g id="d45fc580d269c-edge9" class="edge">
+<g id="d27dcf1945585-edge9" class="edge">
 
 <path fill="none" stroke="var(--nt-ok)" d="M299.49,-237.28C371.22,-251.21 483.64,-273.04 557.76,-287.44"/>
 <polygon fill="var(--nt-ok)" stroke="var(--nt-ok)" points="300.21,-233.85 289.73,-235.38 298.88,-240.72 300.21,-233.85"/>
@@ -289,46 +290,46 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="417.5" y="-276.49" font-family="Arial, Helvetica, sans-serif" font-size="9.00">D4 SDA, D5 SCL</text>
 </g>
 
-<g id="d45fc580d269c-node7" class="node">
+<g id="d27dcf1945585-node7" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M470.88,-113C470.88,-113 364.12,-113 364.12,-113 358.12,-113 352.12,-107 352.12,-101 352.12,-101 352.12,-89 352.12,-89 352.12,-83 358.12,-77 364.12,-77 364.12,-77 470.88,-77 470.88,-77 476.88,-77 482.88,-83 482.88,-89 482.88,-89 482.88,-101 482.88,-101 482.88,-107 476.88,-113 470.88,-113"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="417.5" y="-91.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">C1 100 uF + C2 100 nF</text>
 </g>
 
-<g id="d45fc580d269c-edge1" class="edge">
+<g id="d27dcf1945585-edge1" class="edge">
 
 <path fill="none" stroke="var(--nt-bad)" d="M247.78,-205.65C268,-184.24 303.97,-148.85 340.5,-126 344.95,-123.22 349.69,-120.6 354.54,-118.14"/>
 <polygon fill="var(--nt-bad)" stroke="var(--nt-bad)" points="355.72,-121.46 363.25,-114 352.72,-115.14 355.72,-121.46"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="314.25" y="-151.43" font-family="Arial, Helvetica, sans-serif" font-size="9.00">5V</text>
 </g>
 
-<g id="d45fc580d269c-node8" class="node">
+<g id="d27dcf1945585-node8" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M470.88,-174C470.88,-174 364.12,-174 364.12,-174 358.12,-174 352.12,-168 352.12,-162 352.12,-162 352.12,-150 352.12,-150 352.12,-144 358.12,-138 364.12,-138 364.12,-138 470.88,-138 470.88,-138 476.88,-138 482.88,-144 482.88,-150 482.88,-150 482.88,-162 482.88,-162 482.88,-168 476.88,-174 470.88,-174"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="417.5" y="-152.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">C3 100 uF + C4 100 nF</text>
 </g>
 
-<g id="d45fc580d269c-edge3" class="edge">
+<g id="d27dcf1945585-edge3" class="edge">
 
 <path fill="none" stroke="var(--nt-bad)" d="M281.29,-205.6C304.16,-197.21 331.45,-187.2 355.5,-178.38"/>
 <polygon fill="var(--nt-bad)" stroke="var(--nt-bad)" points="356.69,-181.67 364.87,-174.94 354.28,-175.1 356.69,-181.67"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="314.25" y="-198.04" font-family="Arial, Helvetica, sans-serif" font-size="9.00">5V</text>
 </g>
 
-<g id="d45fc580d269c-node9" class="node">
+<g id="d27dcf1945585-node9" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M436,-357C436,-357 399,-357 399,-357 393,-357 387,-351 387,-345 387,-345 387,-333 387,-333 387,-327 393,-321 399,-321 399,-321 436,-321 436,-321 442,-321 448,-327 448,-333 448,-333 448,-345 448,-345 448,-351 442,-357 436,-357"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="417.5" y="-335.3" font-family="Arial, Helvetica, sans-serif" font-size="11.00">C5 22 uF</text>
 </g>
 
-<g id="d45fc580d269c-edge5" class="edge">
+<g id="d27dcf1945585-edge5" class="edge">
 
 <path fill="none" stroke="var(--nt-warn)" d="M247.89,-242.31C262.22,-257.17 283.97,-277.89 306,-292 327.68,-305.89 354.15,-317.31 375.75,-325.42"/>
 <polygon fill="var(--nt-warn)" stroke="var(--nt-warn)" points="374.53,-328.7 385.13,-328.83 376.93,-322.12 374.53,-328.7"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="314.25" y="-302.26" font-family="Arial, Helvetica, sans-serif" font-size="9.00">3V3</text>
 </g>
 
-<g id="d45fc580d269c-node10" class="node">
+<g id="d27dcf1945585-node10" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M482.5,-430.25C482.5,-430.25 352.5,-430.25 352.5,-430.25 346.5,-430.25 340.5,-424.25 340.5,-418.25 340.5,-418.25 340.5,-393.75 340.5,-393.75 340.5,-387.75 346.5,-381.75 352.5,-381.75 352.5,-381.75 482.5,-381.75 482.5,-381.75 488.5,-381.75 494.5,-387.75 494.5,-393.75 494.5,-393.75 494.5,-418.25 494.5,-418.25 494.5,-424.25 488.5,-430.25 482.5,-430.25"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="417.5" y="-415.8" font-family="Arial, Helvetica, sans-serif" font-size="11.00">Test pads</text>
@@ -336,52 +337,52 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="417.5" y="-388.8" font-family="Arial, Helvetica, sans-serif" font-size="11.00">four radar serial lines</text>
 </g>
 
-<g id="d45fc580d269c-edge12" class="edge">
+<g id="d27dcf1945585-edge12" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" stroke-dasharray="1,5" d="M240.95,-242.42C257.82,-272.54 294.88,-332.73 340.5,-370 345.59,-374.16 351.23,-377.97 357.09,-381.42"/>
 </g>
 
-<g id="d45fc580d269c-node5" class="node">
+<g id="d27dcf1945585-node5" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M850.75,-320C850.75,-320 769.5,-320 769.5,-320 763.5,-320 757.5,-314 757.5,-308 757.5,-308 757.5,-296 757.5,-296 757.5,-290 763.5,-284 769.5,-284 769.5,-284 850.75,-284 850.75,-284 856.75,-284 862.75,-290 862.75,-296 862.75,-296 862.75,-308 862.75,-308 862.75,-314 856.75,-320 850.75,-320"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="810.12" y="-305.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">J6 2.54 mm</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="810.12" y="-291.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">I2C for a DIY build</text>
 </g>
 
-<g id="d45fc580d269c-edge10" class="edge">
+<g id="d27dcf1945585-edge10" class="edge">
 
 <path fill="none" stroke="var(--nt-ok)" stroke-dasharray="5,2" d="M698.69,-302C717.94,-302 738.81,-302 757.18,-302"/>
 </g>
 
-<g id="d45fc580d269c-node6" class="node">
+<g id="d27dcf1945585-node6" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M80,-242C80,-242 28,-242 28,-242 22,-242 16,-236 16,-230 16,-230 16,-218 16,-218 16,-212 22,-206 28,-206 28,-206 80,-206 80,-206 86,-206 92,-212 92,-218 92,-218 92,-230 92,-230 92,-236 86,-242 80,-242"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="54" y="-227.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">SW1</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="54" y="-213.55" font-family="Arial, Helvetica, sans-serif" font-size="11.00">mode button</text>
 </g>
 
-<g id="d45fc580d269c-edge11" class="edge">
+<g id="d27dcf1945585-edge11" class="edge">
 
 <path fill="none" stroke="var(--nt-text)" d="M92.35,-224C112.28,-224 137.42,-224 160.7,-224"/>
 <polygon fill="var(--nt-text)" stroke="var(--nt-text)" points="160.44,-227.5 170.44,-224 160.44,-220.5 160.44,-227.5"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="132.12" y="-225.95" font-family="Arial, Helvetica, sans-serif" font-size="9.00">D8 to GND</text>
 </g>
 
-<g id="d45fc580d269c-edge2" class="edge">
+<g id="d27dcf1945585-edge2" class="edge">
 
 <path fill="none" stroke="var(--nt-bad)" d="M483.36,-83.5C499.81,-80.58 517.84,-77.38 535.5,-74.25"/>
 <polygon fill="var(--nt-bad)" stroke="var(--nt-bad)" points="536.01,-77.71 545.25,-72.52 534.79,-70.82 536.01,-77.71"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="520.75" y="-80.23" font-family="Arial, Helvetica, sans-serif" font-size="9.00">5V</text>
 </g>
 
-<g id="d45fc580d269c-edge4" class="edge">
+<g id="d27dcf1945585-edge4" class="edge">
 
 <path fill="none" stroke="var(--nt-bad)" d="M483.36,-171.44C505.06,-176.61 529.51,-182.43 552.26,-187.84"/>
 <polygon fill="var(--nt-bad)" stroke="var(--nt-bad)" points="551.25,-191.2 561.79,-190.11 552.87,-184.39 551.25,-191.2"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="520.75" y="-183.45" font-family="Arial, Helvetica, sans-serif" font-size="9.00">5V</text>
 </g>
 
-<g id="d45fc580d269c-edge6" class="edge">
+<g id="d27dcf1945585-edge6" class="edge">
 
 <path fill="none" stroke="var(--nt-warn)" d="M448.29,-333.86C476.55,-328.98 520.17,-321.44 557.9,-314.93"/>
 <polygon fill="var(--nt-warn)" stroke="var(--nt-warn)" points="558.14,-318.44 567.39,-313.29 556.94,-311.54 558.14,-318.44"/>
@@ -441,28 +442,28 @@
 <h2 id="pins">Pins<a class="headerlink" href="#pins" title="Permanent link">#</a></h2>
 <figure class="nt-diagram"><div class="nt-diagram-art" role="img" aria-label="I2C bus, 100 kHz"><svg width="100%" style="max-width:605px; min-width:351px"
  viewBox="0.00 0.00 454.00 164.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="d8b1ce2f2055c-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 160.1)">
+<g id="d5f26092f37d6-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 160.1)">
 
 
-<g id="d8b1ce2f2055c-node1" class="node">
+<g id="d5f26092f37d6-node1" class="node">
 
 <path fill="var(--nt-accent-border)" stroke="var(--nt-text)" d="M260.08,-156.1C260.08,-156.1 186.33,-156.1 186.33,-156.1 180.33,-156.1 174.33,-150.1 174.33,-144.1 174.33,-144.1 174.33,-132.1 174.33,-132.1 174.33,-126.1 180.33,-120.1 186.33,-120.1 186.33,-120.1 260.08,-120.1 260.08,-120.1 266.08,-120.1 272.08,-126.1 272.08,-132.1 272.08,-132.1 272.08,-144.1 272.08,-144.1 272.08,-150.1 266.08,-156.1 260.08,-156.1"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="223.2" y="-141.15" font-family="Arial, Helvetica, sans-serif" font-size="11.00">XIAO ESP32&#45;C6</text>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="223.2" y="-127.65" font-family="Arial, Helvetica, sans-serif" font-size="11.00">controller</text>
 </g>
 
-<g id="d8b1ce2f2055c-node2" class="node">
+<g id="d5f26092f37d6-node2" class="node">
 
 <polygon fill="var(--nt-ok-bg)" stroke="var(--nt-text)" points="446.4,-95.1 0,-95.1 0,-73.5 446.4,-73.5 446.4,-95.1"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="223.2" y="-80.6" font-family="Arial, Helvetica, sans-serif" font-size="11.00">I2C bus: D4 SDA, D5 SCL</text>
 </g>
 
-<g id="d8b1ce2f2055c-edge1" class="edge">
+<g id="d5f26092f37d6-edge1" class="edge">
 
 <path fill="none" stroke="var(--nt-ok)" d="M223.2,-119.85C223.2,-111.73 223.2,-102.32 223.2,-95.38"/>
 </g>
 
-<g id="d8b1ce2f2055c-node3" class="node">
+<g id="d5f26092f37d6-node3" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M121.2,-48.5C121.2,-48.5 91.2,-48.5 91.2,-48.5 85.2,-48.5 79.2,-42.5 79.2,-36.5 79.2,-36.5 79.2,-12 79.2,-12 79.2,-6 85.2,0 91.2,0 91.2,0 121.2,0 121.2,0 127.2,0 133.2,-6 133.2,-12 133.2,-12 133.2,-36.5 133.2,-36.5 133.2,-42.5 127.2,-48.5 121.2,-48.5"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="106.2" y="-34.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">SHT41</text>
@@ -470,12 +471,12 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="106.2" y="-7.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">0x44</text>
 </g>
 
-<g id="d8b1ce2f2055c-edge2" class="edge">
+<g id="d5f26092f37d6-edge2" class="edge">
 
 <path fill="none" stroke="var(--nt-ok)" d="M197.53,-73.02C181.88,-66.5 161.6,-57.6 144.2,-48.5 140.64,-46.64 136.95,-44.57 133.34,-42.46"/>
 </g>
 
-<g id="d8b1ce2f2055c-node4" class="node">
+<g id="d5f26092f37d6-node4" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" d="M199.08,-48.5C199.08,-48.5 167.33,-48.5 167.33,-48.5 161.33,-48.5 155.33,-42.5 155.33,-36.5 155.33,-36.5 155.33,-12 155.33,-12 155.33,-6 161.33,0 167.33,0 167.33,0 199.08,0 199.08,0 205.08,0 211.08,-6 211.08,-12 211.08,-12 211.08,-36.5 211.08,-36.5 211.08,-42.5 205.08,-48.5 199.08,-48.5"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="183.2" y="-34.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">BH1750</text>
@@ -483,12 +484,12 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="183.2" y="-7.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">0x23</text>
 </g>
 
-<g id="d8b1ce2f2055c-edge3" class="edge">
+<g id="d5f26092f37d6-edge3" class="edge">
 
 <path fill="none" stroke="var(--nt-ok)" d="M216.23,-73.19C211.58,-66.43 205.25,-57.25 199.38,-48.74"/>
 </g>
 
-<g id="d8b1ce2f2055c-node5" class="node">
+<g id="d5f26092f37d6-node5" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" stroke-dasharray="5,2" d="M281.7,-48.5C281.7,-48.5 244.7,-48.5 244.7,-48.5 238.7,-48.5 232.7,-42.5 232.7,-36.5 232.7,-36.5 232.7,-12 232.7,-12 232.7,-6 238.7,0 244.7,0 244.7,0 281.7,0 281.7,0 287.7,0 293.7,-6 293.7,-12 293.7,-12 293.7,-36.5 293.7,-36.5 293.7,-42.5 287.7,-48.5 281.7,-48.5"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="263.2" y="-34.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">VL53L1X</text>
@@ -496,12 +497,12 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="263.2" y="-7.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">0x29</text>
 </g>
 
-<g id="d8b1ce2f2055c-edge4" class="edge">
+<g id="d5f26092f37d6-edge4" class="edge">
 
 <path fill="none" stroke="var(--nt-ok)" d="M230.17,-73.19C234.82,-66.43 241.15,-57.25 247.02,-48.74"/>
 </g>
 
-<g id="d8b1ce2f2055c-node6" class="node">
+<g id="d5f26092f37d6-node6" class="node">
 
 <path fill="var(--nt-accent-soft)" stroke="var(--nt-text)" stroke-dasharray="5,2" d="M358.2,-48.5C358.2,-48.5 328.2,-48.5 328.2,-48.5 322.2,-48.5 316.2,-42.5 316.2,-36.5 316.2,-36.5 316.2,-12 316.2,-12 316.2,-6 322.2,0 328.2,0 328.2,0 358.2,0 358.2,0 364.2,0 370.2,-6 370.2,-12 370.2,-12 370.2,-36.5 370.2,-36.5 370.2,-42.5 364.2,-48.5 358.2,-48.5"/>
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="343.2" y="-34.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">SCD41</text>
@@ -509,7 +510,7 @@
 <text fill="var(--nt-text)" xml:space="preserve" text-anchor="middle" x="343.2" y="-7.05" font-family="Arial, Helvetica, sans-serif" font-size="11.00">0x62</text>
 </g>
 
-<g id="d8b1ce2f2055c-edge5" class="edge">
+<g id="d5f26092f37d6-edge5" class="edge">
 
 <path fill="none" stroke="var(--nt-ok)" d="M249.87,-73.14C266.14,-66.66 287.19,-57.77 305.2,-48.5 308.78,-46.66 312.47,-44.61 316.08,-42.51"/>
 </g>
@@ -603,8 +604,9 @@
 </table></div>
 <p>A Waveshare ESP32-C6-DEV-KIT-N8 can be used on a breadboard, with the LD2412 on GPIO 18 (TX) and 20 (RX). The circuit board takes only the XIAO (ADR-021).</p>
 <p>Nets are named from the radar's side: <code>RAD1_RX</code> is the line the LD2412 listens on. GPIO 3 and 14 are inside the XIAO and select its antenna. The board definition <code>seeed_xiao_esp32c6</code> sets both low, which selects the built-in antenna.</p>
+<p>A XIAO ESP32-C5 has the same pin names in the same places, with other GPIO numbers: D0 is 1, D2 25, D3 7, D4 23, D5 24, D6 11, D7 12 and D8 8 (ADR-023).</p>
 <h2 id="power">Power<a class="headerlink" href="#power" title="Permanent link">#</a></h2>
-<figure class="nt-diagram"><div class="nt-diagram-art" role="img" aria-label="Power tree"><svg id="d046ea7d22e9a" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 824.109px; min-width:478px; background-color: transparent;" viewBox="0 0 824.109375 348.75" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#d046ea7d22e9a{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:var(--nt-text);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#d046ea7d22e9a .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#d046ea7d22e9a .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#d046ea7d22e9a .error-icon{fill:var(--nt-subtle);}#d046ea7d22e9a .error-text{fill:var(--nt-text);stroke:var(--nt-text);}#d046ea7d22e9a .edge-thickness-normal{stroke-width:1px;}#d046ea7d22e9a .edge-thickness-thick{stroke-width:3.5px;}#d046ea7d22e9a .edge-pattern-solid{stroke-dasharray:0;}#d046ea7d22e9a .edge-thickness-invisible{stroke-width:0;fill:none;}#d046ea7d22e9a .edge-pattern-dashed{stroke-dasharray:3;}#d046ea7d22e9a .edge-pattern-dotted{stroke-dasharray:2;}#d046ea7d22e9a .marker{fill:var(--nt-muted);stroke:var(--nt-muted);}#d046ea7d22e9a .marker.cross{stroke:var(--nt-muted);}#d046ea7d22e9a svg{font-family:Arial,Helvetica,sans-serif;font-size:15px;}#d046ea7d22e9a p{margin:0;}#d046ea7d22e9a .label{font-family:Arial,Helvetica,sans-serif;color:var(--nt-text);}#d046ea7d22e9a .cluster-label text{fill:var(--nt-text);}#d046ea7d22e9a .cluster-label span{color:var(--nt-text);}#d046ea7d22e9a .cluster-label span p{background-color:transparent;}#d046ea7d22e9a .label text,#d046ea7d22e9a span{fill:var(--nt-text);color:var(--nt-text);}#d046ea7d22e9a .node rect,#d046ea7d22e9a .node circle,#d046ea7d22e9a .node ellipse,#d046ea7d22e9a .node polygon,#d046ea7d22e9a .node path{fill:var(--nt-accent-soft);stroke:var(--nt-accent);stroke-width:1px;}#d046ea7d22e9a .rough-node .label text,#d046ea7d22e9a .node .label text,#d046ea7d22e9a .image-shape .label,#d046ea7d22e9a .icon-shape .label{text-anchor:middle;}#d046ea7d22e9a .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#d046ea7d22e9a .rough-node .label,#d046ea7d22e9a .node .label,#d046ea7d22e9a .image-shape .label,#d046ea7d22e9a .icon-shape .label{text-align:center;}#d046ea7d22e9a .node.clickable{cursor:pointer;}#d046ea7d22e9a .root .anchor path{fill:var(--nt-muted)!important;stroke-width:0;stroke:var(--nt-muted);}#d046ea7d22e9a .arrowheadPath{fill:#020305;}#d046ea7d22e9a .edgePath .path{stroke:var(--nt-muted);stroke-width:1px;}#d046ea7d22e9a .flowchart-link{stroke:var(--nt-muted);fill:none;}#d046ea7d22e9a .edgeLabel{background-color:var(--nt-surface);text-align:center;}#d046ea7d22e9a .edgeLabel p{background-color:var(--nt-surface);}#d046ea7d22e9a .edgeLabel rect{opacity:0.5;background-color:var(--nt-surface);fill:var(--nt-surface);}#d046ea7d22e9a .labelBkg{background-color:rgba(253, 252, 250, 0.5);}#d046ea7d22e9a .cluster rect{fill:var(--nt-subtle);stroke:var(--nt-border-strong);stroke-width:1px;}#d046ea7d22e9a .cluster text{fill:var(--nt-text);}#d046ea7d22e9a .cluster span{color:var(--nt-text);}#d046ea7d22e9a div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,Helvetica,sans-serif;font-size:12px;background:var(--nt-subtle);border:1px solid var(--nt-border-strong);border-radius:2px;pointer-events:none;z-index:100;}#d046ea7d22e9a .flowchartTitleText{text-anchor:middle;font-size:18px;fill:var(--nt-text);}#d046ea7d22e9a rect.text{fill:none;stroke-width:0;}#d046ea7d22e9a .icon-shape,#d046ea7d22e9a .image-shape{background-color:var(--nt-surface);text-align:center;}#d046ea7d22e9a .icon-shape p,#d046ea7d22e9a .image-shape p{background-color:var(--nt-surface);padding:2px;}#d046ea7d22e9a .icon-shape .label rect,#d046ea7d22e9a .image-shape .label rect{opacity:0.5;background-color:var(--nt-surface);fill:var(--nt-surface);}#d046ea7d22e9a .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#d046ea7d22e9a .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#d046ea7d22e9a .node .neo-node{stroke:var(--nt-accent);}#d046ea7d22e9a [data-look="neo"].node rect,#d046ea7d22e9a [data-look="neo"].cluster rect,#d046ea7d22e9a [data-look="neo"].node polygon{stroke:url(#d046ea7d22e9a-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d046ea7d22e9a [data-look="neo"].swimlane.cluster rect{filter:none;}#d046ea7d22e9a [data-look="neo"].node path{stroke:url(#d046ea7d22e9a-gradient);stroke-width:1px;}#d046ea7d22e9a [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d046ea7d22e9a [data-look="neo"].node .neo-line path{stroke:var(--nt-accent);filter:none;}#d046ea7d22e9a [data-look="neo"].node circle{stroke:url(#d046ea7d22e9a-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d046ea7d22e9a [data-look="neo"].node circle .state-start{fill:#000000;}#d046ea7d22e9a [data-look="neo"].icon-shape .icon{fill:url(#d046ea7d22e9a-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d046ea7d22e9a [data-look="neo"].icon-shape .icon-neo path{stroke:url(#d046ea7d22e9a-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d046ea7d22e9a :root{--mermaid-font-family:Arial,Helvetica,sans-serif;}</style><g><marker id="d046ea7d22e9a_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="d046ea7d22e9a_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M119.375,161.5L123.542,161.5C127.708,161.5,136.042,161.5,143.708,161.5C151.375,161.5,158.375,161.5,161.875,161.5L165.375,161.5" id="d046ea7d22e9a-L_psu_xusb_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_psu_xusb_0" data-points="W3sieCI6MTE5LjM3NSwieSI6MTYxLjV9LHsieCI6MTQ0LjM3NSwieSI6MTYxLjV9LHsieCI6MTY5LjM3NSwieSI6MTYxLjV9XQ==" data-look="classic" marker-end="url(#d046ea7d22e9a_flowchart-v2-pointEnd)"/><path d="M258.917,138.25L274.154,122.292C289.39,106.333,319.863,74.417,345.27,58.458C370.677,42.5,391.018,42.5,401.189,42.5L411.359,42.5" id="d046ea7d22e9a-L_xusb_a_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_xusb_a_0" data-points="W3sieCI6MjU4LjkxNzA2NjA0NTE2ODA0LCJ5IjoxMzguMjV9LHsieCI6MzUwLjMzNTkzNzUsInkiOjQyLjV9LHsieCI6NDE1LjM1OTM3NSwieSI6NDIuNX1d" data-look="classic" marker-end="url(#d046ea7d22e9a_flowchart-v2-pointEnd)"/><path d="M304.063,161.5L311.775,161.5C319.487,161.5,334.911,161.5,351.75,161.5C368.589,161.5,386.841,161.5,395.967,161.5L405.094,161.5" id="d046ea7d22e9a-L_xusb_b_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_xusb_b_0" data-points="W3sieCI6MzA0LjA2MjUsInkiOjE2MS41fSx7IngiOjM1MC4zMzU5Mzc1LCJ5IjoxNjEuNX0seyJ4Ijo0MDkuMDkzNzUsInkiOjE2MS41fV0=" data-look="classic" marker-end="url(#d046ea7d22e9a_flowchart-v2-pointEnd)"/><path d="M261.235,184.75L276.085,198.833C290.935,212.917,320.636,241.083,342.531,255.167C364.427,269.25,378.518,269.25,385.564,269.25L392.609,269.25" id="d046ea7d22e9a-L_xusb_reg_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_xusb_reg_0" data-points="W3sieCI6MjYxLjIzNDc1NTY1NTQ1MjQzLCJ5IjoxODQuNzV9LHsieCI6MzUwLjMzNTkzNzUsInkiOjI2OS4yNX0seyJ4IjozOTYuNjA5Mzc1LCJ5IjoyNjkuMjV9XQ==" data-look="classic" marker-end="url(#d046ea7d22e9a_flowchart-v2-pointEnd)"/><path d="M559.028,246L571.432,241.833C583.836,237.667,608.645,229.333,629.9,225.167C651.156,221,668.859,221,677.711,221L686.563,221" id="d046ea7d22e9a-L_reg_cpu_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_reg_cpu_0" data-points="W3sieCI6NTU5LjAyNzkzMDY5OTQ4MTksInkiOjI0Nn0seyJ4Ijo2MzMuNDUzMTI1LCJ5IjoyMjF9LHsieCI6NjkwLjU2MjUsInkiOjIyMX1d" data-look="classic" marker-end="url(#d046ea7d22e9a_flowchart-v2-pointEnd)"/><path d="M559.028,292.5L571.432,296.667C583.836,300.833,608.645,309.167,628.789,313.333C648.932,317.5,664.411,317.5,672.151,317.5L679.891,317.5" id="d046ea7d22e9a-L_reg_i2c_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_reg_i2c_0" data-points="W3sieCI6NTU5LjAyNzkzMDY5OTQ4MTksInkiOjI5Mi41fSx7IngiOjYzMy40NTMxMjUsInkiOjMxNy41fSx7IngiOjY4My44OTA2MjUsInkiOjMxNy41fV0=" data-look="classic" marker-end="url(#d046ea7d22e9a_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_psu_xusb_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(350.3359375, 42.5)"><g class="label" data-id="L_xusb_a_0" transform="translate(-21.2734375, -11.25)"><foreignObject width="42.546875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>5V pin</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(350.3359375, 161.5)"><g class="label" data-id="L_xusb_b_0" transform="translate(-21.2734375, -11.25)"><foreignObject width="42.546875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>5V pin</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_xusb_reg_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_reg_cpu_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(633.453125, 317.5)"><g class="label" data-id="L_reg_i2c_0" transform="translate(-25.4375, -11.25)"><foreignObject width="50.875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>3V3 pin</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="d046ea7d22e9a-flowchart-psu-0" data-look="classic" transform="translate(63.6875, 161.5)"><rect class="basic label-container" style="" x="-55.6875" y="-34.5" width="111.375" height="69"/><g class="label" style="" transform="translate(-31.6875, -22.5)"><rect/><foreignObject width="63.375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>USB plug<br />5 V 1 A</p></span></div></foreignObject></g></g><g class="node default" id="d046ea7d22e9a-flowchart-xusb-1" data-look="classic" transform="translate(236.71875, 161.5)"><rect class="basic label-container" style="" x="-67.34375" y="-23.25" width="134.6875" height="46.5"/><g class="label" style="" transform="translate(-43.34375, -11.25)"><rect/><foreignObject width="86.6875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>XIAO USB-C</p></span></div></foreignObject></g></g><g class="node default" id="d046ea7d22e9a-flowchart-a-3" data-look="classic" transform="translate(489.8125, 42.5)"><rect class="basic label-container" style="" x="-74.453125" y="-34.5" width="148.90625" height="69"/><g class="label" style="" transform="translate(-50.453125, -22.5)"><rect/><foreignObject width="100.90625" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>LD2412<br />90 mA average</p></span></div></foreignObject></g></g><g class="node default" id="d046ea7d22e9a-flowchart-b-5" data-look="classic" transform="translate(489.8125, 161.5)"><rect class="basic label-container" style="" x="-80.71875" y="-34.5" width="161.4375" height="69"/><g class="label" style="" transform="translate(-56.71875, -22.5)"><rect/><foreignObject width="113.4375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>LD2450, optional<br />120 mA average</p></span></div></foreignObject></g></g><g class="node default" id="d046ea7d22e9a-flowchart-reg-7" data-look="classic" transform="translate(489.8125, 269.25)"><rect class="basic label-container" style="" x="-93.203125" y="-23.25" width="186.40625" height="46.5"/><g class="label" style="" transform="translate(-69.203125, -11.25)"><rect/><foreignObject width="138.40625" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>XIAO 3.3 V regulator</p></span></div></foreignObject></g></g><g class="node default" id="d046ea7d22e9a-flowchart-cpu-9" data-look="classic" transform="translate(750, 221)"><rect class="basic label-container" style="" x="-59.4375" y="-23.25" width="118.875" height="46.5"/><g class="label" style="" transform="translate(-35.4375, -11.25)"><rect/><foreignObject width="70.875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>ESP32-C6</p></span></div></foreignObject></g></g><g class="node default" id="d046ea7d22e9a-flowchart-i2c-11" data-look="classic" transform="translate(750, 317.5)"><rect class="basic label-container" style="" x="-66.109375" y="-23.25" width="132.21875" height="46.5"/><g class="label" style="" transform="translate(-42.109375, -11.25)"><rect/><foreignObject width="84.21875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>I2C modules</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="d046ea7d22e9a-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="d046ea7d22e9a-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="d046ea7d22e9a-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--nt-accent)" stop-opacity="1"/><stop offset="100%" stop-color="var(--nt-border-strong)" stop-opacity="1"/></linearGradient></svg></div><figcaption>Power tree</figcaption></figure>
+<figure class="nt-diagram"><div class="nt-diagram-art" role="img" aria-label="Power tree"><svg id="d0cb2d301a1a7" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 824.109px; min-width:478px; background-color: transparent;" viewBox="0 0 824.109375 348.75" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#d0cb2d301a1a7{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:var(--nt-text);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#d0cb2d301a1a7 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#d0cb2d301a1a7 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#d0cb2d301a1a7 .error-icon{fill:var(--nt-subtle);}#d0cb2d301a1a7 .error-text{fill:var(--nt-text);stroke:var(--nt-text);}#d0cb2d301a1a7 .edge-thickness-normal{stroke-width:1px;}#d0cb2d301a1a7 .edge-thickness-thick{stroke-width:3.5px;}#d0cb2d301a1a7 .edge-pattern-solid{stroke-dasharray:0;}#d0cb2d301a1a7 .edge-thickness-invisible{stroke-width:0;fill:none;}#d0cb2d301a1a7 .edge-pattern-dashed{stroke-dasharray:3;}#d0cb2d301a1a7 .edge-pattern-dotted{stroke-dasharray:2;}#d0cb2d301a1a7 .marker{fill:var(--nt-muted);stroke:var(--nt-muted);}#d0cb2d301a1a7 .marker.cross{stroke:var(--nt-muted);}#d0cb2d301a1a7 svg{font-family:Arial,Helvetica,sans-serif;font-size:15px;}#d0cb2d301a1a7 p{margin:0;}#d0cb2d301a1a7 .label{font-family:Arial,Helvetica,sans-serif;color:var(--nt-text);}#d0cb2d301a1a7 .cluster-label text{fill:var(--nt-text);}#d0cb2d301a1a7 .cluster-label span{color:var(--nt-text);}#d0cb2d301a1a7 .cluster-label span p{background-color:transparent;}#d0cb2d301a1a7 .label text,#d0cb2d301a1a7 span{fill:var(--nt-text);color:var(--nt-text);}#d0cb2d301a1a7 .node rect,#d0cb2d301a1a7 .node circle,#d0cb2d301a1a7 .node ellipse,#d0cb2d301a1a7 .node polygon,#d0cb2d301a1a7 .node path{fill:var(--nt-accent-soft);stroke:var(--nt-accent);stroke-width:1px;}#d0cb2d301a1a7 .rough-node .label text,#d0cb2d301a1a7 .node .label text,#d0cb2d301a1a7 .image-shape .label,#d0cb2d301a1a7 .icon-shape .label{text-anchor:middle;}#d0cb2d301a1a7 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#d0cb2d301a1a7 .rough-node .label,#d0cb2d301a1a7 .node .label,#d0cb2d301a1a7 .image-shape .label,#d0cb2d301a1a7 .icon-shape .label{text-align:center;}#d0cb2d301a1a7 .node.clickable{cursor:pointer;}#d0cb2d301a1a7 .root .anchor path{fill:var(--nt-muted)!important;stroke-width:0;stroke:var(--nt-muted);}#d0cb2d301a1a7 .arrowheadPath{fill:#020305;}#d0cb2d301a1a7 .edgePath .path{stroke:var(--nt-muted);stroke-width:1px;}#d0cb2d301a1a7 .flowchart-link{stroke:var(--nt-muted);fill:none;}#d0cb2d301a1a7 .edgeLabel{background-color:var(--nt-surface);text-align:center;}#d0cb2d301a1a7 .edgeLabel p{background-color:var(--nt-surface);}#d0cb2d301a1a7 .edgeLabel rect{opacity:0.5;background-color:var(--nt-surface);fill:var(--nt-surface);}#d0cb2d301a1a7 .labelBkg{background-color:rgba(253, 252, 250, 0.5);}#d0cb2d301a1a7 .cluster rect{fill:var(--nt-subtle);stroke:var(--nt-border-strong);stroke-width:1px;}#d0cb2d301a1a7 .cluster text{fill:var(--nt-text);}#d0cb2d301a1a7 .cluster span{color:var(--nt-text);}#d0cb2d301a1a7 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,Helvetica,sans-serif;font-size:12px;background:var(--nt-subtle);border:1px solid var(--nt-border-strong);border-radius:2px;pointer-events:none;z-index:100;}#d0cb2d301a1a7 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:var(--nt-text);}#d0cb2d301a1a7 rect.text{fill:none;stroke-width:0;}#d0cb2d301a1a7 .icon-shape,#d0cb2d301a1a7 .image-shape{background-color:var(--nt-surface);text-align:center;}#d0cb2d301a1a7 .icon-shape p,#d0cb2d301a1a7 .image-shape p{background-color:var(--nt-surface);padding:2px;}#d0cb2d301a1a7 .icon-shape .label rect,#d0cb2d301a1a7 .image-shape .label rect{opacity:0.5;background-color:var(--nt-surface);fill:var(--nt-surface);}#d0cb2d301a1a7 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#d0cb2d301a1a7 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#d0cb2d301a1a7 .node .neo-node{stroke:var(--nt-accent);}#d0cb2d301a1a7 [data-look="neo"].node rect,#d0cb2d301a1a7 [data-look="neo"].cluster rect,#d0cb2d301a1a7 [data-look="neo"].node polygon{stroke:url(#d0cb2d301a1a7-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d0cb2d301a1a7 [data-look="neo"].swimlane.cluster rect{filter:none;}#d0cb2d301a1a7 [data-look="neo"].node path{stroke:url(#d0cb2d301a1a7-gradient);stroke-width:1px;}#d0cb2d301a1a7 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d0cb2d301a1a7 [data-look="neo"].node .neo-line path{stroke:var(--nt-accent);filter:none;}#d0cb2d301a1a7 [data-look="neo"].node circle{stroke:url(#d0cb2d301a1a7-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d0cb2d301a1a7 [data-look="neo"].node circle .state-start{fill:#000000;}#d0cb2d301a1a7 [data-look="neo"].icon-shape .icon{fill:url(#d0cb2d301a1a7-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d0cb2d301a1a7 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#d0cb2d301a1a7-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d0cb2d301a1a7 :root{--mermaid-font-family:Arial,Helvetica,sans-serif;}</style><g><marker id="d0cb2d301a1a7_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="d0cb2d301a1a7_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M119.375,161.5L123.542,161.5C127.708,161.5,136.042,161.5,143.708,161.5C151.375,161.5,158.375,161.5,161.875,161.5L165.375,161.5" id="d0cb2d301a1a7-L_psu_xusb_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_psu_xusb_0" data-points="W3sieCI6MTE5LjM3NSwieSI6MTYxLjV9LHsieCI6MTQ0LjM3NSwieSI6MTYxLjV9LHsieCI6MTY5LjM3NSwieSI6MTYxLjV9XQ==" data-look="classic" marker-end="url(#d0cb2d301a1a7_flowchart-v2-pointEnd)"/><path d="M258.917,138.25L274.154,122.292C289.39,106.333,319.863,74.417,345.27,58.458C370.677,42.5,391.018,42.5,401.189,42.5L411.359,42.5" id="d0cb2d301a1a7-L_xusb_a_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_xusb_a_0" data-points="W3sieCI6MjU4LjkxNzA2NjA0NTE2ODA0LCJ5IjoxMzguMjV9LHsieCI6MzUwLjMzNTkzNzUsInkiOjQyLjV9LHsieCI6NDE1LjM1OTM3NSwieSI6NDIuNX1d" data-look="classic" marker-end="url(#d0cb2d301a1a7_flowchart-v2-pointEnd)"/><path d="M304.063,161.5L311.775,161.5C319.487,161.5,334.911,161.5,351.75,161.5C368.589,161.5,386.841,161.5,395.967,161.5L405.094,161.5" id="d0cb2d301a1a7-L_xusb_b_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_xusb_b_0" data-points="W3sieCI6MzA0LjA2MjUsInkiOjE2MS41fSx7IngiOjM1MC4zMzU5Mzc1LCJ5IjoxNjEuNX0seyJ4Ijo0MDkuMDkzNzUsInkiOjE2MS41fV0=" data-look="classic" marker-end="url(#d0cb2d301a1a7_flowchart-v2-pointEnd)"/><path d="M261.235,184.75L276.085,198.833C290.935,212.917,320.636,241.083,342.531,255.167C364.427,269.25,378.518,269.25,385.564,269.25L392.609,269.25" id="d0cb2d301a1a7-L_xusb_reg_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_xusb_reg_0" data-points="W3sieCI6MjYxLjIzNDc1NTY1NTQ1MjQzLCJ5IjoxODQuNzV9LHsieCI6MzUwLjMzNTkzNzUsInkiOjI2OS4yNX0seyJ4IjozOTYuNjA5Mzc1LCJ5IjoyNjkuMjV9XQ==" data-look="classic" marker-end="url(#d0cb2d301a1a7_flowchart-v2-pointEnd)"/><path d="M559.028,246L571.432,241.833C583.836,237.667,608.645,229.333,629.9,225.167C651.156,221,668.859,221,677.711,221L686.563,221" id="d0cb2d301a1a7-L_reg_cpu_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_reg_cpu_0" data-points="W3sieCI6NTU5LjAyNzkzMDY5OTQ4MTksInkiOjI0Nn0seyJ4Ijo2MzMuNDUzMTI1LCJ5IjoyMjF9LHsieCI6NjkwLjU2MjUsInkiOjIyMX1d" data-look="classic" marker-end="url(#d0cb2d301a1a7_flowchart-v2-pointEnd)"/><path d="M559.028,292.5L571.432,296.667C583.836,300.833,608.645,309.167,628.789,313.333C648.932,317.5,664.411,317.5,672.151,317.5L679.891,317.5" id="d0cb2d301a1a7-L_reg_i2c_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_reg_i2c_0" data-points="W3sieCI6NTU5LjAyNzkzMDY5OTQ4MTksInkiOjI5Mi41fSx7IngiOjYzMy40NTMxMjUsInkiOjMxNy41fSx7IngiOjY4My44OTA2MjUsInkiOjMxNy41fV0=" data-look="classic" marker-end="url(#d0cb2d301a1a7_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_psu_xusb_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(350.3359375, 42.5)"><g class="label" data-id="L_xusb_a_0" transform="translate(-21.2734375, -11.25)"><foreignObject width="42.546875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>5V pin</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(350.3359375, 161.5)"><g class="label" data-id="L_xusb_b_0" transform="translate(-21.2734375, -11.25)"><foreignObject width="42.546875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>5V pin</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_xusb_reg_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_reg_cpu_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(633.453125, 317.5)"><g class="label" data-id="L_reg_i2c_0" transform="translate(-25.4375, -11.25)"><foreignObject width="50.875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>3V3 pin</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="d0cb2d301a1a7-flowchart-psu-0" data-look="classic" transform="translate(63.6875, 161.5)"><rect class="basic label-container" style="" x="-55.6875" y="-34.5" width="111.375" height="69"/><g class="label" style="" transform="translate(-31.6875, -22.5)"><rect/><foreignObject width="63.375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>USB plug<br />5 V 1 A</p></span></div></foreignObject></g></g><g class="node default" id="d0cb2d301a1a7-flowchart-xusb-1" data-look="classic" transform="translate(236.71875, 161.5)"><rect class="basic label-container" style="" x="-67.34375" y="-23.25" width="134.6875" height="46.5"/><g class="label" style="" transform="translate(-43.34375, -11.25)"><rect/><foreignObject width="86.6875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>XIAO USB-C</p></span></div></foreignObject></g></g><g class="node default" id="d0cb2d301a1a7-flowchart-a-3" data-look="classic" transform="translate(489.8125, 42.5)"><rect class="basic label-container" style="" x="-74.453125" y="-34.5" width="148.90625" height="69"/><g class="label" style="" transform="translate(-50.453125, -22.5)"><rect/><foreignObject width="100.90625" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>LD2412<br />90 mA average</p></span></div></foreignObject></g></g><g class="node default" id="d0cb2d301a1a7-flowchart-b-5" data-look="classic" transform="translate(489.8125, 161.5)"><rect class="basic label-container" style="" x="-80.71875" y="-34.5" width="161.4375" height="69"/><g class="label" style="" transform="translate(-56.71875, -22.5)"><rect/><foreignObject width="113.4375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>LD2450, optional<br />120 mA average</p></span></div></foreignObject></g></g><g class="node default" id="d0cb2d301a1a7-flowchart-reg-7" data-look="classic" transform="translate(489.8125, 269.25)"><rect class="basic label-container" style="" x="-93.203125" y="-23.25" width="186.40625" height="46.5"/><g class="label" style="" transform="translate(-69.203125, -11.25)"><rect/><foreignObject width="138.40625" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>XIAO 3.3 V regulator</p></span></div></foreignObject></g></g><g class="node default" id="d0cb2d301a1a7-flowchart-cpu-9" data-look="classic" transform="translate(750, 221)"><rect class="basic label-container" style="" x="-59.4375" y="-23.25" width="118.875" height="46.5"/><g class="label" style="" transform="translate(-35.4375, -11.25)"><rect/><foreignObject width="70.875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>ESP32-C6</p></span></div></foreignObject></g></g><g class="node default" id="d0cb2d301a1a7-flowchart-i2c-11" data-look="classic" transform="translate(750, 317.5)"><rect class="basic label-container" style="" x="-66.109375" y="-23.25" width="132.21875" height="46.5"/><g class="label" style="" transform="translate(-42.109375, -11.25)"><rect/><foreignObject width="84.21875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>I2C modules</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="d0cb2d301a1a7-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="d0cb2d301a1a7-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="d0cb2d301a1a7-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--nt-accent)" stop-opacity="1"/><stop offset="100%" stop-color="var(--nt-border-strong)" stop-opacity="1"/></linearGradient></svg></div><figcaption>Power tree</figcaption></figure>
 
 <p>The radars use about 210 mA on average with both fitted. The maker asks for a supply that can give each radar 200 mA. The total with the processor is <em>to check</em> on the breadboard, with a limit of 700 mA from the 1 A plug. The SCD41 draws short peaks from the 3.3 V pin while it measures, so its peak is also <em>to check</em>, with the radio busy.</p>
 <h2 id="parts">Parts<a class="headerlink" href="#parts" title="Permanent link">#</a></h2>
@@ -699,7 +701,20 @@
 </tr>
 </tbody>
 </table></div>
-        <p class="nt-docs-edit"><a href="https://github.com/markbac/presence-sensor/edit/breadboard/docs/architecture/02_hardware.md">Edit this page</a></p>
+<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">#</a></h2>
+<p>This page answers these requirements:</p>
+<ul>
+<li><a href="../../reference/requirements/#con-002">CON-002: One board and one firmware</a></li>
+<li><a href="../../reference/requirements/#con-003">CON-003: Powered from the ESP32 board</a></li>
+<li><a href="../../reference/requirements/#con-007">CON-007: A second board for the breadboard</a></li>
+<li><a href="../../reference/requirements/#con-009">CON-009: A XIAO ESP32-C5 in place of the C6</a></li>
+<li><a href="../../reference/requirements/#fr-012">FR-012: Light level</a></li>
+<li><a href="../../reference/requirements/#fr-021">FR-021: Survives a silent radar</a></li>
+<li><a href="../../reference/requirements/#ir-003">IR-003: Plug-in modules</a></li>
+<li><a href="../../reference/requirements/#or-001">OR-001: Runs for a day</a></li>
+<li><a href="../../reference/requirements/#pr-004">PR-004: Distance accuracy</a></li>
+</ul>
+        <p class="nt-docs-edit"><a href="https://github.com/markbac/presence-sensor/edit/main/docs/architecture/02_hardware.md">Edit this page</a></p>
         <nav class="nt-docs-turn" aria-label="Previous and next page">
           <a rel="prev" href="../c4/"><span>Previous</span>C4 model</a>
           <a rel="next" href="../enclosures/"><span>Next</span>Enclosures</a>
@@ -713,6 +728,7 @@
   <li><a href="#pins">Pins</a></li>
   <li><a href="#power">Power</a></li>
   <li><a href="#parts">Parts</a></li>
+  <li><a href="#requirements">Requirements</a></li>
 </ul></aside>
     </div>
     <footer class="nt-docs-foot">Documents and firmware: MIT. Hardware design: CERN-OHL-P-2.0.</footer>
