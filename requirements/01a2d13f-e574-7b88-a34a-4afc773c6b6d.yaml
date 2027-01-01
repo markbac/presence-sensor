@@ -39,7 +39,11 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/011-single-app-partition.md
+  title: 'ADR-011: One 3 MB application partition'
 attachments: []
 risk: none
 safety_related: false
@@ -72,14 +76,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:ce6c91e60d887968eec19e669d379a16d55a409daf29610d3e192b2b7ec35ab9
+content_hash: sha256:c08caa5b43788308fbd13ce90ffb4724dbe6fe31c17d6616319bada72947561b
 created: '2027-01-01T12:35:55Z'
-last_modified: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T14:10:13Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:55Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:25Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:13Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

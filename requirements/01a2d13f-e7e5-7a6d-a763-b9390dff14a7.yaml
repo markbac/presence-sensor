@@ -55,7 +55,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#ld2412-messages
+  title: 'Interfaces: LD2412 messages'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#settings
+  title: 'Interfaces: Settings'
 attachments: []
 risk: none
 safety_related: false
@@ -88,9 +96,9 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:39f8e3d38da59ca60f37d97ba90c1d0421eb3505e909ed03b14bfd93d8e07bca
+content_hash: sha256:2e69b31281b0249ff0c445b193ccdf9260396ee3512bbe80f008fcccc938d5aa
 created: '2027-01-01T12:35:56Z'
-last_modified: '2027-01-01T12:35:56Z'
+last_modified: '2027-01-01T14:10:21Z'
 deleted: false
 history:
 - version: 1.0.0
@@ -103,5 +111,17 @@ history:
   date: '2027-01-01T12:35:56Z'
   modified_by: groma
   summary: PC test result.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:35Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:21Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

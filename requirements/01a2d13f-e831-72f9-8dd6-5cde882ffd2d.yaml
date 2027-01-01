@@ -44,7 +44,11 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/README.md
+  title: README
 attachments: []
 risk: none
 safety_related: false
@@ -77,14 +81,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:e2e94b82459cce3426843d9c1273ad2e4acdf85ebcabac89d64da43bf11d566b
+content_hash: sha256:24d179daad3281b68740a009e386fe6f032530913e28468ee936b04de1bb1fba
 created: '2027-01-01T12:35:56Z'
-last_modified: '2027-01-01T12:35:56Z'
+last_modified: '2027-01-01T14:10:21Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:56Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:36Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:21Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

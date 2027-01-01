@@ -9,7 +9,9 @@ version: 1.0.0
 content:
   description: The unit shall not switch lights. Rules for light, dark and quiet hours shall be in Home Assistant.
   rationale: Rules change more often than firmware.
-  extended_description: ''
+  extended_description: "```mermaid title=\"Who does what\"\nflowchart LR\n  subgraph unit[\"The unit\"]\n    s[\"Senses\"\
+    ] --> r[\"Reports\"]\n  end\n  subgraph ha[\"Home Assistant\"]\n    q[\"Light, dark and<br/>quiet hours\"] --> sw[\"Switches
+    the light\"]\n  end\n  r --> q\n```"
 acceptance_criteria:
 - id: AC-1
   text: The mirror light follows a trial rule in Home Assistant for two days.
@@ -43,7 +45,16 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/008-the-unit-reports-home-assistant-decides.md
+  title: 'ADR-008: The unit reports, Home Assistant decides'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#home-assistant-rules
+  title: 'Interfaces: Home Assistant rules'
 attachments: []
 risk: none
 safety_related: false
@@ -76,14 +87,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:c3a84939b0f703bfcd9179ed9cef2f3761c839c190a85f4fe871f9fe1c2d80ac
+content_hash: sha256:5eb39a7cdbdca48ae837a247761e6058151591300c4538346ddfe9ee9ad99847
 created: '2027-01-01T12:35:53Z'
-last_modified: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T14:10:13Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:53Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:25Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:13Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

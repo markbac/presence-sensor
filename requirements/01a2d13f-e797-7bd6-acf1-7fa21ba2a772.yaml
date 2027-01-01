@@ -47,7 +47,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#requests
+  title: 'Interfaces: Requests'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#settings
+  title: 'Interfaces: Settings'
 attachments: []
 risk: none
 safety_related: false
@@ -80,9 +88,9 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:fce7f432246c14b5d9423fd7ed6cbf62b723153c012fa2ff6ea91291b719c7b0
+content_hash: sha256:6f4973de492a816c99f8780d177c04c90d0a655d68ad4cb3e73b723744346249
 created: '2027-01-01T12:35:55Z'
-last_modified: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T14:10:21Z'
 deleted: false
 history:
 - version: 1.0.0
@@ -95,5 +103,17 @@ history:
   date: '2027-01-01T12:35:55Z'
   modified_by: groma
   summary: PC test result.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:35Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:21Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

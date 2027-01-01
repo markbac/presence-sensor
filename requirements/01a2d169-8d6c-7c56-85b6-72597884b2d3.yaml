@@ -10,7 +10,9 @@ content:
   description: The firmware shall accept an HLK-LD2420 in place of the LD2412 on the breadboard, with the same wires to 
     the chip, and find out by itself which one is fitted.
   rationale: The LD2420 is sold in the UK, and the LD2412 is not. Comparing them shows whether the design can use it.
-  extended_description: ''
+  extended_description: "```mermaid title=\"Which radar is it?\"\nflowchart TD\n  m[\"Message on the radar's wire\"] --> q{\"\
+    35 bytes of data,<br/>or lines of text?\"}\n  q -->|\"Yes\"| a[\"LD2420: send its set-up\"]\n  q -->|\"No, an LD2412 message\"\
+    | b[\"LD2412: send its set-up\"]\n```"
 acceptance_criteria:
 - id: AC-1
   text: The firmware tells the two radars apart, and sets up the one that is fitted.
@@ -52,7 +54,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/022-ld2420-for-comparison.md
+  title: 'ADR-022: The LD2420 as a second radar to compare'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#ld2420-messages
+  title: 'Interfaces: LD2420 messages'
 attachments: []
 risk: none
 safety_related: false
@@ -85,14 +95,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:7fd0d7a64fd334f8c857f3651ef1efc4b37b4ab5b2d9a0f3bb6823e5bbb020b8
+content_hash: sha256:1b8d12c8233a1a449372c018f4d800de3b80d3c39356306b5e3a1eb4e863cbbc
 created: '2027-01-01T13:21:25Z'
-last_modified: '2027-01-01T13:21:25Z'
+last_modified: '2027-01-01T14:10:14Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T13:21:25Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:25Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:14Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

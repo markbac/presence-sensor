@@ -10,7 +10,10 @@ content:
   description: The unit shall find its modules at the first start and save the list. It shall change the saved list only
     on the command rescan.
   rationale: A loose cable must not remove a sensor from Home Assistant.
-  extended_description: ''
+  extended_description: "```mermaid title=\"Finding the modules\"\nflowchart TD\n  a[\"Start\"] --> b{\"A saved list?\"}\n\
+    \  b -->|\"Yes\"| c[\"Use it. A missing module<br/>is a fault, not a change\"]\n  b -->|\"No\"| d{\"Radar and SHT41<br/>found?\"\
+    }\n  d -->|\"Yes\"| e[\"Save what was found\"]\n  d -->|\"No\"| f[\"Show the fault,<br/>save nothing\"]\n  g[\"rescan\"\
+    ] --> d\n```"
 acceptance_criteria:
 - id: AC-1
   text: A missing module stays in the list. A rescan changes it.
@@ -48,7 +51,16 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/007-one-firmware-with-a-saved-module-list.md
+  title: 'ADR-007: One firmware with a saved module list'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#start-up
+  title: 'Firmware: Start-up'
 attachments: []
 risk: none
 safety_related: false
@@ -81,9 +93,9 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:d06ce781c3f06a18777c39cefa524efc9f14fdc798b7077da4b0efc9aa325323
+content_hash: sha256:b9a63f8f7b59c3d47412a2b80faf7fa0427d7fd54fbf8d1025ebe40647929970
 created: '2027-01-01T12:35:53Z'
-last_modified: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T14:10:16Z'
 deleted: false
 history:
 - version: 1.0.0
@@ -96,5 +108,17 @@ history:
   date: '2027-01-01T12:35:54Z'
   modified_by: groma
   summary: PC test result.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:28Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:16Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

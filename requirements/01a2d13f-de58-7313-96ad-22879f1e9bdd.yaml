@@ -9,7 +9,9 @@ version: 1.0.0
 content:
   description: In Wi-Fi mode, the gap between radar readings shall stay at 0.5 seconds or less while a page loads.
   rationale: A slow phone must not delay a light.
-  extended_description: ''
+  extended_description: "```mermaid title=\"Sensing goes on while a page loads\"\nsequenceDiagram\n  participant B as Phone\n\
+    \  participant W as Web task\n  participant L as Main loop\n  B->>W: Ask for the page\n  L->>L: Radar reading\n  W-->>B:
+    First part\n  L->>L: Radar reading, 0.5 s later at most\n  W-->>B: The rest\n```"
 acceptance_criteria:
 - id: AC-1
   text: No longer gap in watch on.
@@ -45,7 +47,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/015-two-modes-and-a-web-page.md
+  title: 'ADR-015: Thread mode or Wi-Fi mode, with a web page'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#web-requests
+  title: 'Firmware: Web requests'
 attachments: []
 risk: none
 safety_related: false
@@ -78,14 +88,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:90c7de1a67d0ea5bda3921c56665667bed64e68a1841134772cc3ffa886a7dba
+content_hash: sha256:512f5aeb03d877adacf53c90f438d93167dd7aa1ff0d296198a19309e38db90f
 created: '2027-01-01T12:35:53Z'
-last_modified: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T14:10:19Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:53Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:33Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:19Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

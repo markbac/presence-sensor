@@ -51,7 +51,16 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/013-co2-through-a-custom-endpoint.md
+  title: 'ADR-013: CO2 as an option, no VOC sensor'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#endpoints
+  title: 'Interfaces: Endpoints'
 attachments: []
 risk: none
 safety_related: false
@@ -84,14 +93,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:24999cc40e2c8594bd89aaf755053f164a3b9b0f79f97e8f404b250bea844de6
+content_hash: sha256:b3fc0929be36ff6008d61ef6d9b855881335f0392c8a5d80d4c0392ea7d3c073
 created: '2027-01-01T12:35:52Z'
-last_modified: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T14:10:15Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:52Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:27Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:15Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

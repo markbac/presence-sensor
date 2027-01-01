@@ -46,7 +46,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/003-matter-over-thread.md
+  title: 'ADR-003: Matter over Thread'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#when-values-are-sent
+  title: 'Interfaces: When values are sent'
 attachments: []
 risk: none
 safety_related: false
@@ -79,14 +87,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:59d5d99e9478c1aab4d377ba0d9d9e8da4fdd206c231442b29c5cefdf9152efe
+content_hash: sha256:685748b14eb5188ca3d9befcb37c978ff7a47cded40a32d8d423309f2b5a9b50
 created: '2027-01-01T12:35:53Z'
-last_modified: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T14:10:19Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:53Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:33Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:19Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

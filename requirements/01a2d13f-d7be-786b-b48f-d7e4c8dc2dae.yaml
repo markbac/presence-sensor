@@ -10,7 +10,8 @@ content:
   description: The unit shall report close occupancy when the nearest target has been within close_cm for close_on_s 
     seconds. The defaults shall be 100 cm and 3 seconds.
   rationale: The delay leaves out people who walk past.
-  extended_description: ''
+  extended_description: "```mermaid title=\"Close turns on after a delay\"\nstateDiagram-v2\n  [*] --> Away\n  Away --> Arriving:
+    within close_cm\n  Arriving --> Away: further than close_cm\n  Arriving --> Close: close_on_s passes (3 s)\n```"
 acceptance_criteria:
 - id: AC-1
   text: A target within the distance turns close on after the delay, and not before.
@@ -49,7 +50,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/005-mirror-by-distance.md
+  title: 'ADR-005: Detect the mirror seat by distance'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#close-presence
+  title: 'Firmware: Close presence'
 attachments: []
 risk: none
 safety_related: false
@@ -82,9 +91,9 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:8fdaf085ba65b1d1a49707960f63491790238bab886a66ea7c5191b7a253d49e
+content_hash: sha256:16faa2b06c1f0e984c01eebd0ae35f15c0c49c3e475548d2b0dc4e2c50b7ea3f
 created: '2027-01-01T12:35:51Z'
-last_modified: '2027-01-01T12:35:51Z'
+last_modified: '2027-01-01T14:10:14Z'
 deleted: false
 history:
 - version: 1.0.0
@@ -97,5 +106,17 @@ history:
   date: '2027-01-01T12:35:51Z'
   modified_by: groma
   summary: PC test result.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:26Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:14Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

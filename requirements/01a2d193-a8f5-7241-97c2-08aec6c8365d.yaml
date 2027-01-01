@@ -1,0 +1,118 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d193-a8f5-7241-97c2-08aec6c8365d
+id: CON-009
+parentId: 01a2d13f-e094-7628-a51a-93d980008d4f
+title: A XIAO ESP32-C5 in place of the C6
+version: 1.0.0
+content:
+  description: The firmware shall also build for the Seeed XIAO ESP32-C5, with Matter on Thread, and shall use the same 
+    places on the circuit board.
+  rationale: The C6 is often sold out in the UK.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: The pins are those at the same places as on the C6, and none is used twice.
+  links:
+  - system: test_management
+    type: test_case
+    ref: PC-13
+    title: Pins for each board
+  uid: 01a2d193-a8f5-7082-99e3-b7cbd4f4cdcc
+- id: AC-2
+  text: Current, distance, pairing and reconnection are as good as with the C6.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-20
+    title: With a XIAO ESP32-C5
+  uid: 01a2d193-a8f5-7b9f-8139-accc8207e892
+status: draft
+priority: medium
+req_type: constraint
+domain: firmware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Constraint confirmed with the owner
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/023-xiao-esp32-c5.md
+  title: 'ADR-023: The XIAO ESP32-C5 as an alternative'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/02_hardware.md#pins
+  title: 'Hardware: Pins'
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-023
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:e13d15f50e34421c4be3a9f604797f13f706e7a43cde84109c58a8d6054a494f
+created: '2027-01-01T14:07:24Z'
+last_modified: '2027-01-01T14:10:14Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T14:07:24Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:26Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:14Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:

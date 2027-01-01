@@ -26,6 +26,7 @@ plugins:
         "#eef4fb": accent-soft
         "#85bbf0": accent-border
         "#dcefe6": ok-bg
+        "#f7ecd0": p-butter-bg
         "#1168bd": accent
         "#7a8ca3": border-control
         "#2e7d5b": ok
@@ -109,3 +110,4 @@ nav:
           - "020 Parts a UK builder can buy cheaply": design/decisions/020-parts-a-uk-builder-can-buy.md
           - 021 Second board: design/decisions/021-a-second-board-for-the-breadboard.md
           - 022 LD2420 to compare: design/decisions/022-ld2420-for-comparison.md
+          - 023 XIAO ESP32-C5: design/decisions/023-xiao-esp32-c5.md

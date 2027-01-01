@@ -67,6 +67,24 @@ Put the capacitor across 3V3 and GND instead. This order is for module firmware 
 
 After you swap radars, choose **Find modules** on the settings page. Then restart the unit, and pair it again if it uses Matter. The circuit board and the cases take only the LD2412.
 
+### With the Logger HAT
+
+The XIAO Logger HAT has an SHT40 and a BH1750 on one small board, so it can stand in for both sensors here. Push it into the breadboard by itself and connect five of its pins. The names are those of the XIAO pins that it would sit on.
+
+| Logger HAT pin | Goes to |
+|---|---|
+| 3V3 | 3V3 |
+| **D10** | **3V3 as well**. This pin powers both sensors |
+| GND | GND |
+| D4 | SDA: D4 on a XIAO, 22 on the Waveshare |
+| D5 | SCL: D5 on a XIAO, 23 on the Waveshare |
+
+Leave its other pins empty. Do not stack it on a XIAO: the clock on it shares D0 with the radar, and nothing would power the sensors. Use it or a separate SHT41, not both, because they have the same address.
+
+### With a XIAO ESP32-C5
+
+The wiring is the same as for the other XIAO. Connect the aerial that comes with it, and use its own build, `pio run -e xiao_c5 -t upload`. See [what is not yet known about it](../design/decisions/023-xiao-esp32-c5.md).
+
 ## See it work
 
 1. [Load the firmware](../setup/index.md). The Waveshare board needs its own command.

@@ -54,7 +54,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/003-matter-over-thread.md
+  title: 'ADR-003: Matter over Thread'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#when-something-fails
+  title: 'Firmware: When something fails'
 attachments: []
 risk: none
 safety_related: false
@@ -87,14 +95,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:2e353c4a25e6b9a4e279fdfbcf5ea965109a367c61cd9dbcced10e9e441763e9
+content_hash: sha256:0a243c6f266e0195810a8c7189c6f8ee596caeb3b5c29d22d68425ebc64f0361
 created: '2027-01-01T12:35:53Z'
-last_modified: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T14:10:19Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:53Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:33Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:19Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

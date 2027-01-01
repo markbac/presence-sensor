@@ -44,7 +44,21 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/001-plug-in-modules-on-a-carrier-board.md
+  title: 'ADR-001: Plug-in modules on a carrier board'
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/007-one-firmware-with-a-saved-module-list.md
+  title: 'ADR-007: One firmware with a saved module list'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/02_hardware.md#pcb-block-diagram
+  title: 'Hardware: PCB block diagram'
 attachments: []
 risk: none
 safety_related: false
@@ -77,14 +91,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:9144cfedb22940e08983a1411a098ede024c824a6f4538b14831ca256f0bbbd7
+content_hash: sha256:e0ff43b58a69cfad24c834dff8aaa59dee4f78598f5bb85f7d057ff12ac38b09
 created: '2027-01-01T12:35:53Z'
-last_modified: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T14:10:13Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:53Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:25Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:13Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

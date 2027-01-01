@@ -10,7 +10,9 @@ content:
   description: One USB-C cable on the XIAO shall power the whole unit, which shall have no other supply or regulator and
     shall draw less than 700 mA.
   rationale: The builder does not want to make a power supply.
-  extended_description: ''
+  extended_description: "```mermaid title=\"One cable powers everything\"\nflowchart LR\n  p[\"USB plug<br/>5 V, 1 A\"] -->
+    x[\"XIAO\"]\n  x -->|\"5V pin\"| r[\"Radars\"]\n  x -->|\"3V3 pin\"| s[\"Sensors\"]\n  n[\"Limit for all: 700 mA\"] -.-
+    x\n```"
 acceptance_criteria:
 - id: AC-1
   text: Less than 700 mA with the radar running.
@@ -56,7 +58,16 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/002-one-usb-cable-powers-everything.md
+  title: 'ADR-002: One USB cable powers everything'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/02_hardware.md#power
+  title: 'Hardware: Power'
 attachments: []
 risk: none
 safety_related: false
@@ -89,14 +100,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:35b9ab0fac0677aac6ff026905d25c991994eb0bece2c316cddab17c235010d3
+content_hash: sha256:e57bddaf79b0ab3150306e868cb7a3e9a54450c07af77b08a15e8073de863eb2
 created: '2027-01-01T12:35:54Z'
-last_modified: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T14:10:13Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:54Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:25Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:13Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

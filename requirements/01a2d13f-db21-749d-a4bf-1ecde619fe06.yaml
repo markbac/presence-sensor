@@ -56,7 +56,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#endpoints
+  title: 'Interfaces: Endpoints'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/02_hardware.md#product-block-diagram
+  title: 'Hardware: Product block diagram'
 attachments: []
 risk: none
 safety_related: false
@@ -89,14 +97,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:9213db8280ed699484797aad0fc577e4f1a3ecc1fc7aeddf7fdb374c3c9e8654
+content_hash: sha256:60fbe1c74a86c474e081ca63abda6cb3d0f5e1afdaebd6ab96a115bd792e9375
 created: '2027-01-01T12:35:52Z'
-last_modified: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T14:10:15Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:52Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:27Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:15Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

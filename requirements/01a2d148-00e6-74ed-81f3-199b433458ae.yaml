@@ -52,7 +52,16 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/021-a-second-board-for-the-breadboard.md
+  title: 'ADR-021: A Waveshare board for the breadboard only'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/02_hardware.md#pins
+  title: 'Hardware: Pins'
 attachments: []
 risk: none
 safety_related: false
@@ -85,14 +94,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:4d56ef6d9189fb2fd5b87010eae0587d8c8301cfdd35fe773273ae436ebec01c
+content_hash: sha256:31df69438e4799263b8eed573b24f4f96523e1225cfca9f77ee5fe9ec402892d
 created: '2027-01-01T12:44:46Z'
-last_modified: '2027-01-01T12:44:46Z'
+last_modified: '2027-01-01T14:10:13Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:44:46Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:25Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:13Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

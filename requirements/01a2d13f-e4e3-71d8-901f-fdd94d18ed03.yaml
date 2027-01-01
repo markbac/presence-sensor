@@ -10,7 +10,8 @@ content:
   description: The light on the XIAO shall blink from 3 seconds and stay on from 10 seconds while the button is held, 
     and shall be off at all other times.
   rationale: The user can tell when to let go, and a bedroom stays dark.
-  extended_description: ''
+  extended_description: "```mermaid title=\"The light while the button is held\"\nflowchart LR\n  a[\"0 to 3 s<br/>off\"]
+    --> b[\"3 to 10 s<br/>blinks\"] --> c[\"From 10 s<br/>steady\"]\n```"
 acceptance_criteria:
 - id: AC-1
   text: The light follows the length of the press.
@@ -56,7 +57,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#the-button
+  title: 'Firmware: The button'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/03_enclosures.md#rules-for-both
+  title: 'Enclosures: Rules for both'
 attachments: []
 risk: none
 safety_related: false
@@ -89,14 +98,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:23365861377aba64019b0674b8a5d8195cde79fe52fa7b5b51648dec8a1dbadb
+content_hash: sha256:c9c01e4f7b000d0504bf1f00bb62dac3f839466e28db34dc929f75163eea434b
 created: '2027-01-01T12:35:55Z'
-last_modified: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T14:10:16Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:55Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:28Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:16Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

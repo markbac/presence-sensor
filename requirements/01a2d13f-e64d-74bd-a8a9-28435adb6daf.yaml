@@ -9,7 +9,9 @@ version: 1.0.0
 content:
   description: The unit shall end an unfinished radar set-up at start-up, so that readings return after a restart.
   rationale: A power cut during set-up could leave the radar silent.
-  extended_description: ''
+  extended_description: "```mermaid title=\"The unit restarts during a radar set-up\"\nsequenceDiagram\n  participant U as
+    Unit\n  participant R as Radar\n  U->>R: Open configuration\n  Note over U: Restarts here\n  Note over R: Waits, sends
+    no readings\n  U->>R: Close configuration\n  R->>U: Readings return\n  U->>R: The whole set-up again\n```"
 acceptance_criteria:
 - id: AC-1
   text: A silent radar is brought back, and then left alone.
@@ -47,7 +49,11 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#when-something-fails
+  title: 'Firmware: When something fails'
 attachments: []
 risk: none
 safety_related: false
@@ -80,9 +86,9 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:216ba4f9c4fdb1c8dfad1cf88ca09bc48dab145c4dfb6d2c6b08a0b64925c7e6
+content_hash: sha256:48cabb2f6e73f9ba1171f0be00951b31d478137e2e58940056149f3ac9ebd607
 created: '2027-01-01T12:35:55Z'
-last_modified: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T14:10:17Z'
 deleted: false
 history:
 - version: 1.0.0
@@ -95,5 +101,17 @@ history:
   date: '2027-01-01T12:35:55Z'
   modified_by: groma
   summary: PC test result.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:29Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:17Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

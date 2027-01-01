@@ -10,7 +10,9 @@ content:
   description: The unit shall refuse learn temp until it has run for 2 hours and the chip is at least 5 °C warmer than 
     the sensor.
   rationale: An early value would be wrong for good.
-  extended_description: ''
+  extended_description: "```mermaid title=\"May it learn the temperature?\"\nflowchart LR\n  a[\"learn temp\"] --> b{\"Running
+    for<br/>2 hours?\"}\n  b -->|\"No\"| n[\"Refused\"]\n  b -->|\"Yes\"| c{\"Chip 5 °C or more<br/>above the sensor?\"}\n\
+    \  c -->|\"No\"| n\n  c -->|\"Yes\"| y[\"Works out<br/>heat_factor\"]\n```"
 acceptance_criteria:
 - id: AC-1
   text: An early or cold learn is refused, and nothing changes.
@@ -48,7 +50,16 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/012-ventilation-and-heat-correction.md
+  title: 'ADR-012: Ventilation and heat correction'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#heat-correction
+  title: 'Firmware: Heat correction'
 attachments: []
 risk: none
 safety_related: false
@@ -81,9 +92,9 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:3a4a95d31c32b7402d4e6b188160e003f255f834c70dadb2252aab940b20980e
+content_hash: sha256:ba0d7247d8537763533c9f527caca53b83d44c649dff522b3fce0648721fbf93
 created: '2027-01-01T12:35:52Z'
-last_modified: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T14:10:15Z'
 deleted: false
 history:
 - version: 1.0.0
@@ -96,5 +107,17 @@ history:
   date: '2027-01-01T12:35:52Z'
   modified_by: groma
   summary: PC test result.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:27Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:15Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

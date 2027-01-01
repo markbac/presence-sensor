@@ -34,7 +34,11 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/00_introduction.md#what-the-sensor-does
+  title: 'Introduction: What the sensor does'
 attachments: []
 risk: none
 safety_related: false
@@ -67,14 +71,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:10eb0f8342598323182e1b75394ee28357a7e121c3da9aaab36be1cbb7dda1ce
+content_hash: sha256:abea9e511c8887492cad913cbaf01150725ea7e3d96837f58ba31477fca5ef98
 created: '2027-01-01T12:35:52Z'
-last_modified: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T14:10:20Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:52Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:34Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:20Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

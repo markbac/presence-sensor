@@ -5,7 +5,7 @@ Each case has a number, what to do and what must happen. The PC cases run by the
 | Group | Cases | State |
 |---|---|---|
 | PC: logic, on a computer | PC-01 to PC-14 | Pass |
-| BN: on the bench | BN-01 to BN-19 | Not run, needs parts |
+| BN: on the bench | BN-01 to BN-20 | Not run, needs parts |
 | AC: in the room | AC-01 to AC-09 | Not run, needs parts |
 | BD: circuit board | BD-01 to BD-08 | Not run, needs the board |
 | CS: case | CS-01 to CS-10 | Not run, needs a print |
@@ -37,7 +37,7 @@ Run `bash test/run.sh`. It needs only a C++ compiler, and takes a few seconds. I
 | PC-10 | A short press does nothing, 3 to 10 seconds changes the mode, and over 10 seconds clears the network | `test_button_logic.cpp` |
 | PC-11 | Wi-Fi falls back to the unit's own network, and a password is never repeated | `test_wifi_logic.cpp` |
 | PC-12 | Only one radio mode starts, and a mode change waits for the restart | `test_unit.cpp` |
-| PC-13 | The pins for the XIAO match the circuit board, and those for the Waveshare board are free on it | `test_pins.cpp` |
+| PC-13 | The pins for the XIAO ESP32-C6 and C5 match the circuit board, and those for the Waveshare board are free on it | `test_pins.cpp` |
 | PC-14 | An LD2420 is told from an LD2412, set up, read, and set up again after it loses power | `test_ld2420.cpp` |
 
 ## BN: on the bench
@@ -65,6 +65,7 @@ Wire the parts as shown for the breadboard. Commands are typed in the settings p
 | BN-17 | Load the page on a phone while `watch on` runs | No gap between readings is over 0.5 s |
 | BN-18 | Hold the button for 10 s in each mode | Only the network details are cleared |
 | BN-19 | Fit an LD2420 in place of the LD2412, choose **Find modules**, and repeat BN-03, AC-01 and AC-02 | `status` lists `ld2420`, and the results are at least as good as the LD2412's |
+| BN-20 | With a XIAO ESP32-C5, repeat BN-02, BN-03, BN-09 and BN-11, and feel how warm it gets | The same results as with the C6 |
 
 With the optional CO2 sensor, also check that it reads 400 to 500 ppm by an open window, and that the 3V3 pin never falls below 3.1 V.
 

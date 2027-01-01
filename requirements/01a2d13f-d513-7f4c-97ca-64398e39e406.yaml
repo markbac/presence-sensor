@@ -10,7 +10,8 @@ content:
   description: The unit shall report the room as occupied at the first radar reading that shows a moving or a still 
     target.
   rationale: A light must come on as someone enters.
-  extended_description: ''
+  extended_description: "```mermaid title=\"Room occupancy\"\nstateDiagram-v2\n  [*] --> Empty\n  Empty --> Occupied: the
+    first reading with a target\n  Occupied --> Empty: see FR-002\n```"
 acceptance_criteria:
 - id: AC-1
   text: One reading with a target turns the room on.
@@ -57,7 +58,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/004-ld2412-as-the-room-radar.md
+  title: 'ADR-004: HLK-LD2412 as the room radar'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#room-presence
+  title: 'Firmware: Room presence'
 attachments: []
 risk: none
 safety_related: false
@@ -90,14 +99,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:9e505f87c3249334762a3da6b163bd5f366f2a08c0a6b8a57141fec4f6ded5ac
+content_hash: sha256:c915d4b46772270d017913db3bbaf25fa760c74b9dfee879ebbcd67db92f2722
 created: '2027-01-01T12:35:51Z'
-last_modified: '2027-01-01T12:35:51Z'
+last_modified: '2027-01-01T14:10:14Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:51Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:26Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:14Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

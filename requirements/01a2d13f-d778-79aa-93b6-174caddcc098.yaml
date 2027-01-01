@@ -10,7 +10,9 @@ content:
   description: As the user, I want the mirror light to come on when someone sits at the dressing table, and not when 
     they walk past.
   rationale: The unit stands on the dressing table, so someone who is close for a few seconds is at the mirror.
-  extended_description: ''
+  extended_description: "```mermaid title=\"Sitting down, and walking past\"\nflowchart LR\n  s[\"Sits down\"] --> c[\"Close
+    for 3 s\"] --> on[\"Mirror light on\"]\n  w[\"Walks past\"] --> n[\"Close for a moment\"] --> off[\"Mirror light stays
+    off\"]\n```"
 acceptance_criteria: []
 status: draft
 priority: critical
@@ -34,7 +36,11 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/005-mirror-by-distance.md
+  title: 'ADR-005: Detect the mirror seat by distance'
 attachments: []
 risk: none
 safety_related: false
@@ -67,14 +73,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:5594d6604966e5aba266f6d38d350fd872f1b51f8186857f7f20faf77b1d2afc
+content_hash: sha256:ab9e0ec9058a8e7e2b357c18b914fa39f9211608703e6063f2be8ae0dfb6d2df
 created: '2027-01-01T12:35:51Z'
-last_modified: '2027-01-01T12:35:51Z'
+last_modified: '2027-01-01T14:10:19Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:51Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:33Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:19Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

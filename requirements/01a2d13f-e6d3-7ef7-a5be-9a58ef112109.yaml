@@ -46,7 +46,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/02_hardware.md#power
+  title: 'Hardware: Power'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#when-something-fails
+  title: 'Firmware: When something fails'
 attachments: []
 risk: none
 safety_related: false
@@ -79,14 +87,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:312335d8b792b7e4f8fc31d370b808a2cdd6eeda97f35dd09e1377f0794ff2e0
+content_hash: sha256:8687e4d8b645ea962af4bd4566b56749a12d146b4d27198c9aaa8269a42942d1
 created: '2027-01-01T12:35:55Z'
-last_modified: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T14:10:17Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:55Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:30Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:17Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

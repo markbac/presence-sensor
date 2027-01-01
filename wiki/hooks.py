@@ -6,6 +6,7 @@ are pointed at the wiki page, or at the file on GitHub when the wiki does not ho
 import hashlib
 import posixpath
 import re
+import textwrap
 from pathlib import Path
 
 import yaml
@@ -13,7 +14,7 @@ from mkdocs.exceptions import PluginError
 from mkdocs.structure.files import File
 
 REPO = Path(__file__).resolve().parent.parent
-GITHUB = "https://github.com/markbac/presence-sensor/blob/breadboard/"
+GITHUB = "https://github.com/markbac/presence-sensor/blob/main/"
 GITHUB_FOLDER = GITHUB.replace("/blob/", "/tree/")
 
 PAGES = {
@@ -158,34 +159,120 @@ def glossary():
     return "# Glossary\n\n| Term | Meaning |\n|---|---|\n" + "\n".join(f"| {term} | {meaning} |" for term, meaning in words)
 
 
+def groma_items():
+    items = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in (REPO / "requirements").glob("*.yaml")]
+    return sorted((i for i in items if not i.get("deleted")), key=lambda i: i["id"])
+
+
+def slug(heading):
+    return re.sub(r"[\s-]+", "-", re.sub(r"[^\w\s-]", "", heading.lower())).strip("-")
+
+
+def design_page(ref):
+    """The wiki page and anchor for a design link in a requirement. Fails when the heading has gone."""
+    path, _, anchor = ref.removeprefix(GITHUB).partition("#")
+    if not (REPO / path).is_file():
+        raise PluginError(f"requirements: a design link goes to {path}, which does not exist")
+    if anchor and anchor not in map(slug, re.findall(r"^#+ (.+)$", read(path), re.M)):
+        raise PluginError(f"requirements: {path} has no heading for #{anchor}")
+    page = PAGES.get(path)
+    if path == "docs/api/00_interfaces.md":
+        for title, text in chapters(path).items():
+            if anchor and anchor in map(slug, re.findall(r"^#+ (.+)$", text, re.M)):
+                return f"reference/{CHAPTERS[title]}.md", anchor
+    return page, anchor
+
+
+def design_links(item):
+    return [link for link in item["links"] if link["system"] in ("adr", "github")]
+
+
+def need_map(need, items):
+    """A drawing of one need, the requirements under it, and the design that answers them."""
+    def box(text, width):
+        return "\\n".join(textwrap.wrap(text.replace('"', "'"), width))
+    out = ["digraph trace {", "  rankdir=LR; nodesep=0.16; ranksep=0.9;",
+           '  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.14,0.07"];', "  edge [arrowsize=0.6];",
+           f'  need [label="{box(need["id"] + ": " + need["title"], 20)}", fillcolor="#85bbf0"];']
+    designs = {}
+    for item in items:
+        name = item["id"].replace("-", "")
+        out += [f'  {name} [label="{box(item["id"] + ": " + item["title"], 32)}", fillcolor="#eef4fb"];', f"  need -> {name};"]
+        for link in design_links(item):
+            design = designs.setdefault(link["title"], f"d{len(designs)}")
+            out.append(f"  {name} -> {design};")
+    out += [f'  {name} [label="{box(title, 36)}", fillcolor="#dcefe6"];' for title, name in designs.items()]
+    return [f'```dot title="From need to design: {need["title"]}"', *out, "}", "```", ""]
+
+
 def requirements():
     """One page from the Groma files in requirements/, each need followed by the requirements under it."""
-    items = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in (REPO / "requirements").glob("*.yaml")]
-    items = sorted((i for i in items if not i.get("deleted")), key=lambda i: i["id"])
+    page = "reference/requirements.md"
+    items = groma_items()
     passed = sum(i["verification"]["status"] == "passed" for i in items)
     needs = [i for i in items if i["req_type"] == "stakeholder_need"]
     lost = [i["id"] for i in items if i not in needs and i.get("parentId") not in {n["uid"] for n in needs}]
     if lost:
         raise PluginError(f"wiki/hooks.py: these requirements are not under a need: {lost}")
+    if bare := [i["id"] for i in items if not design_links(i)]:
+        raise PluginError(f"wiki/hooks.py: these requirements have no link to the design: {bare}")
+
+    def design(item):
+        links = []
+        for link in design_links(item):
+            target, anchor = design_page(link["ref"])
+            target = posixpath.relpath(target, posixpath.dirname(page)) if target else link["ref"].partition("#")[0]
+            links.append(f"[{link['title']}]({target}{'#' + anchor if anchor else ''})")
+        return "Design: " + ", ".join(links) + "."
+
+    def picture(item):
+        text = (item["content"].get("extended_description") or "").strip()
+        return [text, ""] if text else []
+
     out = ["# Requirements", "", f"What the sensor must do: {len(needs)} needs, and {len(items) - len(needs)} requirements that meet them. "
            f"{passed} are covered by tests that pass on a PC. The others have not been checked yet.", "",
            "This page is made from the [Groma](https://github.com/markbac/groma) files in the project, so change them there. "
-           "The numbers such as AC-01 are [test cases](test-cases.md).", ""]
+           "Each need starts with a map: the need, its requirements, and the design that answers them. "
+           "The numbers such as AC-01 are [test cases](test-cases.md).", "",
+           '```dot title="How everything is linked"',
+           'digraph chain { rankdir=LR; ranksep=0.8; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, margin="0.2,0.12"]; edge [fontname="Helvetica", fontsize=10];',
+           'n [label="Need", fillcolor="#85bbf0"]; r [label="Requirement", fillcolor="#eef4fb"]; d [label="Design chapter\\nor decision", fillcolor="#dcefe6"]; t [label="Test case", fillcolor="#f7ecd0"];',
+           'n -> r [label="met by"]; r -> d [label="answered by"]; r -> t [label="checked by"]; }', "```", ""]
     for need in needs:
-        out += [f"## {need['id']}: {need['title']}", "", need["content"]["description"], "", f"*Why:* {need['content']['rationale']}", ""]
-        for item in (i for i in items if i["parentId"] == need["uid"]):
+        under = [i for i in items if i["parentId"] == need["uid"]]
+        out += [f"## {need['id']}: {need['title']}", "", need["content"]["description"], "", f"*Why:* {need['content']['rationale']}", "",
+                design(need), "", *picture(need), *need_map(need, under)]
+        for item in under:
             state = "passed on a PC" if item["verification"]["status"] == "passed" else item["verification"]["status"].replace("_", " ")
-            out += [f"### {item['id']}: {item['title']}", "", item["content"]["description"], "", f"*Why:* {item['content']['rationale']}", ""]
+            out += [f"### {item['id']}: {item['title']}", "", item["content"]["description"], "", f"*Why:* {item['content']['rationale']}", "", *picture(item)]
             for rule in item["acceptance_criteria"]:
                 cases = ", ".join(link["ref"] for link in rule["links"])
                 out.append(f"- {rule['text']}" + (f" ({cases})" if cases else ""))
-            out += ["", f"Priority: {item['priority']}. Checked by: {item['verification_method']}, {state}.", ""]
+            out += ["", design(item), "", f"Priority: {item['priority']}. Checked by: {item['verification_method']}, {state}.", ""]
     return "\n".join(out)
 
 
+def requirements_behind():
+    """For each design page, the requirements that link to it, as a section for its end."""
+    found = {}
+    for item in groma_items():
+        for link in design_links(item):
+            target, _ = design_page(link["ref"])
+            if target:
+                found.setdefault(target, {})[item["id"]] = item["title"]
+    out = {}
+    for page, rows in found.items():
+        where = posixpath.relpath("reference/requirements.md", posixpath.dirname(page))
+        out[page] = "\n\n## Requirements\n\nThis page answers these requirements:\n\n" + "\n".join(
+            f"- [{i}: {title}]({where}#{slug(f'{i}: {title}')})" for i, title in rows.items()) + "\n"
+    return out
+
+
 def on_files(files, config):
+    behind = requirements_behind()
+
     def add(page, text, source=None):
-        made = File.generated(config, page, content=relink(text, source, page) if source else text)
+        made = File.generated(config, page, content=(relink(text, source, page) if source else text) + behind.pop(page, ""))
         if source:
             made.edit_uri = GITHUB.replace("/blob/", "/edit/") + source
         files.append(made)
@@ -211,6 +298,8 @@ def on_files(files, config):
             files.append(File.generated(config, picture, abs_src_path=str(REPO / source)))
     # The settings page is published as it is, beside the wiki.
     files.append(File.generated(config, "settings/index.html", abs_src_path=str(REPO / "web/index.html")))
+    if behind:
+        raise PluginError(f"wiki/hooks.py: no page was made for these design links: {sorted(behind)}")
     return files
 
 

@@ -46,7 +46,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/005-mirror-by-distance.md
+  title: 'ADR-005: Detect the mirror seat by distance'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#close-presence
+  title: 'Firmware: Close presence'
 attachments: []
 risk: none
 safety_related: false
@@ -79,14 +87,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:3b1e15e94f5c45f70dfb5ee20fd93ac8cbb882f7ada80afc5a1a216e01d02be4
+content_hash: sha256:ffe83730aa1ce5ca194c34f6fb1551d89a96f352b3292a5dc8ca59c1b638160e
 created: '2027-01-01T12:35:52Z'
-last_modified: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T14:10:19Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:52Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:32Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:19Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

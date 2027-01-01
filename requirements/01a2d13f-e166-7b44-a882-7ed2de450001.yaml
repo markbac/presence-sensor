@@ -48,7 +48,16 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/020-parts-a-uk-builder-can-buy.md
+  title: 'ADR-020: Parts a UK builder can buy cheaply'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/hardware/parts.md
+  title: Parts to buy
 attachments: []
 risk: none
 safety_related: false
@@ -81,14 +90,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:4beaf76c74842c521653f46f5b63132f7286fad50efb24656429186106fdc136
+content_hash: sha256:aa8953a54bcba6642a2d94088af1da8f0e95f2b2ff6a648c33861d71e309015e
 created: '2027-01-01T12:35:54Z'
-last_modified: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T14:10:13Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:54Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:25Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:13Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

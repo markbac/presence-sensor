@@ -54,7 +54,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/019-free-standing-case.md
+  title: 'ADR-019: A free-standing case that holds its cable'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/03_enclosures.md#rules-for-both
+  title: 'Enclosures: Rules for both'
 attachments: []
 risk: none
 safety_related: false
@@ -87,14 +95,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:1b0c5f34ed92c211b445b11a8bdb3d37c61819eac88637f36fefc02c199b7d2d
+content_hash: sha256:3f51e3de559093daf5ffcd87155f0d97bfed128bf6756909f8c4351ad75df214
 created: '2027-01-01T12:35:54Z'
-last_modified: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T14:10:18Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:54Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:31Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:18Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

@@ -10,7 +10,9 @@ content:
   description: As the builder, I want one board and one firmware for every unit, with optional sensors that I can add 
     later.
   rationale: Units for different rooms should not be different products.
-  extended_description: ''
+  extended_description: "```mermaid title=\"One design, two example units\"\nflowchart TD\n  b[\"One board, one firmware\"\
+    ] --> s[\"Small case<br/>LD2412, SHT41\"]\n  b --> l[\"Large case<br/>LD2412, SHT41, BH1750<br/>and the optional modules\"\
+    ]\n```"
 acceptance_criteria: []
 status: draft
 priority: critical
@@ -34,7 +36,21 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/001-plug-in-modules-on-a-carrier-board.md
+  title: 'ADR-001: Plug-in modules on a carrier board'
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/006-one-board-two-enclosures.md
+  title: 'ADR-006: One board, two enclosures'
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/007-one-firmware-with-a-saved-module-list.md
+  title: 'ADR-007: One firmware with a saved module list'
 attachments: []
 risk: none
 safety_related: false
@@ -67,14 +83,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:0e6dad2e1b7d177415cbac896edacbb0963a49c118c19f4e0ba4eebf51cc1d20
+content_hash: sha256:84ac7c00f01558f5b08949e790c0e1192b8216621c12bc83a68aefd49e54374d
 created: '2027-01-01T12:35:53Z'
-last_modified: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T14:10:20Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:53Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:34Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:20Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

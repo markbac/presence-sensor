@@ -72,7 +72,7 @@ One set for each unit, small or large. Each also needs about 130 g of plain PETG
 
 ### All from The Pi Hut
 
-Everything here was in stock on 1 January 2027, so one delivery is enough to start testing the radar. With an ESP32-C6 board that you already have, it comes to £9.90, and £13.89 with delivery.
+Everything in this table was in stock on 1 January 2027, so one delivery is enough for the whole breadboard test. With an ESP32-C6 board that you already have, it comes to £20.00, and £23.99 with delivery.
 
 | Part | Number | Price |
 |---|---|---|
@@ -80,10 +80,15 @@ Everything here was in stock on 1 January 2027, so one delivery is enough to sta
 | [Breadboard, 400 points](https://thepihut.com/products/raspberry-pi-breadboard-half-size) | 1 | £3.00 |
 | [Jumper wires, male to female, 150 mm, pack of 20](https://thepihut.com/products/premium-female-male-extension-jumper-wires-20-x-6) | 1 | £1.70 |
 | [47 uF, 25 V capacitors, pack of 10](https://thepihut.com/products/47uf-25v-electrolytic-capacitors-pack-of-10). Use two side by side in place of 100 uF | 1 | £1.70 |
+| [XIAO Logger HAT](https://thepihut.com/products/xiao-logger-hat), an SHT40 and a BH1750 on one small board. [Wiring](../wiki/docs/build/breadboard.md#with-the-logger-hat) | 1 | £8.40 |
+| [Jumper wires, male to male, 150 mm, pack of 20](https://thepihut.com/products/premium-male-male-jumper-wires-20-x-6-150mm), for the Logger HAT | 1 | £1.70 |
+| [XIAO ESP32-C5 with pins soldered on](https://thepihut.com/products/seeed-studio-xiao-esp32-c5), only if you have no ESP32-C6 board (ADR-023) | 1 | £7.40 |
 
 - Add the [cable from JST-SH to four pins](https://thepihut.com/products/stemma-qt-qwiic-jst-sh-4-pin-to-premium-male-headers-cable), £1.00, for a sensor. They also sell it with [four sockets](https://thepihut.com/products/stemma-qt-qwiic-jst-sh-4-pin-cable-with-premium-female-sockets-150mm-long) and with [JST-SH at both ends](https://thepihut.com/products/stemma-qt-qwiic-jst-sh-4-pin-cable-100mm-long), £1.00 each.
 - Out of stock that day: the [SHT40](https://thepihut.com/products/adafruit-sensirion-sht40-temperature-humidity-sensor-stemma-qt-qwiic) at £5.60, the [SHT41](https://thepihut.com/products/adafruit-sensirion-sht41-temperature-humidity-sensor-stemma-qt-qwiic) at £5.90, the [BH1750](https://thepihut.com/products/adafruit-bh1750-light-sensor-stemma-qt-qwiic) at £4.20, and the [XIAO ESP32-C6](https://thepihut.com/products/seeed-xiao-esp32c6) from £5.70.
 - Without an SHT40 or SHT41 you can watch the radar with `watch on`, but the unit cannot be paired.
+- The Logger HAT is for the breadboard only. In a finished unit it would sit above the warm processor, outside the vented bay.
+- Check whether the Logger HAT comes with its pins soldered on. The shop does not say.
 
 ## Other light sensors
 
@@ -123,6 +128,6 @@ The factory takes these from its own stock, so you do not buy them. You still bu
 
 - **No UK shop was found with the LD2412.** It comes from China in one to two weeks, so order it first. The LD2420 is sold in the UK and works on the breadboard, but it does not fit the circuit board or the cases.
 - Both radars have look-alikes with other pins. The names must be exactly **LD2412** and **LD2450**.
-- The XIAO must be the **C6**. The C3 and S3 have no Thread radio.
+- The XIAO must be the **C6**, or the C5 with its own build and a loose aerial (ADR-023). The C3 and S3 have no Thread radio.
 - Get the LD2412 as a bare module. Solder pins to it if it comes without.
 - The eBay listings have several sizes. Choose the size named here.

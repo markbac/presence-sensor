@@ -9,7 +9,9 @@ version: 1.0.0
 content:
   description: In Wi-Fi mode, the unit shall refuse every web request that does not carry its password.
   rationale: The page can change settings and shows who is in.
-  extended_description: ''
+  extended_description: "```mermaid title=\"No password, no answer\"\nsequenceDiagram\n  participant A as Anyone on the Wi-Fi\n\
+    \  participant U as Unit\n  A->>U: Request without the right password\n  U-->>A: 401\n  A->>U: Request with it\n  U-->>A:
+    The reply\n```"
 acceptance_criteria:
 - id: AC-1
   text: Only the right password is accepted, and with none set nobody gets in.
@@ -55,7 +57,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/015-two-modes-and-a-web-page.md
+  title: 'ADR-015: Thread mode or Wi-Fi mode, with a web page'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#requests
+  title: 'Interfaces: Requests'
 attachments: []
 risk: none
 safety_related: false
@@ -88,14 +98,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:aa448341c601d12842dc96707b40bf3201c5f8811c15f4bc38b5d6c180831db8
+content_hash: sha256:2775c8a54c9d5adde79105bc29a9457e980c1234858568d09825abfd704bc799
 created: '2027-01-01T12:35:55Z'
-last_modified: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T14:10:20Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:55Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:35Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:20Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

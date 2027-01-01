@@ -10,7 +10,9 @@ content:
   description: In Wi-Fi mode, the unit shall make its own Wi-Fi when no home network is saved, or when the home network 
     has been away for 60 seconds.
   rationale: The page must stay within reach.
-  extended_description: ''
+  extended_description: "```mermaid title=\"Which Wi-Fi?\"\nstateDiagram-v2\n  state \"Home Wi-Fi\" as H\n  state \"The unit's
+    own Wi-Fi\" as O\n  [*] --> H: a home network is saved\n  [*] --> O: none saved\n  H --> O: away for 60 s\n  O --> H:
+    back for 60 s\n```"
 acceptance_criteria:
 - id: AC-1
   text: The choice between home and own Wi-Fi is right.
@@ -56,7 +58,19 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/015-two-modes-and-a-web-page.md
+  title: 'ADR-015: Thread mode or Wi-Fi mode, with a web page'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#two-modes
+  title: 'Firmware: Two modes'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#reach-the-unit
+  title: 'Interfaces: Reach the unit'
 attachments: []
 risk: none
 safety_related: false
@@ -89,14 +103,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:48f1822fd53979d0bf935a1f5dedfcd4b42519006c87f14493503d274a0c09a9
+content_hash: sha256:c7f4e9f937b91d709847d36227effaa8207a55d14955bd8c0c04f1491a034150
 created: '2027-01-01T12:35:53Z'
-last_modified: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T14:10:16Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:53Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:28Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:16Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

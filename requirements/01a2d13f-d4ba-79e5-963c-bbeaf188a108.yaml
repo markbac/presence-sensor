@@ -10,7 +10,8 @@ content:
   description: As the user, I want to know when a room has someone in it, also when they sit or lie still, so that the 
     lights can follow.
   rationale: A light that goes off on someone who is sitting still is the main failure to avoid.
-  extended_description: ''
+  extended_description: "```mermaid title=\"What the room light follows\"\nflowchart LR\n  p[\"Someone in the room<br/>moving,
+    sitting or lying\"] --> u[\"Sensor\"] --> h[\"Home Assistant\"] --> l[\"Room light\"]\n```"
 acceptance_criteria: []
 status: draft
 priority: critical
@@ -34,7 +35,11 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/00_introduction.md#what-the-sensor-does
+  title: 'Introduction: What the sensor does'
 attachments: []
 risk: none
 safety_related: false
@@ -67,14 +72,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:f3415a3e2ebd51f1b668a50e859e64beab2596e8a69713b125b4ca7207d031a6
+content_hash: sha256:d9c074b2b363bd0fce74c468696eec8dd1b8501cb532771f3d5ed953db1864c2
 created: '2027-01-01T12:35:51Z'
-last_modified: '2027-01-01T12:35:51Z'
+last_modified: '2027-01-01T14:10:19Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:51Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:33Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:19Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

@@ -10,7 +10,9 @@ content:
   description: The case shall ventilate the radar bay and the sensor bay separately, each with at least 300 mm2 of open 
     slots.
   rationale: Heat from the radar and processor must not reach the temperature sensor.
-  extended_description: ''
+  extended_description: "```mermaid title=\"Two air paths that do not mix\"\nflowchart BT\n  a[\"Slots low in the back\"]
+    --> u[\"Radar bay\"] --> b[\"Slots along the top\"]\n  c[\"Slots in the bottom\"] --> l[\"Sensor bay\"] --> e[\"Slots
+    in the sides\"]\n  u -. \"double wall\" .- l\n```"
 acceptance_criteria:
 - id: AC-1
   text: The slot area of each bay, measured in the model, is at least 300 mm2.
@@ -50,7 +52,16 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/012-ventilation-and-heat-correction.md
+  title: 'ADR-012: Ventilation and heat correction'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/03_enclosures.md#ventilation
+  title: 'Enclosures: Ventilation'
 attachments: []
 risk: none
 safety_related: false
@@ -83,14 +94,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:b7528e9bb50ed5348bcfabdf67b4a19f5637c37ccaa81046726fcfd5969a2c14
+content_hash: sha256:95e1295cd4c071d876de5e2cdd0a8413912aa4a1db5c06fc1478fab1d0be306c
 created: '2027-01-01T12:35:52Z'
-last_modified: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T14:10:17Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:52Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:30Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:17Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

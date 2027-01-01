@@ -56,7 +56,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/009-settings-over-usb.md
+  title: 'ADR-009: Settings over USB serial'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#settings
+  title: 'Interfaces: Settings'
 attachments: []
 risk: none
 safety_related: false
@@ -89,14 +97,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:a28f3a38135ebf63198bfbaea1c04a4d36ef62c46ad21b75b9333e57cf1d5a5e
+content_hash: sha256:f1218bab47fadd39196f3f585e25c087d81082a66fcf854308cb57280c53292a
 created: '2027-01-01T12:35:55Z'
-last_modified: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T14:10:16Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:55Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:28Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:16Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

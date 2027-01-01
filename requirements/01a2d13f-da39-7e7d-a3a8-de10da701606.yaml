@@ -10,7 +10,9 @@ content:
   description: The unit shall correct temperature for its own heat with the chip temperature, shall recalculate humidity
     for the corrected temperature, and shall never take off more than 6 °C.
   rationale: The heat follows how hot the processor runs.
-  extended_description: ''
+  extended_description: "```mermaid title=\"From sensor to room temperature\"\nflowchart LR\n  s[\"SHT41 temperature\"] -->
+    c[\"Take off heat_factor<br/>x (chip - sensor),<br/>6 °C at most\"]\n  p[\"Chip temperature\"] --> c\n  c --> t[\"Room
+    temperature\"]\n  t --> h[\"Humidity for that<br/>temperature\"]\n```"
 acceptance_criteria:
 - id: AC-1
   text: The correction, the humidity and the limit are right.
@@ -48,7 +50,16 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/012-ventilation-and-heat-correction.md
+  title: 'ADR-012: Ventilation and heat correction'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#heat-correction
+  title: 'Firmware: Heat correction'
 attachments: []
 risk: none
 safety_related: false
@@ -81,9 +92,9 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:74b568111867f849713bcf8ff2e15513d16d1b7c9faa0b0bc8c8d67328a091b9
+content_hash: sha256:e7ba1db737680b67de1407ee9edb05bcf5784896844db1826ca6bed866c891d7
 created: '2027-01-01T12:35:52Z'
-last_modified: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T14:10:15Z'
 deleted: false
 history:
 - version: 1.0.0
@@ -96,5 +107,17 @@ history:
   date: '2027-01-01T12:35:52Z'
   modified_by: groma
   summary: PC test result.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:27Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:15Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

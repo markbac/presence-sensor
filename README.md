@@ -18,7 +18,7 @@ Status: design, with the firmware on the `breadboard` branch. It compiles and it
 |---|---|
 | [Architecture](docs/architecture/00_introduction.md) | C4 model, product and board block diagrams, enclosures, ventilation, firmware behaviour |
 | [Interfaces](docs/api/00_interfaces.md) | Matter endpoints, serial console, web page and API, settings, radar messages, Home Assistant rules |
-| [Decisions](docs/architecture/decisions/) | Twenty-two decision records, with the options considered |
+| [Decisions](docs/architecture/decisions/) | Twenty-three decision records, with the options considered |
 | [Requirements](https://markbac.github.io/presence-sensor/reference/requirements/) | What the sensor must do, and the test for each. Kept as [Groma](https://github.com/markbac/groma) files in `requirements` |
 | [Test cases](docs/testing/test_cases.md) | What to test, how, and what must happen |
 | [Parts to buy](hardware/parts.md) | Every part, with its data sheet, a UK stockist and the price |

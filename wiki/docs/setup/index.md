@@ -32,6 +32,8 @@ You do this once for each unit, with a USB cable. There is no update over the ai
     pio run -e waveshare -t upload
     ```
 
+    For a XIAO ESP32-**C5**, use `pio run -e xiao_c5 -t upload`.
+
 4. Open the [settings page](../settings/index.html) in Chrome or Edge and choose **Connect**. The live readings appear. A Waveshare board shows up on the computer as two ports, and the page offers only the right one.
 
 If the upload cannot find the unit, hold **BOOT** on the board while you plug it in, and try again.

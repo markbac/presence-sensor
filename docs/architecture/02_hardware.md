@@ -85,7 +85,7 @@ There is no copper around the XIAO's antenna on either side. The rest of both si
 
 ![Schematic](images/schematic.svg)
 
-The KiCad project, the factory files and the script that makes them are in [hardware/pcb](https://github.com/markbac/presence-sensor/tree/breadboard/hardware/pcb).
+The KiCad project, the factory files and the script that makes them are in [hardware/pcb](https://github.com/markbac/presence-sensor/tree/main/hardware/pcb).
 
 **Do not order the board yet.** It passes KiCad's electrical and layout checks, but it has not been built. First check the radars against the tables below, and finish the bench steps of the breadboard plan.
 
@@ -139,6 +139,8 @@ A Waveshare ESP32-C6-DEV-KIT-N8 can be used on a breadboard, with the LD2412 on 
 
 Nets are named from the radar's side: `RAD1_RX` is the line the LD2412 listens on. GPIO 3 and 14 are inside the XIAO and select its antenna. The board definition `seeed_xiao_esp32c6` sets both low, which selects the built-in antenna.
 
+A XIAO ESP32-C5 has the same pin names in the same places, with other GPIO numbers: D0 is 1, D2 25, D3 7, D4 23, D5 24, D6 11, D7 12 and D8 8 (ADR-023).
+
 ## Power
 
 ```mermaid title="Power tree"
@@ -155,7 +157,7 @@ The radars use about 210 mA on average with both fitted. The maker asks for a su
 
 ## Parts
 
-The [parts list](https://github.com/markbac/presence-sensor/blob/breadboard/hardware/parts.md) gives the data sheet, a UK stockist and the price of each.
+The [parts list](https://github.com/markbac/presence-sensor/blob/main/hardware/parts.md) gives the data sheet, a UK stockist and the price of each.
 
 | Ref | Part | Small | Large |
 |---|---|---|---|

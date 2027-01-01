@@ -10,7 +10,11 @@ content:
   description: The unit shall ignore targets at the distances between ignore_from_cm and ignore_to_cm, when that band is
     set.
   rationale: A fan can stay in view without holding the lights on.
-  extended_description: ''
+  extended_description: "```dot title=\"A fan from 320 to 380 cm, with 50 cm steps\"\ndigraph band {\n  rankdir=LR; ranksep=0.08;\n\
+    \  node [shape=box, style=\"filled\", fillcolor=\"#eef4fb\", fontname=\"Helvetica\", fontsize=12, margin=\"0.15,0.1\"\
+    ]; edge [style=invis];\n  a [label=\"200 to 250\"]; b [label=\"250 to 300\"]; e [label=\"400 to 450\"];\n  c [label=\"\
+    300 to 350\\nignored\", fillcolor=\"#f7ecd0\"]; d [label=\"350 to 400\\nignored\", fillcolor=\"#f7ecd0\"];\n  a -> b ->
+    c -> d -> e;\n}\n```"
 acceptance_criteria:
 - id: AC-1
   text: The radar set-up turns off every distance step that touches the band.
@@ -48,7 +52,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/004-ld2412-as-the-room-radar.md
+  title: 'ADR-004: HLK-LD2412 as the room radar'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#ld2412-messages
+  title: 'Interfaces: LD2412 messages'
 attachments: []
 risk: none
 safety_related: false
@@ -81,9 +93,9 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:abbb475b0bb809a4ca71e4b26d480d96eccfbf1d35ec7e69a647ed1af4a1af19
+content_hash: sha256:5ad80f7251c97450f584f6b0330c68e9465bd35af5b09f873092672bc155baaf
 created: '2027-01-01T12:35:51Z'
-last_modified: '2027-01-01T12:35:51Z'
+last_modified: '2027-01-01T14:12:08Z'
 deleted: false
 history:
 - version: 1.0.0
@@ -96,5 +108,23 @@ history:
   date: '2027-01-01T12:35:51Z'
   modified_by: groma
   summary: PC test result.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:26Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:14Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:12:08Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

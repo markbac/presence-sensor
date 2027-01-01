@@ -33,7 +33,11 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#when-something-fails
+  title: 'Firmware: When something fails'
 attachments: []
 risk: none
 safety_related: false
@@ -66,14 +70,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:b97610887d509c878f6b9eba9ca40e1b2dfa1b53a96b71755b7efacd7bf0afdf
+content_hash: sha256:bbcb28f68d8a929f9c06d0f1f545144910ef2ef9d9a90feb8081fd6b3b73e016
 created: '2027-01-01T12:35:55Z'
-last_modified: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T14:10:20Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:55Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:35Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:20Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

@@ -10,7 +10,9 @@ content:
   description: The unit shall drop a radar message that is incomplete, damaged, or holds an impossible distance or 
     energy, and shall keep reading the messages after it.
   rationale: A bad message must not switch a light.
-  extended_description: ''
+  extended_description: "```mermaid title=\"Is this message good?\"\nflowchart LR\n  b[\"Bytes\"] --> h{\"Start, length<br/>and
+    end right?\"}\n  h -->|\"No\"| d[\"Drop a byte,<br/>look again\"] --> h\n  h -->|\"Yes\"| p{\"Distance and<br/>energy
+    possible?\"}\n  p -->|\"No\"| d\n  p -->|\"Yes\"| r[\"Use the reading\"]\n```"
 acceptance_criteria:
 - id: AC-1
   text: Split, noisy and damaged LD2412 and LD2450 messages are handled.
@@ -48,7 +50,19 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#ld2412-messages
+  title: 'Interfaces: LD2412 messages'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#ld2450-messages
+  title: 'Interfaces: LD2450 messages'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#when-something-fails
+  title: 'Firmware: When something fails'
 attachments: []
 risk: none
 safety_related: false
@@ -81,9 +95,9 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:2ede88e742c4c674946508978089017fcb3b3bf5fb56a6f1b3c00d44ac87d9d4
+content_hash: sha256:fd5eb20e477900a0d7c90931ebb255fb777c913a419933a534358f871d6375e6
 created: '2027-01-01T12:35:51Z'
-last_modified: '2027-01-01T12:35:51Z'
+last_modified: '2027-01-01T14:10:14Z'
 deleted: false
 history:
 - version: 1.0.0
@@ -96,5 +110,17 @@ history:
   date: '2027-01-01T12:35:51Z'
   modified_by: groma
   summary: PC test result.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:26Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:14Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

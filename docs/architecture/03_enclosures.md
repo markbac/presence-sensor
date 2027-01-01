@@ -17,7 +17,7 @@ Two cases share one board, one mount and one vented bay.
 
 ![Inside the large case: board and radars at the top, light sensor and laser plug below, vented bay at the bottom](images/enclosure-inside.png)
 
-The print files and assembly notes are in [hardware/enclosure](https://github.com/markbac/presence-sensor/tree/breadboard/hardware/enclosure). **Nothing has been printed yet.** The sizes come from the board design and the makers' drawings, and typical sizes for the sensor breakouts.
+The print files and assembly notes are in [hardware/enclosure](https://github.com/markbac/presence-sensor/tree/main/hardware/enclosure). **Nothing has been printed yet.** The sizes come from the board design and the makers' drawings, and typical sizes for the sensor breakouts.
 
 ```mermaid title="Which case?"
 flowchart TD

@@ -33,7 +33,11 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/015-two-modes-and-a-web-page.md
+  title: 'ADR-015: Thread mode or Wi-Fi mode, with a web page'
 attachments: []
 risk: none
 safety_related: false
@@ -66,14 +70,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:0a8d7de1bcf0cb60293fbed1fec861228cdcfb5e5a12265383d489855c0030ba
+content_hash: sha256:51eb69f189154cc25d9b84f2813ff293a6003de425f180c38ea0a942a340c848
 created: '2027-01-01T12:35:55Z'
-last_modified: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T14:10:20Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:55Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:35Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:20Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

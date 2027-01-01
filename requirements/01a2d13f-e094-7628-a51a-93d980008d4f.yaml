@@ -34,7 +34,16 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/018-factory-or-diy-assembly.md
+  title: 'ADR-018: One board for factory or DIY assembly'
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/020-parts-a-uk-builder-can-buy.md
+  title: 'ADR-020: Parts a UK builder can buy cheaply'
 attachments: []
 risk: none
 safety_related: false
@@ -67,14 +76,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:7a3908dd74ec3e40c4a746f2a30910c1381dc6c8976c748952a06731d6e99daf
+content_hash: sha256:fe8c70cc7d13ac18a97f5432d4409359fc76002c9d06465ac2a5e95fee61c2a1
 created: '2027-01-01T12:35:54Z'
-last_modified: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T14:10:20Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:54Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:34Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:20Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

@@ -41,7 +41,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/03_enclosures.md#rules-for-both
+  title: 'Enclosures: Rules for both'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/hardware/pcb/README.md
+  title: Circuit board
 attachments: []
 risk: none
 safety_related: false
@@ -74,14 +82,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:4eb98dcee540ff4d1abea715bd9e44b1df300d41e7cf1475d887351ce4ea5b20
+content_hash: sha256:c33c8c51193290c5a352c40bcc4432f23870d7315967bbbc5996bd18662999d9
 created: '2027-01-01T12:35:54Z'
-last_modified: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T14:10:18Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:54Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:31Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:18Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

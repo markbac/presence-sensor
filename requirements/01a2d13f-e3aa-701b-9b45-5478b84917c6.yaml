@@ -9,7 +9,8 @@ version: 1.0.0
 content:
   description: The unit's settings page shall work over USB from Chrome or Edge, and over Wi-Fi from the unit itself.
   rationale: One page is simpler to learn and to keep.
-  extended_description: ''
+  extended_description: "```mermaid title=\"One page, two routes\"\nflowchart LR\n  p[\"Settings page\"] -->|\"USB, in Chrome
+    or Edge\"| u[\"Unit\"]\n  p -->|\"Wi-Fi, from the unit\"| u\n```"
 acceptance_criteria:
 - id: AC-1
   text: A setting changed over USB is still there after a restart.
@@ -53,7 +54,19 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/009-settings-over-usb.md
+  title: 'ADR-009: Settings over USB serial'
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/015-two-modes-and-a-web-page.md
+  title: 'ADR-015: Thread mode or Wi-Fi mode, with a web page'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#web-page-and-api
+  title: 'Interfaces: Web page and API'
 attachments: []
 risk: none
 safety_related: false
@@ -86,14 +99,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:6ad7eb92070e64113995eabd97feda216515261c02dcf056c2483a8ce00bb380
+content_hash: sha256:9edb6e304c76692409c6f39e5c0e3a8af23a626cde0998610de5e1697dfc4362
 created: '2027-01-01T12:35:54Z'
-last_modified: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T14:10:17Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:54Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:30Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:17Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

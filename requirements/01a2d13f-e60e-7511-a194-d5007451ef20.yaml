@@ -10,7 +10,8 @@ content:
   description: When the LD2412 sends nothing for 10 seconds, the unit shall report the fault ld2412 and shall take room 
     occupancy from the radar's OUT pin.
   rationale: The lights keep working with a broken serial wire.
-  extended_description: ''
+  extended_description: "```mermaid title=\"A radar that goes silent\"\nflowchart LR\n  a[\"No message<br/>for 10 s\"] -->
+    b[\"Fault ld2412\"]\n  a --> c[\"Room follows<br/>the OUT pin\"]\n  a --> d[\"Close is left<br/>to time out\"]\n```"
 acceptance_criteria:
 - id: AC-1
   text: The fault shows within 10 s, and the room still follows OUT.
@@ -48,7 +49,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/04_firmware.md#when-something-fails
+  title: 'Firmware: When something fails'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/02_hardware.md#pins
+  title: 'Hardware: Pins'
 attachments: []
 risk: none
 safety_related: false
@@ -81,14 +90,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:f5d4a0a34d1d299613aa66b5290d54559b7bdca76e04bdf737c1f3280c781f75
+content_hash: sha256:d55e556c7d30fde8f7383969ada573c1bdf45d2d21fc4dd25981105f4f8747b9
 created: '2027-01-01T12:35:55Z'
-last_modified: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T14:10:16Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:55Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:29Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:16Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

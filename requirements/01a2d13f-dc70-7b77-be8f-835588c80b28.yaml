@@ -10,7 +10,9 @@ content:
   description: In Thread mode, the unit shall offer room occupancy, temperature and humidity as Matter endpoints, and 
     light, close occupancy and air quality when they are fitted or turned on.
   rationale: Home Assistant finds them by itself.
-  extended_description: ''
+  extended_description: "```mermaid title=\"The endpoints, in their fixed order\"\nflowchart LR\n  m[\"Matter node\"] -->
+    a[\"Room occupancy\"]\n  m --> b[\"Temperature\"]\n  m --> c[\"Humidity\"]\n  m -.->|\"BH1750\"| d[\"Light\"]\n  m -.->|\"\
+    close_enabled\"| e[\"Close occupancy\"]\n  m -.->|\"SCD41\"| f[\"Air quality\"]\n```"
 acceptance_criteria:
 - id: AC-1
   text: The fitted sensors appear in Home Assistant.
@@ -54,7 +56,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/003-matter-over-thread.md
+  title: 'ADR-003: Matter over Thread'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/api/00_interfaces.md#matter
+  title: 'Interfaces: Matter'
 attachments: []
 risk: none
 safety_related: false
@@ -87,14 +97,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:70fc62b376fbf989f874259a314eb7a12ff3b6d9fd3f9c66b761fedd4e777915
+content_hash: sha256:6dc24e0628063afd0adf71ad3ea108763e82762c78f97be6f86b1b91779f5121
 created: '2027-01-01T12:35:53Z'
-last_modified: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T14:10:17Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:53Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:29Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:17Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

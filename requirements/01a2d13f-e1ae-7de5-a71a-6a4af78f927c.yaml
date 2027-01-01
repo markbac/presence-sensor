@@ -42,7 +42,12 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: 
+    https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/014-ideas-not-files-from-featurenab.md
+  title: 'ADR-014: Ideas, not files, from FeatureNAB'
 attachments: []
 risk: none
 safety_related: false
@@ -75,14 +80,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:da40468763d152011238eda82fa38f4f6be48e4005cf3e1533379625e5c226a7
+content_hash: sha256:3d48bdd178a2adf303ab9f32b75851b2884e664284bc0b4f54252ebf23ea99f7
 created: '2027-01-01T12:35:54Z'
-last_modified: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T14:10:14Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:54Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:26Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:14Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:

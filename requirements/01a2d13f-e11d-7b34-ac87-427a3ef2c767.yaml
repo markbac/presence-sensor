@@ -52,7 +52,15 @@ nfr: {}
 constraints: []
 assumptions: []
 relationships: []
-links: []
+links:
+- system: adr
+  type: decision
+  ref: https://github.com/markbac/presence-sensor/blob/main/docs/architecture/decisions/018-factory-or-diy-assembly.md
+  title: 'ADR-018: One board for factory or DIY assembly'
+- system: github
+  type: references
+  ref: https://github.com/markbac/presence-sensor/blob/main/hardware/pcb/README.md
+  title: Circuit board
 attachments: []
 risk: none
 safety_related: false
@@ -85,14 +93,26 @@ review:
 implementation:
   status: not_started
   branch:
-content_hash: sha256:cad14442f326af3fb37d86169c7791f1f548bb036180fcf7c206c9d986ff9951
+content_hash: sha256:e0410aa398ef84623aec77fcd308ad1cccbe9e0abc4c5fcb0eecfb80159833c6
 created: '2027-01-01T12:35:54Z'
-last_modified: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T14:10:13Z'
 deleted: false
 history:
 - version: 1.0.0
   date: '2027-01-01T12:35:54Z'
   modified_by: groma
   summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:07:25Z'
+  modified_by: groma
+  summary: Updated via API
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T14:10:13Z'
+  modified_by: groma
+  summary: Updated via API
   commit_sha:
   change_ref:
