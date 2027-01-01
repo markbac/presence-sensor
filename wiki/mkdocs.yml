@@ -75,6 +75,7 @@ nav:
       - Home Assistant rules: reference/rules.md
       - LD2412 messages: reference/ld2412.md
       - LD2450 messages: reference/ld2450.md
+      - Test cases: reference/test-cases.md
       - Glossary: reference/glossary.md
   - Design:
       - Overview: design/index.md
@@ -103,3 +104,4 @@ nav:
           - "017 The board is made by a script": design/decisions/017-the-board-is-made-by-a-script.md
           - "018 One board for factory or DIY assembly": design/decisions/018-factory-or-diy-assembly.md
           - "019 A free-standing case that holds its cable": design/decisions/019-free-standing-case.md
+          - "020 Parts a UK builder can buy cheaply": design/decisions/020-parts-a-uk-builder-can-buy.md

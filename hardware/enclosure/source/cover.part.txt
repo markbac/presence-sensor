@@ -13,10 +13,10 @@ part "Small case cover" {
   param board_h = 42 mm in 38..50 mm "Circuit board height"
   param board_t = 1.6 mm in 0.8..2 mm "Circuit board thickness"
   // why: the radar makers ask for about 6.2 mm of air, and a cover no thicker than an eighth of a wavelength
-  param clear = 14.7 mm in 12..18 mm "Board to the radar window"
+  param clear = 18.2 mm in 14..22 mm "Board to the radar window"
   param window_t = 0.8 mm in 0.6..1 mm "Radar window thickness"
   param front = 2.4 mm in 2..4 mm "Front thickness around it"
-  param behind = 16.9 mm in 14..22 mm "Room behind the board"
+  param behind = 20.4 mm in 16..26 mm "Room behind the board"
   param wall = 2 mm in 1.6..3 mm "Other walls"
   param bay = 16 mm in 14..24 mm "Height of the sensor bay"
   param gap_l = 2 mm in 1..3 mm "Board to wall, USB side"

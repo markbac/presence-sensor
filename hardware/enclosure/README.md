@@ -60,6 +60,7 @@ The cable must leave the plug along its wide side, so that it points down when p
 
 ## Check on real parts
 
+- The sockets were taken as 8.5 mm high, with 2.5 mm of plastic on the pins of each module. Measure yours before you print.
 - The breakouts were taken as 25.4 x 17.8 mm, with holes 20.3 x 12.7 mm apart.
 - The plug was taken as 20.5 x 7.5 x 9.5 mm. Measure yours before you print the body.
 - Pull the cable and press the button, and check that the unit stays up.

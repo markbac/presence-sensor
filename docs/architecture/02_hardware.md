@@ -155,16 +155,16 @@ The radars use about 210 mA on average with both fitted. The maker asks for a su
 
 | Ref | Part | Small | Large |
 |---|---|---|---|
-| U1 | Seeed XIAO ESP32-C6 and two 7-pin sockets, 2.54 mm, 5 mm high | 1 | 1 |
-| J1 | HLK-LD2412 and a 3-pin and a 4-pin socket, 2.54 mm, 5 mm high | 1 | 1 |
+| U1 | Seeed XIAO ESP32-C6 and two rows of 7 sockets, 2.54 mm, 8.5 mm high | 1 | 1 |
+| J1 | HLK-LD2412 and a 3-pin and a 4-pin socket, 2.54 mm, 8.5 mm high | 1 | 1 |
 | J2 | 2 x 4 pin, 2 mm socket; HLK-LD2450 with its header, optional | - | optional |
 | J3 to J5 | JST-SH 4-pin sockets, fitted by the factory | 1 or more | 3 |
 | J6 | 4-pin right-angle header, 2.54 mm, in a DIY build instead of J3 to J5 | 1 | 1 |
-| - | SHT41 breakout with JST-SH socket and cable | 1 | 1 |
+| - | SHT41 or SHT40 breakout with JST-SH socket and cable | 1 | 1 |
 | - | SCD41 breakout with JST-SH socket and cable | - | optional |
 | - | BH1750 breakout with JST-SH socket and cable | - | 1 |
 | C1, C3 | 100 uF, 10 V or more | 1 | 2 |
 | C2, C4 | 100 nF, optional | 1 | 2 |
 | C5 | 22 uF, optional | 1 | 1 |
-| SW1 | Side-pressed push button, C&K PTS645VL31-2 LFS | 1 | 1 |
+| SW1 | Side-pressed push button, APEM PHAP5-30RA2F2T2N2 | 1 | 1 |
 | - | USB plug, 5 V 1 A, and a USB-C cable | 1 | 1 |

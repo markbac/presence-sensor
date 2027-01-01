@@ -46,6 +46,14 @@ documents:
       html: {toc: true}
       pdf: {toc: true}
 
+  tests:
+    sources:
+      - docs/testing/test_cases.md
+    outputs:
+      docx: {toc: true}
+      html: {toc: true}
+      pdf: {toc: true}
+
 collections:
   decisions: [docs/architecture/decisions/*.md]
 

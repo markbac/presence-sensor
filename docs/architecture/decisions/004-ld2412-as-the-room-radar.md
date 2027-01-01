@@ -32,4 +32,5 @@ It is the only one found that runs from the 5V pin and documents both still peop
 ## Consequences
 
 - Holding a still person must be proven on the breadboard before a board is ordered.
+- No UK shop was found with the LD2412 in stock. The nearest radar that UK sellers stock is the LD2410C. It has a shorter range and would need changes to the firmware, the board and the case.
 - The LD2410C, C4001 and LD6004 would need a different socket.

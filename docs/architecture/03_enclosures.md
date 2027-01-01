@@ -4,8 +4,8 @@ Two cases share one board, one mount and one vented bay.
 
 | | Small | Large |
 |---|---|---|
-| Outside size | 71 x 74 x 36 mm | 71 x 89 x 36 mm |
-| On its foot | 91 x 84 mm, 100 mm high | 91 x 84 mm, 115 mm high |
+| Outside size | 71 x 74 x 43 mm | 71 x 89 x 43 mm |
+| On its foot | 91 x 91 mm, 100 mm high | 91 x 91 mm, 115 mm high |
 | Fits | Board, LD2412, SHT41 | Everything |
 | Light window | No | Yes, clear plastic |
 | Laser hole | No | 8 mm, plugged when unused |
@@ -24,6 +24,8 @@ flowchart TD
   a{"Light, laser, LD2450<br/>or CO2 module?"} -->|No| s["Small case"]
   a -->|Yes| l["Large case"]
 ```
+
+The depth allows for ordinary 8.5 mm sockets on both sides of the board (ADR-020).
 
 ## Ventilation
 
@@ -45,7 +47,7 @@ flowchart BT
 
 ## Rules for both
 
-- The front over the radar is a flat window, 0.8 mm thick and printed solid. It is 6.2 mm from the LD2412. The front around it is 2.4 mm thick. Use no metal, metallic paint or carbon-filled filament.
+- The front over the radar is a flat window, 0.8 mm thick and printed solid. It is 6.2 mm from the LD2412, and 10.7 mm from an LD2450. The front around it is 2.4 mm thick. Use no metal, metallic paint or carbon-filled filament.
 - The vented bay is at the bottom, because heat rises. A wall with one cable slot separates it from the board.
 - The USB-C cable leaves at the side of the upper bay. The opening is 9 x 23 mm, for a right-angle plug with its cable pointing down.
 - The mode button has a printed cap, at least 10 mm across, set level with the side of the case. A finger can press it, and a knock does not. It is on the opposite side to the USB cable.
@@ -60,17 +62,17 @@ flowchart BT
 
 The cable runs down the side and through a clamp in the foot, about 8 mm above the table. A tug pulls on the foot, not on the USB plug.
 
-These figures are calculated for the lightest build, about 310 g with 28 washers in the foot, on rubber feet on wood. Nothing has been measured.
+These figures are calculated for the lightest build, about 320 g with 28 washers in the foot, on rubber feet on wood. Nothing has been measured.
 
 | Force | Small | Large |
 |---|---|---|
-| Cable pulled level: slides at | 1.5 to 2.4 N | 1.6 to 2.5 N |
-| Cable pulled level: would tip at | 15 N | 15 N |
+| Cable pulled level: slides at | 1.5 to 2.5 N | 1.6 to 2.6 N |
+| Cable pulled level: would tip at | 17 N | 17 N |
 | Cable pulled up and back at 45 degrees: slides at | 1.4 to 1.9 N | 1.5 to 2.0 N |
 | Cable pulled up and back at 45 degrees: would tip at | 2.3 N | 2.4 N |
-| Push at the button: tips at | 2.1 N | 1.8 N |
+| Push at the button: tips at | 2.2 N | 1.9 N |
 
-So a pull on the cable slides the unit before it tips. The mode button takes about 2 to 3 N, which can tip it. Hold the other side of the case while you press.
+So a pull on the cable slides the unit before it tips. The mode button takes 1.1 to 2.1 N, so a stiff one could still tip the large case. Hold the other side of the case while you press.
 
 ## Where to put it
 

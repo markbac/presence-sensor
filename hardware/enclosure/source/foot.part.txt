@@ -10,35 +10,35 @@ part "Weighted foot" {
   // why: room air has to reach the vents in the bottom of the case
   param air = 11 mm in 10..20 mm "Air gap under the case"
   let w = case_w + 2 * side
-  sketch base_plan on xy { base = rect(w, 84 mm, center: [0, 18 mm], corner: 7 mm) }
+  sketch base_plan on xy { base = rect(w, 91 mm, center: [0, 21.5 mm], corner: 7 mm) }
   base = extrude(base_plan, base_h)
   base_edge = chamfer(edges(base.top, base.sides), 1.5 mm)
-  sketch post_plan on xy(base_h - 1 mm) { posts = repeat(circle(d: 8.8 mm), at: [[-27.8 mm, 11 mm], [27.8 mm, 11 mm], [-27.8 mm, 29 mm], [27.8 mm, 29 mm]]) }
+  sketch post_plan on xy(base_h - 1 mm) { posts = repeat(circle(d: 8.8 mm), at: [[-27.8 mm, 11 mm], [27.8 mm, 11 mm], [-27.8 mm, 36 mm], [27.8 mm, 36 mm]]) }
   posts = extrude(post_plan, air + 1 mm)
   // M2.5 x 16 screws go up through the posts into the case
   let seat_z = base_h + air - 8 mm
-  bores = hole(base.bottom, at: [[-27.8 mm, 11 mm, 0], [27.8 mm, 11 mm, 0], [-27.8 mm, 29 mm, 0], [27.8 mm, 29 mm, 0]], d: 5.4 mm, depth: seat_z)
-  screw_holes = hole(bores.floor, at: [[-27.8 mm, 11 mm, seat_z], [27.8 mm, 11 mm, seat_z], [-27.8 mm, 29 mm, seat_z], [27.8 mm, 29 mm, seat_z]], d: 2.9 mm, countersink_d: 5.3 mm)
+  bores = hole(base.bottom, at: [[-27.8 mm, 11 mm, 0], [27.8 mm, 11 mm, 0], [-27.8 mm, 36 mm, 0], [27.8 mm, 36 mm, 0]], d: 5.4 mm, depth: seat_z)
+  screw_holes = hole(bores.floor, at: [[-27.8 mm, 11 mm, seat_z], [27.8 mm, 11 mm, seat_z], [-27.8 mm, 36 mm, seat_z], [27.8 mm, 36 mm, seat_z]], d: 2.9 mm, countersink_d: 5.3 mm)
 
   // Seven wells, each for four M12 washers. The lid is glued flat underneath, 1 mm clear of the table
-  wells = hole(base.bottom, at: [[-25.4 mm, -5 mm, 0], [0 mm, -5 mm, 0], [25.4 mm, -5 mm, 0], [-12.8 mm, 19 mm, 0], [12.8 mm, 19 mm, 0], [-6.8 mm, 45 mm, 0], [18.5 mm, 44 mm, 0]], d: 24.6 mm, depth: 10.3 mm)
+  wells = hole(base.bottom, at: [[-25.4 mm, -5 mm, 0], [0 mm, -5 mm, 0], [25.4 mm, -5 mm, 0], [-12.8 mm, 22.5 mm, 0], [12.8 mm, 22.5 mm, 0], [-6.8 mm, 52 mm, 0], [18.5 mm, 51 mm, 0]], d: 24.6 mm, depth: 10.3 mm)
   // Shallow rounds for 10 mm rubber feet
-  pads = hole(base.bottom, at: [[-39 mm, -18 mm, 0], [39 mm, -18 mm, 0], [-39 mm, 54 mm, 0], [39 mm, 54 mm, 0]], d: 10.2 mm, depth: 0.8 mm)
+  pads = hole(base.bottom, at: [[-39 mm, -18 mm, 0], [39 mm, -18 mm, 0], [-39 mm, 61 mm, 0], [39 mm, 61 mm, 0]], d: 10.2 mm, depth: 0.8 mm)
 
   // The cable comes down beside the case, turns into this channel and leaves at the back
   param cable_z = 4 mm in 3..6 mm "Channel floor above the bottom"
   sketch channel_plan on xy(base_h + 1 mm) {
-    down = slot(from: [-40.4 mm, 27.6 mm], to: [-40.4 mm, 38 mm], width: 5.6 mm)
-    across = slot(from: [-40.4 mm, 38 mm], to: [-33 mm, 50 mm], width: 5.6 mm)
-    out = slot(from: [-33 mm, 50 mm], to: [-33 mm, 70 mm], width: 5.6 mm)
+    down = slot(from: [-40.4 mm, 34.6 mm], to: [-40.4 mm, 45 mm], width: 5.6 mm)
+    across = slot(from: [-40.4 mm, 45 mm], to: [-33 mm, 57 mm], width: 5.6 mm)
+    out = slot(from: [-33 mm, 57 mm], to: [-33 mm, 77 mm], width: 5.6 mm)
     channel = down + across + out
   }
   channel = cut(channel_plan, depth: base_h + 1 mm - cable_z)
   // why: 2.1 mm lets an M2.5 screw cut its own thread
-  clamp_pilots = hole(base.top, at: [[-40.2 mm, 52 mm, base_h], [-25.8 mm, 52 mm, base_h]], d: 2.1 mm, depth: 8.5 mm)
+  clamp_pilots = hole(base.top, at: [[-40.2 mm, 59 mm, base_h], [-25.8 mm, 59 mm, base_h]], d: 2.1 mm, depth: 8.5 mm)
 
   frame case_seat = place(origin: [0, 0, base_h + air], z: [0, 0, 1], x: [1, 0, 0])
-  frame clamp_seat = place(origin: [-33 mm, 52 mm, base_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_seat = place(origin: [-33 mm, 59 mm, base_h], z: [0, 0, 1], x: [1, 0, 0])
   frame lid_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame well_set = place(origin: [0, 0, 10.3 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame ground = place(origin: [0, 0, -2.2 mm], z: [0, 0, 1], x: [1, 0, 0])
@@ -46,7 +46,7 @@ part "Weighted foot" {
   frame base_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_0 = place(origin: [-27.8 mm, 11 mm, seat_z], z: [0, 0, -1], x: [1, 0, 0])
   frame screw_1 = place(origin: [27.8 mm, 11 mm, seat_z], z: [0, 0, -1], x: [1, 0, 0])
-  frame screw_2 = place(origin: [-27.8 mm, 29 mm, seat_z], z: [0, 0, -1], x: [1, 0, 0])
-  frame screw_3 = place(origin: [27.8 mm, 29 mm, seat_z], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [-27.8 mm, 36 mm, seat_z], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_3 = place(origin: [27.8 mm, 36 mm, seat_z], z: [0, 0, -1], x: [1, 0, 0])
   frame print_bed = place(base.bottom, at: [0, 0])
 }

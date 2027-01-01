@@ -30,4 +30,4 @@ It moves the pull from about 60 mm above the table to about 8 mm. By calculation
 
 - A right-angle USB-C plug is needed.
 - The unit is aimed by turning it. Wall mounting is dropped.
-- Pressing the mode button can tip the unit, so it needs a second hand. The button is used rarely.
+- Pressing the mode button can tip the unit, so it needs a second hand. The button is used rarely. ADR-020 later chose a lighter button.

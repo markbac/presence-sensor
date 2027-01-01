@@ -22,6 +22,7 @@ PAGES = {
     "docs/architecture/04_firmware.md": "design/firmware.md",
     "docs/architecture/05_decisions.md": "design/decisions/index.md",
     "docs/api/00_interfaces.md": "reference/index.md",
+    "docs/testing/test_cases.md": "reference/test-cases.md",
     "docs/glossary.yml": "reference/glossary.md",
     "hardware/pcb/README.md": "build/board.md",
     "hardware/enclosure/README.md": "build/case.md",

@@ -28,7 +28,7 @@ Pin names are taken from the same list as the wiring. The logo sits on the bare 
 
 1. Lay the real LD2412 and LD2450 on a print of the board at 100 % size, and check that every pin meets its hole.
 2. Check the 5V and GND markings on both radars against the board.
-3. Check that the sockets are 5 mm high. The case depends on it.
+3. Check that the sockets are 8.5 mm high, the ordinary kind. The case depends on it. A row of seven can be a 3-way and a 4-way side by side.
 4. Choose who fits the small parts, as below. Use 1.6 mm thickness and 1 oz copper either way.
 
 ## Two ways to build it

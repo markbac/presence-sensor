@@ -50,6 +50,8 @@ Put the capacitor close to the radar.
 4. Measure the current from the USB plug. It should stay below 700 mA.
 5. Cover the radar with a flat piece of the plastic you will print with, 0.8 mm thick. The readings should not change.
 
+The [test cases](../reference/test-cases.md#bn-on-the-bench) list every bench check.
+
 ## Decide whether to go on
 
 Stand the unit where it will live, then try these. **All of them must pass before you order a board.**

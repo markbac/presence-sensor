@@ -6,8 +6,8 @@ Every unit uses the same board and the same firmware. You choose the case, the m
 
 ```mermaid title="Small or large"
 flowchart TD
-  a{"Should the unit measure<br/>light, CO2 or position?"} -->|"No"| s["Small case<br/>71 x 74 x 36 mm"]
-  a -->|"Yes, any of them"| l["Large case<br/>71 x 89 x 36 mm"]
+  a{"Should the unit measure<br/>light, CO2 or position?"} -->|"No"| s["Small case<br/>71 x 74 x 43 mm"]
+  a -->|"Yes, any of them"| l["Large case<br/>71 x 89 x 43 mm"]
 ```
 
 | | Small | Large |

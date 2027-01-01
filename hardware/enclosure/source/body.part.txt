@@ -12,10 +12,10 @@ part "Case body" {
   param board_h = 42 mm in 38..50 mm "Circuit board height"
   param board_t = 1.6 mm in 0.8..2 mm "Circuit board thickness"
   // why: the radar makers ask for about 6.2 mm of air, and a cover no thicker than an eighth of a wavelength
-  param clear = 14.7 mm in 12..18 mm "Board to the radar window"
+  param clear = 18.2 mm in 14..22 mm "Board to the radar window"
   param window_t = 0.8 mm in 0.6..1 mm "Radar window thickness"
   param front = 2.4 mm in 2..4 mm "Front thickness around it"
-  param behind = 16.9 mm in 14..22 mm "Room behind the board"
+  param behind = 20.4 mm in 16..26 mm "Room behind the board"
   param wall = 2 mm in 1.6..3 mm "Other walls"
   param bay = 16 mm in 14..24 mm "Height of the sensor bay"
   param gap_l = 2 mm in 1..3 mm "Board to wall, USB side"
@@ -37,7 +37,7 @@ part "Case body" {
   param press_d = 3.5 mm in 2..6 mm "Button, behind the board"
   param cap_d = 11 mm in 10..13 mm "Button cap diameter"
   param usb_y = 25.9 mm in 20..30 mm "USB, down from the board's top"
-  param usb_d = 10.5 mm in 7..13 mm "USB, behind the board"
+  param usb_d = 14 mm in 10..17 mm "USB, behind the board"
   // rough: typical STEMMA QT or Qwiic breakout, 25.4 x 17.8 x 1.6 mm. Other makers differ
   param sensor_l = 25.4 mm in 15..26 mm "Sensor breakout length"
   param sensor_w = 17.8 mm in 12..20 mm "Sensor breakout width"
@@ -114,7 +114,7 @@ part "Case body" {
     foot_rails = strips & rect(wide - 1.4 mm, high - 1.4 mm, center: [0, high / 2], corner: 6.3 mm)
   }
   foot_rail = extrude(foot_rail_plan, deep - 1 mm - front - 3.6 mm)
-  foot_pilots = hole(shell_block.bottom, at: [[-27.8 mm, 11 mm, 0], [27.8 mm, 11 mm, 0], [-27.8 mm, 29 mm, 0], [27.8 mm, 29 mm, 0]], d: 2.1 mm, depth: 8.7 mm)
+  foot_pilots = hole(shell_block.bottom, at: [[-27.8 mm, 11 mm, 0], [27.8 mm, 11 mm, 0], [-27.8 mm, 36 mm, 0], [27.8 mm, 36 mm, 0]], d: 2.1 mm, depth: 8.7 mm)
 
   // A cradle for the button cap's long stem. The open window lets the light past
   let press_z = bz - press_y
