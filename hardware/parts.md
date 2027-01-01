@@ -70,6 +70,33 @@ One set for each unit, small or large. Each also needs about 130 g of plain PETG
 | Jumper wires, male to female, pack of 40 | 1 | [Switch Electronics](https://www.switchelectronics.co.uk/products/40pcs-dupont-male-to-female-10cm-jumper-wire-connectors) | £1.53 |
 | Cable, JST-SH to four pins, 150 mm | 1 | [SB Components](https://shop.sb-components.co.uk/products/stemma-qt-qwiic-jst-sh-4-pin-to-premium-male-headers-cable-150mm) | £1.14 |
 
+### All from The Pi Hut
+
+Everything here was in stock on 1 January 2027, so one delivery is enough to start testing the radar. With an ESP32-C6 board that you already have, it comes to £9.90, and £13.89 with delivery.
+
+| Part | Number | Price |
+|---|---|---|
+| [HLK-LD2420 radar](https://thepihut.com/products/ld2420-24ghz-human-presence-sensor) | 1 | £3.50 |
+| [Breadboard, 400 points](https://thepihut.com/products/raspberry-pi-breadboard-half-size) | 1 | £3.00 |
+| [Jumper wires, male to female, 150 mm, pack of 20](https://thepihut.com/products/premium-female-male-extension-jumper-wires-20-x-6) | 1 | £1.70 |
+| [47 uF, 25 V capacitors, pack of 10](https://thepihut.com/products/47uf-25v-electrolytic-capacitors-pack-of-10). Use two side by side in place of 100 uF | 1 | £1.70 |
+
+- Add the [cable from JST-SH to four pins](https://thepihut.com/products/stemma-qt-qwiic-jst-sh-4-pin-to-premium-male-headers-cable), £1.00, for a sensor. They also sell it with [four sockets](https://thepihut.com/products/stemma-qt-qwiic-jst-sh-4-pin-cable-with-premium-female-sockets-150mm-long) and with [JST-SH at both ends](https://thepihut.com/products/stemma-qt-qwiic-jst-sh-4-pin-cable-100mm-long), £1.00 each.
+- Out of stock that day: the [SHT40](https://thepihut.com/products/adafruit-sensirion-sht40-temperature-humidity-sensor-stemma-qt-qwiic) at £5.60, the [SHT41](https://thepihut.com/products/adafruit-sensirion-sht41-temperature-humidity-sensor-stemma-qt-qwiic) at £5.90, the [BH1750](https://thepihut.com/products/adafruit-bh1750-light-sensor-stemma-qt-qwiic) at £4.20, and the [XIAO ESP32-C6](https://thepihut.com/products/seeed-xiao-esp32c6) from £5.70.
+- Without an SHT40 or SHT41 you can watch the radar with `watch on`, but the unit cannot be paired.
+
+## Other light sensors
+
+The firmware reads only the **BH1750**, at address 0x23. The Adafruit type is the one that the large case is designed for.
+
+| Sensor | Where | Price | Works now | Fits the case |
+|---|---|---|---|---|
+| Adafruit BH1750 | [Pimoroni](https://shop.pimoroni.com/products/adafruit-bh1750-light-sensor-stemma-qt-qwiic) | £3.75 | Yes | Yes |
+| M5Stack DLight Unit, a boxed BH1750 | [The Pi Hut](https://thepihut.com/products/m5stack-dlight-unit-ambient-light-sensor-bh1750fvi-tr) | £5.50 | Should, on a breadboard. It needs a [Qwiic to Grove cable](https://thepihut.com/products/qwiic-cable-grove-adapter-100mm), £1.90, and is described for 5 V | No |
+| GY-302, a bare BH1750 board | [Amazon UK](https://www.amazon.co.uk/SHILLEHTEK-Pre-Soldered-Intensity-Raspberry-Microcontrollers/dp/B0CN55S7Z9), with pins fitted | About £8.99, seen in search results only | Should, on a breadboard, from 3V3 | No |
+| Adafruit LTR-303 or LTR-329 | [The Pi Hut](https://thepihut.com/products/adafruit-ltr-303-light-sensor-stemma-qt-qwiic) | £4.40 | **No.** It has the VL53L1X's address, 0x29, and would be taken for one | Same board size |
+| Adafruit VEML7700 | [The Pi Hut](https://thepihut.com/products/adafruit-veml7700-lux-sensor-i2c-light-sensor-ada4162) | £4.70 | **No.** It needs new firmware | No, the board is smaller |
+
 ## What delivery costs
 
 | Shop | Delivery in the UK |
