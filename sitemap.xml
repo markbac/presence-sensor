@@ -13,10 +13,6 @@
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
-         <loc>https://markbac.github.io/presence-sensor/build/parts/</loc>
-         <lastmod>2027-01-01</lastmod>
-    </url>
-    <url>
          <loc>https://markbac.github.io/presence-sensor/setup/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
@@ -94,6 +90,10 @@
     </url>
     <url>
          <loc>https://markbac.github.io/presence-sensor/reference/test-cases/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://markbac.github.io/presence-sensor/build/parts/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
@@ -190,6 +190,10 @@
     </url>
     <url>
          <loc>https://markbac.github.io/presence-sensor/reference/glossary/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://markbac.github.io/presence-sensor/reference/requirements/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>

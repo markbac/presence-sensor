@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-app-type="docs" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Requirements - Presence sensor</title>
+  <meta name="description" content="Build a mmWave presence sensor with temperature and humidity, for Matter or Wi-Fi.">
+  <link rel="canonical" href="https://markbac.github.io/presence-sensor/reference/requirements/">
+  <meta name="nt-app-version" content="0.1.0">
+  <meta name="nt-app-date" content="2027-01-01">
+  <meta name="nt-app-info" content="https://github.com/markbac/presence-sensor">
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../nt/nt.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <script src="../../nt/nt.js"></script>
+  <script src="../../js/docs.js" defer></script>
+</head>
+<body class="nt-shell-page nt-docs" data-nt-nav="side">
+  <a class="nt-docs-skip" href="#content">Skip to the text</a>
+  <header class="nt-top">
+    <div class="nt-header">
+      <a class="nt-brand" href="../..">
+        <span class="nt-app-logo" aria-hidden="true"><img src="../../assets/logo.svg" alt=""></span>
+        <span class="nt-brand-app">Presence sensor</span>
+      </a>
+      <div class="nt-spacer"></div>
+      <div class="nt-actions">
+        <button type="button" class="nt-docs-find" data-nt-find aria-label="Search" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nt-hide-sm">Search</span><kbd class="nt-hide-sm">/</kbd></button>
+        <a class="nt-btn nt-btn-ghost nt-hide-sm" href="https://github.com/markbac/presence-sensor">GitHub</a>
+        <button type="button" class="nt-icon-btn" data-nt-appearance aria-label="Appearance" title="Appearance">◐</button>
+        <button type="button" class="nt-icon-btn nt-suite-mark" data-nt-about aria-label="About" title="About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 25V7l5.1 5.6M23.5 7v18l-5.1-5.6"/><circle cx="16" cy="16" r="3.4"/><ellipse cx="16" cy="16" rx="13.4" ry="5" transform="rotate(-24 16 16)" stroke="var(--nt-accent)" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+    <nav class="nt-nav" aria-label="Pages">
+<a href="../..">Home</a>
+<div class="nt-kicker">Build</div><a href="../../build/">Choose a build</a><a href="../../build/parts/">Parts to buy</a><a href="../../build/breadboard/">Try it on a breadboard</a><a href="../../build/board/">Circuit board</a><a href="../../build/case/">Case</a>
+<div class="nt-kicker">Set up</div><a href="../../setup/">Load the firmware</a><a href="../../setup/matter/">Thread and Matter</a><a href="../../setup/wifi/">Wi-Fi</a><a href="../../setup/tune/">Tune it</a>
+<div class="nt-kicker">Use</div><a href="../../use/">Where to put it</a><a href="../../use/button/">The button</a><a href="../../use/lights/">Light rules</a><a href="../../use/problems/">Fix a problem</a>
+<div class="nt-kicker">Reference</div><a href="../">Interfaces</a><a href="../matter/">Matter</a><a href="../commands/">Commands and settings</a><a href="../web-api/">Web page and API</a><a href="../rules/">Home Assistant rules</a><a href="./" aria-current="page">Requirements</a><a href="../ld2412/">LD2412 messages</a><a href="../ld2450/">LD2450 messages</a><a href="../test-cases/">Test cases</a><a href="../glossary/">Glossary</a>
+<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a><a href="../../design/decisions/020-parts-a-uk-builder-can-buy/">020 Parts a UK builder can buy cheaply</a></details>
+
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="nt-docs-columns nt-docs-with-toc">
+      <article class="nt-docs-text">
+        <div class="nt-kicker">Reference</div>
+        <details class="nt-docs-toc-small"><summary>On this page</summary><ul>
+  <li><a href="#sn-001-lights-follow-the-people-in-the-room">SN-001: Lights follow the people in the room</a><ul>
+  <li><a href="#fr-001-room-turns-on-at-the-first-target">FR-001: Room turns on at the first target</a></li>
+  <li><a href="#fr-002-room-holds-before-it-turns-off">FR-002: Room holds before it turns off</a></li>
+  <li><a href="#fr-003-ignored-distance-band">FR-003: Ignored distance band</a></li>
+  <li><a href="#fr-004-reads-radar-messages-safely">FR-004: Reads radar messages safely</a></li>
+  <li><a href="#pr-001-holds-someone-sitting-still">PR-001: Holds someone sitting still</a></li>
+  <li><a href="#pr-002-holds-someone-lying-still">PR-002: Holds someone lying still</a></li>
+  <li><a href="#pr-003-ignores-an-empty-room-with-a-fan">PR-003: Ignores an empty room with a fan</a></li>
+  <li><a href="#pr-004-distance-accuracy">PR-004: Distance accuracy</a></li>
+</ul></li>
+  <li><a href="#sn-002-mirror-light-when-someone-sits-down">SN-002: Mirror light when someone sits down</a><ul>
+  <li><a href="#fr-005-close-turns-on-after-a-delay">FR-005: Close turns on after a delay</a></li>
+  <li><a href="#fr-006-close-turns-off-after-a-delay">FR-006: Close turns off after a delay</a></li>
+  <li><a href="#fr-007-learns-the-seat-distance">FR-007: Learns the seat distance</a></li>
+  <li><a href="#fr-008-close-occupancy-is-a-saved-choice">FR-008: Close occupancy is a saved choice</a></li>
+  <li><a href="#pr-005-detects-sitting-down">PR-005: Detects sitting down</a></li>
+  <li><a href="#pr-006-ignores-walking-past">PR-006: Ignores walking past</a></li>
+  <li><a href="#pr-007-works-with-a-second-person-in-bed">PR-007: Works with a second person in bed</a></li>
+</ul></li>
+  <li><a href="#sn-003-know-the-air-and-light-in-the-room">SN-003: Know the air and light in the room</a><ul>
+  <li><a href="#fr-009-corrects-for-the-heat-of-the-case">FR-009: Corrects for the heat of the case</a></li>
+  <li><a href="#fr-010-refuses-to-learn-too-early">FR-010: Refuses to learn too early</a></li>
+  <li><a href="#fr-011-checks-sensor-data">FR-011: Checks sensor data</a></li>
+  <li><a href="#fr-012-light-level">FR-012: Light level</a></li>
+  <li><a href="#fr-013-co2-level">FR-013: CO2 level</a></li>
+  <li><a href="#phr-001-two-separate-air-paths">PHR-001: Two separate air paths</a></li>
+  <li><a href="#pr-008-temperature-and-humidity-accuracy">PR-008: Temperature and humidity accuracy</a></li>
+</ul></li>
+  <li><a href="#sn-004-works-with-my-smart-home">SN-004: Works with my smart home</a><ul>
+  <li><a href="#con-001-the-unit-reports-home-assistant-decides">CON-001: The unit reports, Home Assistant decides</a></li>
+  <li><a href="#fr-014-one-radio-mode-at-a-time">FR-014: One radio mode at a time</a></li>
+  <li><a href="#fr-015-makes-its-own-wi-fi-when-needed">FR-015: Makes its own Wi-Fi when needed</a></li>
+  <li><a href="#ir-001-matter-endpoints">IR-001: Matter endpoints</a></li>
+  <li><a href="#ir-002-web-api">IR-002: Web API</a></li>
+  <li><a href="#pr-009-stays-connected">PR-009: Stays connected</a></li>
+  <li><a href="#pr-010-reports-in-time-beside-busy-wi-fi">PR-010: Reports in time beside busy Wi-Fi</a></li>
+  <li><a href="#pr-011-the-page-does-not-hold-up-sensing">PR-011: The page does not hold up sensing</a></li>
+</ul></li>
+  <li><a href="#sn-005-one-design-built-several-times">SN-005: One design, built several times</a><ul>
+  <li><a href="#con-002-one-board-and-one-firmware">CON-002: One board and one firmware</a></li>
+  <li><a href="#fr-016-finds-and-remembers-its-modules">FR-016: Finds and remembers its modules</a></li>
+  <li><a href="#ir-003-plug-in-modules">IR-003: Plug-in modules</a></li>
+  <li><a href="#phr-002-two-cases">PHR-002: Two cases</a></li>
+</ul></li>
+  <li><a href="#sn-006-i-can-build-it-myself">SN-006: I can build it myself</a><ul>
+  <li><a href="#con-003-powered-from-the-esp32-board">CON-003: Powered from the ESP32 board</a></li>
+  <li><a href="#con-004-solder-by-hand">CON-004: Solder by hand</a></li>
+  <li><a href="#con-005-parts-a-uk-buyer-can-get">CON-005: Parts a UK buyer can get</a></li>
+  <li><a href="#cr-001-licence-of-borrowed-ideas">CR-001: Licence of borrowed ideas</a></li>
+</ul></li>
+  <li><a href="#sn-007-stands-by-itself-and-is-easy-to-press">SN-007: Stands by itself and is easy to press</a><ul>
+  <li><a href="#phr-003-stays-upright-when-the-cable-is-pulled">PHR-003: Stays upright when the cable is pulled</a></li>
+  <li><a href="#phr-004-button-can-be-pressed-in-the-case">PHR-004: Button can be pressed in the case</a></li>
+  <li><a href="#phr-005-radar-window">PHR-005: Radar window</a></li>
+  <li><a href="#phr-006-logo">PHR-006: Logo</a></li>
+</ul></li>
+  <li><a href="#sn-008-easy-to-set-up-and-change">SN-008: Easy to set up and change</a><ul>
+  <li><a href="#con-006-updates-by-usb">CON-006: Updates by USB</a></li>
+  <li><a href="#fr-017-settings-are-checked-and-saved">FR-017: Settings are checked and saved</a></li>
+  <li><a href="#fr-018-button-actions">FR-018: Button actions</a></li>
+  <li><a href="#fr-019-light-shows-the-button-is-held">FR-019: Light shows the button is held</a></li>
+  <li><a href="#fr-020-clears-the-pairing-and-nothing-else">FR-020: Clears the pairing and nothing else</a></li>
+  <li><a href="#ir-004-one-settings-page-for-both-routes">IR-004: One settings page for both routes</a></li>
+  <li><a href="#ir-005-commands-over-usb">IR-005: Commands over USB</a></li>
+</ul></li>
+  <li><a href="#sn-009-keeps-working-and-shows-its-faults">SN-009: Keeps working and shows its faults</a><ul>
+  <li><a href="#fr-021-survives-a-silent-radar">FR-021: Survives a silent radar</a></li>
+  <li><a href="#fr-022-brings-a-silent-radar-back">FR-022: Brings a silent radar back</a></li>
+  <li><a href="#fr-023-reports-a-lost-sensor">FR-023: Reports a lost sensor</a></li>
+  <li><a href="#or-001-runs-for-a-day">OR-001: Runs for a day</a></li>
+</ul></li>
+  <li><a href="#sn-010-keeps-my-home-private">SN-010: Keeps my home private</a><ul>
+  <li><a href="#sr-001-password-on-every-request">SR-001: Password on every request</a></li>
+  <li><a href="#sr-002-never-repeats-the-wi-fi-password">SR-002: Never repeats the Wi-Fi password</a></li>
+  <li><a href="#sr-003-radar-bluetooth-is-off">SR-003: Radar Bluetooth is off</a></li>
+  <li><a href="#sr-004-no-details-of-a-real-home">SR-004: No details of a real home</a></li>
+</ul></li>
+</ul></details>
+        <h1 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">#</a></h1>
+<p>What the sensor must do: 10 needs, and 57 requirements that meet them. 15 are covered by tests that pass on a PC. The others have not been checked yet.</p>
+<p>This page is made from the <a href="https://github.com/markbac/groma">Groma</a> files in the project, so change them there. The numbers such as AC-01 are <a href="../test-cases/">test cases</a>.</p>
+<h2 id="sn-001-lights-follow-the-people-in-the-room">SN-001: Lights follow the people in the room<a class="headerlink" href="#sn-001-lights-follow-the-people-in-the-room" title="Permanent link">#</a></h2>
+<p>As the user, I want to know when a room has someone in it, also when they sit or lie still, so that the lights can follow.</p>
+<p><em>Why:</em> A light that goes off on someone who is sitting still is the main failure to avoid.</p>
+<h3 id="fr-001-room-turns-on-at-the-first-target">FR-001: Room turns on at the first target<a class="headerlink" href="#fr-001-room-turns-on-at-the-first-target" title="Permanent link">#</a></h3>
+<p>The unit shall report the room as occupied at the first radar reading that shows a moving or a still target.</p>
+<p><em>Why:</em> A light must come on as someone enters.</p>
+<ul>
+<li>One reading with a target turns the room on. (PC-01)</li>
+<li>The room turns on when a person enters in front of a real radar. (BN-09)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="fr-002-room-holds-before-it-turns-off">FR-002: Room holds before it turns off<a class="headerlink" href="#fr-002-room-holds-before-it-turns-off" title="Permanent link">#</a></h3>
+<p>The unit shall report the room as empty only after no target has been seen for room_hold_s seconds. The default shall be 30 seconds, and the limits 5 to 600 seconds.</p>
+<p><em>Why:</em> Radar readings have short gaps.</p>
+<ul>
+<li>A gap shorter than the setting keeps the room on. A longer one turns it off. (PC-01)</li>
+<li>Values outside 5 to 600 are refused. (PC-08)</li>
+</ul>
+<p>Priority: critical. Checked by: test, passed on a PC.</p>
+<h3 id="fr-003-ignored-distance-band">FR-003: Ignored distance band<a class="headerlink" href="#fr-003-ignored-distance-band" title="Permanent link">#</a></h3>
+<p>The unit shall ignore targets at the distances between ignore_from_cm and ignore_to_cm, when that band is set.</p>
+<p><em>Why:</em> A fan can stay in view without holding the lights on.</p>
+<ul>
+<li>The radar set-up turns off every distance step that touches the band. (PC-03)</li>
+</ul>
+<p>Priority: medium. Checked by: test, passed on a PC.</p>
+<h3 id="fr-004-reads-radar-messages-safely">FR-004: Reads radar messages safely<a class="headerlink" href="#fr-004-reads-radar-messages-safely" title="Permanent link">#</a></h3>
+<p>The unit shall drop a radar message that is incomplete, damaged, or holds an impossible distance or energy, and shall keep reading the messages after it.</p>
+<p><em>Why:</em> A bad message must not switch a light.</p>
+<ul>
+<li>Split, noisy and damaged LD2412 and LD2450 messages are handled. (PC-02)</li>
+</ul>
+<p>Priority: high. Checked by: test, passed on a PC.</p>
+<h3 id="pr-001-holds-someone-sitting-still">PR-001: Holds someone sitting still<a class="headerlink" href="#pr-001-holds-someone-sitting-still" title="Permanent link">#</a></h3>
+<p>The unit shall report the room as occupied for the whole of 30 minutes while a person sits still at the desk or mirror.</p>
+<p><em>Why:</em> This is the main job of the sensor.</p>
+<ul>
+<li>No change to empty in 30 minutes. (AC-01)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="pr-002-holds-someone-lying-still">PR-002: Holds someone lying still<a class="headerlink" href="#pr-002-holds-someone-lying-still" title="Permanent link">#</a></h3>
+<p>The unit shall report the room as occupied for the whole of 60 minutes while a person lies still in bed.</p>
+<p><em>Why:</em> If this fails after tuning, another radar is needed (ADR-004).</p>
+<ul>
+<li>No change to empty in 60 minutes. (AC-02)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="pr-003-ignores-an-empty-room-with-a-fan">PR-003: Ignores an empty room with a fan<a class="headerlink" href="#pr-003-ignores-an-empty-room-with-a-fan" title="Permanent link">#</a></h3>
+<p>The unit shall report the room as empty for the whole of 60 minutes while the room is empty and a fan runs.</p>
+<p><em>Why:</em> A false trigger would turn on lights in an empty room.</p>
+<ul>
+<li>No change to occupied in 60 minutes. (AC-06)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="pr-004-distance-accuracy">PR-004: Distance accuracy<a class="headerlink" href="#pr-004-distance-accuracy" title="Permanent link">#</a></h3>
+<p>The unit shall report the distance of a person at 1, 2 and 4 metres to within 0.5 metres, with and without the case.</p>
+<p><em>Why:</em> Seat detection depends on distance.</p>
+<ul>
+<li>Each distance is within 0.5 m on the breadboard. (BN-03)</li>
+<li>The distances stay the same through the cover. (CS-02)</li>
+<li>The distances stay the same on the circuit board. (BD-08)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h2 id="sn-002-mirror-light-when-someone-sits-down">SN-002: Mirror light when someone sits down<a class="headerlink" href="#sn-002-mirror-light-when-someone-sits-down" title="Permanent link">#</a></h2>
+<p>As the user, I want the mirror light to come on when someone sits at the dressing table, and not when they walk past.</p>
+<p><em>Why:</em> The unit stands on the dressing table, so someone who is close for a few seconds is at the mirror.</p>
+<h3 id="fr-005-close-turns-on-after-a-delay">FR-005: Close turns on after a delay<a class="headerlink" href="#fr-005-close-turns-on-after-a-delay" title="Permanent link">#</a></h3>
+<p>The unit shall report close occupancy when the nearest target has been within close_cm for close_on_s seconds. The defaults shall be 100 cm and 3 seconds.</p>
+<p><em>Why:</em> The delay leaves out people who walk past.</p>
+<ul>
+<li>A target within the distance turns close on after the delay, and not before. (PC-01)</li>
+</ul>
+<p>Priority: critical. Checked by: test, passed on a PC.</p>
+<h3 id="fr-006-close-turns-off-after-a-delay">FR-006: Close turns off after a delay<a class="headerlink" href="#fr-006-close-turns-off-after-a-delay" title="Permanent link">#</a></h3>
+<p>The unit shall end close occupancy when the nearest target has been further than close_cm plus 25 cm, or missing, for close_off_s seconds. The default shall be 30 seconds.</p>
+<p><em>Why:</em> The extra 25 cm stops the light from flickering at the edge.</p>
+<ul>
+<li>Close holds inside the extra distance, and ends after the delay beyond it. (PC-01)</li>
+</ul>
+<p>Priority: high. Checked by: test, passed on a PC.</p>
+<h3 id="fr-007-learns-the-seat-distance">FR-007: Learns the seat distance<a class="headerlink" href="#fr-007-learns-the-seat-distance" title="Permanent link">#</a></h3>
+<p>On the command learn close, the unit shall measure the seat for 10 seconds and set close_cm from it. It shall refuse when the readings vary too much or are fewer than 20.</p>
+<p><em>Why:</em> The user should not need a tape measure.</p>
+<ul>
+<li>A steady seat gives a distance. Scattered or too few readings are refused. (PC-01)</li>
+</ul>
+<p>Priority: medium. Checked by: test, passed on a PC.</p>
+<h3 id="fr-008-close-occupancy-is-a-saved-choice">FR-008: Close occupancy is a saved choice<a class="headerlink" href="#fr-008-close-occupancy-is-a-saved-choice" title="Permanent link">#</a></h3>
+<p>The unit shall offer close occupancy only when close_enabled is 1. The default shall be 0.</p>
+<p><em>Why:</em> Most rooms have no mirror.</p>
+<ul>
+<li>The default is off. (PC-08)</li>
+<li>After it is turned on and the unit is paired again, a second occupancy sensor appears. (BN-10)</li>
+</ul>
+<p>Priority: medium. Checked by: test, not started.</p>
+<h3 id="pr-005-detects-sitting-down">PR-005: Detects sitting down<a class="headerlink" href="#pr-005-detects-sitting-down" title="Permanent link">#</a></h3>
+<p>The unit shall report close occupancy within 5 seconds in 20 out of 20 times that a person sits down at the mirror.</p>
+<p><em>Why:</em> The mirror light must be dependable.</p>
+<ul>
+<li>20 of 20 are detected within 5 s. (AC-03)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="pr-006-ignores-walking-past">PR-006: Ignores walking past<a class="headerlink" href="#pr-006-ignores-walking-past" title="Permanent link">#</a></h3>
+<p>The unit shall not report close occupancy in 20 out of 20 times that a person walks past the seat.</p>
+<p><em>Why:</em> The mirror light must not flash as people pass.</p>
+<ul>
+<li>0 of 20 turn close on. (AC-04)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="pr-007-works-with-a-second-person-in-bed">PR-007: Works with a second person in bed<a class="headerlink" href="#pr-007-works-with-a-second-person-in-bed" title="Permanent link">#</a></h3>
+<p>The unit shall report close occupancy for a person in the seat while another person is in bed.</p>
+<p><em>Why:</em> Both often happen at once.</p>
+<ul>
+<li>Close turns on, and stays on. (AC-05)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h2 id="sn-003-know-the-air-and-light-in-the-room">SN-003: Know the air and light in the room<a class="headerlink" href="#sn-003-know-the-air-and-light-in-the-room" title="Permanent link">#</a></h2>
+<p>As the user, I want the temperature and humidity of the room, and light level or CO2 where I fit those sensors.</p>
+<p><em>Why:</em> The unit is in the room already, so it can report these as well.</p>
+<h3 id="fr-009-corrects-for-the-heat-of-the-case">FR-009: Corrects for the heat of the case<a class="headerlink" href="#fr-009-corrects-for-the-heat-of-the-case" title="Permanent link">#</a></h3>
+<p>The unit shall correct temperature for its own heat with the chip temperature, shall recalculate humidity for the corrected temperature, and shall never take off more than 6 °C.</p>
+<p><em>Why:</em> The heat follows how hot the processor runs.</p>
+<ul>
+<li>The correction, the humidity and the limit are right. (PC-06)</li>
+</ul>
+<p>Priority: high. Checked by: test, passed on a PC.</p>
+<h3 id="fr-010-refuses-to-learn-too-early">FR-010: Refuses to learn too early<a class="headerlink" href="#fr-010-refuses-to-learn-too-early" title="Permanent link">#</a></h3>
+<p>The unit shall refuse learn temp until it has run for 2 hours and the chip is at least 5 °C warmer than the sensor.</p>
+<p><em>Why:</em> An early value would be wrong for good.</p>
+<ul>
+<li>An early or cold learn is refused, and nothing changes. (PC-06)</li>
+</ul>
+<p>Priority: medium. Checked by: test, passed on a PC.</p>
+<h3 id="fr-011-checks-sensor-data">FR-011: Checks sensor data<a class="headerlink" href="#fr-011-checks-sensor-data" title="Permanent link">#</a></h3>
+<p>The unit shall keep the last value of an I2C sensor when a reading has a bad checksum.</p>
+<p><em>Why:</em> A loose cable must not send a false value.</p>
+<ul>
+<li>A bad checksum changes nothing. (PC-05)</li>
+</ul>
+<p>Priority: high. Checked by: test, passed on a PC.</p>
+<h3 id="fr-012-light-level">FR-012: Light level<a class="headerlink" href="#fr-012-light-level" title="Permanent link">#</a></h3>
+<p>With a BH1750 fitted, the unit shall report the light level, and shall report 0 lux in its own status when the sensor is covered.</p>
+<p><em>Why:</em> Home Assistant can then tell when it is dark.</p>
+<ul>
+<li>A covered sensor reads 0, without an error. (BN-07)</li>
+<li>The reading rises and falls behind the window of the large case. (CS-09)</li>
+</ul>
+<p>Priority: medium. Checked by: test, not started.</p>
+<h3 id="fr-013-co2-level">FR-013: CO2 level<a class="headerlink" href="#fr-013-co2-level" title="Permanent link">#</a></h3>
+<p>With an SCD41 fitted, the unit shall report CO2 in ppm and an air quality level.</p>
+<p><em>Why:</em> It tells people when to open a window.</p>
+<ul>
+<li>Sensor bytes become the right value. (PC-05)</li>
+<li>The sensor reads 400 to 500 ppm by an open window.</li>
+</ul>
+<p>Priority: low. Checked by: test, not started.</p>
+<h3 id="phr-001-two-separate-air-paths">PHR-001: Two separate air paths<a class="headerlink" href="#phr-001-two-separate-air-paths" title="Permanent link">#</a></h3>
+<p>The case shall ventilate the radar bay and the sensor bay separately, each with at least 300 mm2 of open slots.</p>
+<p><em>Why:</em> Heat from the radar and processor must not reach the temperature sensor.</p>
+<ul>
+<li>The slot area of each bay, measured in the model, is at least 300 mm2.</li>
+<li>The temperature is right in the closed case. (CS-08)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="pr-008-temperature-and-humidity-accuracy">PR-008: Temperature and humidity accuracy<a class="headerlink" href="#pr-008-temperature-and-humidity-accuracy" title="Permanent link">#</a></h3>
+<p>After learn temp, the unit shall report the room temperature to within 0.5 °C, and the relative humidity to within 5 %, of a trusted instrument.</p>
+<p><em>Why:</em> The case is warmer than the room, so the raw values are not good enough.</p>
+<ul>
+<li>Within the limits on the breadboard. (BN-06)</li>
+<li>Temperature within 0.5 °C after 3 hours in the closed case. (CS-08)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h2 id="sn-004-works-with-my-smart-home">SN-004: Works with my smart home<a class="headerlink" href="#sn-004-works-with-my-smart-home" title="Permanent link">#</a></h2>
+<p>As the user, I want the unit to work in Home Assistant over Matter on Thread. I also want to be able to use it over Wi-Fi, with an API.</p>
+<p><em>Why:</em> Matter was a requirement from the start. Wi-Fi suits tuning, and homes without Thread.</p>
+<h3 id="con-001-the-unit-reports-home-assistant-decides">CON-001: The unit reports, Home Assistant decides<a class="headerlink" href="#con-001-the-unit-reports-home-assistant-decides" title="Permanent link">#</a></h3>
+<p>The unit shall not switch lights. Rules for light, dark and quiet hours shall be in Home Assistant.</p>
+<p><em>Why:</em> Rules change more often than firmware.</p>
+<ul>
+<li>The mirror light follows a trial rule in Home Assistant for two days. (AC-09)</li>
+</ul>
+<p>Priority: medium. Checked by: test, not started.</p>
+<h3 id="fr-014-one-radio-mode-at-a-time">FR-014: One radio mode at a time<a class="headerlink" href="#fr-014-one-radio-mode-at-a-time" title="Permanent link">#</a></h3>
+<p>The unit shall run either Matter on Thread, or the web page and API on Wi-Fi, and never both. A change of mode shall wait for a restart. The default shall be Thread.</p>
+<p><em>Why:</em> The two share one radio and one memory.</p>
+<ul>
+<li>Only one mode starts, and a change waits for the restart. (PC-12)</li>
+<li>The default is Thread. (PC-08)</li>
+</ul>
+<p>Priority: high. Checked by: test, passed on a PC.</p>
+<h3 id="fr-015-makes-its-own-wi-fi-when-needed">FR-015: Makes its own Wi-Fi when needed<a class="headerlink" href="#fr-015-makes-its-own-wi-fi-when-needed" title="Permanent link">#</a></h3>
+<p>In Wi-Fi mode, the unit shall make its own Wi-Fi when no home network is saved, or when the home network has been away for 60 seconds.</p>
+<p><em>Why:</em> The page must stay within reach.</p>
+<ul>
+<li>The choice between home and own Wi-Fi is right. (PC-11)</li>
+<li>The unit's own Wi-Fi appears when the home Wi-Fi goes, and ends when it returns. (BN-16)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="ir-001-matter-endpoints">IR-001: Matter endpoints<a class="headerlink" href="#ir-001-matter-endpoints" title="Permanent link">#</a></h3>
+<p>In Thread mode, the unit shall offer room occupancy, temperature and humidity as Matter endpoints, and light, close occupancy and air quality when they are fitted or turned on.</p>
+<p><em>Why:</em> Home Assistant finds them by itself.</p>
+<ul>
+<li>The fitted sensors appear in Home Assistant. (BN-09)</li>
+<li>The same is true on the circuit board. (BD-08)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="ir-002-web-api">IR-002: Web API<a class="headerlink" href="#ir-002-web-api" title="Permanent link">#</a></h3>
+<p>In Wi-Fi mode, the unit shall offer its status, settings and commands as JSON over HTTP, as the interface document describes.</p>
+<p><em>Why:</em> Other programs can then use the unit without Matter.</p>
+<ul>
+<li>The page opens on the home network, and a wrong password gives 401. (BN-15)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="pr-009-stays-connected">PR-009: Stays connected<a class="headerlink" href="#pr-009-stays-connected" title="Permanent link">#</a></h3>
+<p>In Thread mode, the unit shall not be away from Home Assistant for more than 5 minutes at a time in 48 hours.</p>
+<p><em>Why:</em> Lights must not depend on someone restarting the unit.</p>
+<ul>
+<li>48 hours without a longer gap. (AC-07)</li>
+<li>It reconnects by itself after a restart of the unit or the border router. (BN-11)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="pr-010-reports-in-time-beside-busy-wi-fi">PR-010: Reports in time beside busy Wi-Fi<a class="headerlink" href="#pr-010-reports-in-time-beside-busy-wi-fi" title="Permanent link">#</a></h3>
+<p>In Thread mode, the unit shall deliver a change of occupancy within 2 seconds while a large download runs over Wi-Fi nearby.</p>
+<p><em>Why:</em> Thread and Wi-Fi share the 2.4 GHz band.</p>
+<ul>
+<li>Every change arrives within 2 s. (AC-08)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="pr-011-the-page-does-not-hold-up-sensing">PR-011: The page does not hold up sensing<a class="headerlink" href="#pr-011-the-page-does-not-hold-up-sensing" title="Permanent link">#</a></h3>
+<p>In Wi-Fi mode, the gap between radar readings shall stay at 0.5 seconds or less while a page loads.</p>
+<p><em>Why:</em> A slow phone must not delay a light.</p>
+<ul>
+<li>No longer gap in watch on. (BN-17)</li>
+</ul>
+<p>Priority: medium. Checked by: test, not started.</p>
+<h2 id="sn-005-one-design-built-several-times">SN-005: One design, built several times<a class="headerlink" href="#sn-005-one-design-built-several-times" title="Permanent link">#</a></h2>
+<p>As the builder, I want one board and one firmware for every unit, with optional sensors that I can add later.</p>
+<p><em>Why:</em> Units for different rooms should not be different products.</p>
+<h3 id="con-002-one-board-and-one-firmware">CON-002: One board and one firmware<a class="headerlink" href="#con-002-one-board-and-one-firmware" title="Permanent link">#</a></h3>
+<p>Every unit shall use the same circuit board and the same firmware image, whichever modules and case it has.</p>
+<p><em>Why:</em> Fewer things to make, test and keep.</p>
+<ul>
+<li>One board and one image serve both example builds. (BD-05)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="fr-016-finds-and-remembers-its-modules">FR-016: Finds and remembers its modules<a class="headerlink" href="#fr-016-finds-and-remembers-its-modules" title="Permanent link">#</a></h3>
+<p>The unit shall find its modules at the first start and save the list. It shall change the saved list only on the command rescan.</p>
+<p><em>Why:</em> A loose cable must not remove a sensor from Home Assistant.</p>
+<ul>
+<li>A missing module stays in the list. A rescan changes it. (PC-07)</li>
+</ul>
+<p>Priority: high. Checked by: test, passed on a PC.</p>
+<h3 id="ir-003-plug-in-modules">IR-003: Plug-in modules<a class="headerlink" href="#ir-003-plug-in-modules" title="Permanent link">#</a></h3>
+<p>Each module shall connect by a plug or socket. The radars shall use sockets on the board, and the I2C sensors a 4-pin JST-SH plug in the Qwiic order.</p>
+<p><em>Why:</em> A module can be swapped or added without soldering it to the board.</p>
+<ul>
+<li>The names on the radar match the wiring table. (BN-01)</li>
+<li>Every fitted module is found. (BD-05)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="phr-002-two-cases">PHR-002: Two cases<a class="headerlink" href="#phr-002-two-cases" title="Permanent link">#</a></h3>
+<p>The design shall have a small case for the board, LD2412 and temperature sensor, and a large case that also holds every optional module.</p>
+<p><em>Why:</em> A light sensor needs a window and more room.</p>
+<ul>
+<li>The board and modules fit, and the cover closes without force. (CS-03)</li>
+<li>Nothing rattles. (CS-07)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h2 id="sn-006-i-can-build-it-myself">SN-006: I can build it myself<a class="headerlink" href="#sn-006-i-can-build-it-myself" title="Permanent link">#</a></h2>
+<p>As the builder, I want to solder only connectors and simple parts, and to buy the parts in the UK with a sensible delivery cost.</p>
+<p><em>Why:</em> Small surface parts are hard to solder by hand, and delivery can cost more than the part.</p>
+<h3 id="con-003-powered-from-the-esp32-board">CON-003: Powered from the ESP32 board<a class="headerlink" href="#con-003-powered-from-the-esp32-board" title="Permanent link">#</a></h3>
+<p>One USB-C cable on the XIAO shall power the whole unit, which shall have no other supply or regulator and shall draw less than 700 mA.</p>
+<p><em>Why:</em> The builder does not want to make a power supply.</p>
+<ul>
+<li>Less than 700 mA with the radar running. (BN-02)</li>
+<li>No supply pins are joined, and both voltages are right. (BD-03, BD-04)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="con-004-solder-by-hand">CON-004: Solder by hand<a class="headerlink" href="#con-004-solder-by-hand" title="Permanent link">#</a></h3>
+<p>A builder shall be able to complete the board with through-hole parts only. The same board shall also suit a factory that fits the small parts.</p>
+<p><em>Why:</em> Both kinds of builder use one design.</p>
+<ul>
+<li>Every pin meets its hole on a paper print. (BD-01)</li>
+<li>The finished board has no bridges, and its capacitors are the right way round. (BD-02)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="con-005-parts-a-uk-buyer-can-get">CON-005: Parts a UK buyer can get<a class="headerlink" href="#con-005-parts-a-uk-buyer-can-get" title="Permanent link">#</a></h3>
+<p>Each part shall be sold in the UK singly or in small packs, with delivery of about £4 or less. Each exception shall be recorded in the parts list.</p>
+<p><em>Why:</em> DigiKey asked for £22 for delivery.</p>
+<ul>
+<li>The parts list names a stockist for each part. The LD2412, and the socket for an LD2450, come from China.</li>
+<li>The sockets and the cable have the sizes the case needs. (CS-01)</li>
+</ul>
+<p>Priority: high. Checked by: inspection, not started.</p>
+<h3 id="cr-001-licence-of-borrowed-ideas">CR-001: Licence of borrowed ideas<a class="headerlink" href="#cr-001-licence-of-borrowed-ideas" title="Permanent link">#</a></h3>
+<p>The project shall contain no files from FeatureNAB/mmWave-Sensor.</p>
+<p><em>Why:</em> Its licence, CC BY-NC-SA 4.0, does not fit this project's open licences.</p>
+<ul>
+<li>No file in this repository comes from that project.</li>
+</ul>
+<p>Priority: medium. Checked by: inspection, not started.</p>
+<h2 id="sn-007-stands-by-itself-and-is-easy-to-press">SN-007: Stands by itself and is easy to press<a class="headerlink" href="#sn-007-stands-by-itself-and-is-easy-to-press" title="Permanent link">#</a></h2>
+<p>As the user, I want the unit to stand free on a table, without falling when its USB cable is pulled, and with a button that is easy to press.</p>
+<p><em>Why:</em> A ball and socket stand was not wanted.</p>
+<h3 id="phr-003-stays-upright-when-the-cable-is-pulled">PHR-003: Stays upright when the cable is pulled<a class="headerlink" href="#phr-003-stays-upright-when-the-cable-is-pulled" title="Permanent link">#</a></h3>
+<p>The unit shall stand by itself, and shall slide without tipping when its cable is pulled level, or up and back at 45 degrees.</p>
+<p><em>Why:</em> A pull on the cable is the likely accident.</p>
+<ul>
+<li>The unit slides and does not tip. (CS-06)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="phr-004-button-can-be-pressed-in-the-case">PHR-004: Button can be pressed in the case<a class="headerlink" href="#phr-004-button-can-be-pressed-in-the-case" title="Permanent link">#</a></h3>
+<p>The mode button shall work through a cap in the side of the case, shall return after each press, and shall not tip the unit.</p>
+<p><em>Why:</em> It must be easy to press once the unit is closed.</p>
+<ul>
+<li>20 presses out of 20 click and return. (CS-04)</li>
+<li>The unit does not tip. (CS-05)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="phr-005-radar-window">PHR-005: Radar window<a class="headerlink" href="#phr-005-radar-window" title="Permanent link">#</a></h3>
+<p>The case shall have a flat, solid plastic window 0.8 mm thick in front of each radar, with no metal, metallic paint or carbon fibre.</p>
+<p><em>Why:</em> Thick or conducting material changes the radar readings.</p>
+<ul>
+<li>A flat print at 6 mm does not change the readings. (BN-05)</li>
+<li>The LD2412 reads the same through the cover. (CS-02)</li>
+<li>An LD2450 reads the same through the cover. (CS-10)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="phr-006-logo">PHR-006: Logo<a class="headerlink" href="#phr-006-logo" title="Permanent link">#</a></h3>
+<p>The circuit board and the front of both cases shall carry the Neutralino logo.</p>
+<p><em>Why:</em> The user asked for it.</p>
+<ul>
+<li>The logo is on the silkscreen and on the front of both cases.</li>
+</ul>
+<p>Priority: low. Checked by: inspection, not started.</p>
+<h2 id="sn-008-easy-to-set-up-and-change">SN-008: Easy to set up and change<a class="headerlink" href="#sn-008-easy-to-set-up-and-change" title="Permanent link">#</a></h2>
+<p>As the user, I want to set the unit up from a web page, over USB or Wi-Fi, and to change its mode with a button.</p>
+<p><em>Why:</em> No special program should be needed.</p>
+<h3 id="con-006-updates-by-usb">CON-006: Updates by USB<a class="headerlink" href="#con-006-updates-by-usb" title="Permanent link">#</a></h3>
+<p>Version 1 shall be updated by USB, and the firmware image shall fit in one 3 MB slot.</p>
+<p><em>Why:</em> Matter over Thread does not fit twice in 4 MB.</p>
+<ul>
+<li>The build reports an image below 3 MB.</li>
+</ul>
+<p>Priority: medium. Checked by: analysis, not started.</p>
+<h3 id="fr-017-settings-are-checked-and-saved">FR-017: Settings are checked and saved<a class="headerlink" href="#fr-017-settings-are-checked-and-saved" title="Permanent link">#</a></h3>
+<p>The unit shall refuse a setting outside its limits and keep the old value, and shall keep accepted settings through a restart.</p>
+<p><em>Why:</em> A typing mistake must not break a unit.</p>
+<ul>
+<li>The defaults are safe, and bad values are refused. (PC-08)</li>
+<li>An accepted value survives a restart. (BN-13)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="fr-018-button-actions">FR-018: Button actions<a class="headerlink" href="#fr-018-button-actions" title="Permanent link">#</a></h3>
+<p>The unit shall do nothing when the button is held for less than 3 seconds, shall change between Thread and Wi-Fi when it is let go after 3 to 10 seconds, and shall clear the network details of the running mode at 10 seconds.</p>
+<p><em>Why:</em> One button covers both jobs without a knock causing either.</p>
+<ul>
+<li>Each length of press does the right thing. (PC-10)</li>
+<li>The button changes the mode on a real unit. (BN-14)</li>
+<li>10 seconds clears only the network details. (BN-18)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="fr-019-light-shows-the-button-is-held">FR-019: Light shows the button is held<a class="headerlink" href="#fr-019-light-shows-the-button-is-held" title="Permanent link">#</a></h3>
+<p>The light on the XIAO shall blink from 3 seconds and stay on from 10 seconds while the button is held, and shall be off at all other times.</p>
+<p><em>Why:</em> The user can tell when to let go, and a bedroom stays dark.</p>
+<ul>
+<li>The light follows the length of the press. (PC-10)</li>
+<li>The light shows through the case. (BD-06)</li>
+</ul>
+<p>Priority: medium. Checked by: test, not started.</p>
+<h3 id="fr-020-clears-the-pairing-and-nothing-else">FR-020: Clears the pairing and nothing else<a class="headerlink" href="#fr-020-clears-the-pairing-and-nothing-else" title="Permanent link">#</a></h3>
+<p>On the command unpair confirm, the unit shall clear its Matter pairing and keep its settings.</p>
+<p><em>Why:</em> A unit can move to another home system without being set up again.</p>
+<ul>
+<li>The pairing is gone, and the settings remain. (BN-12)</li>
+</ul>
+<p>Priority: medium. Checked by: test, not started.</p>
+<h3 id="ir-004-one-settings-page-for-both-routes">IR-004: One settings page for both routes<a class="headerlink" href="#ir-004-one-settings-page-for-both-routes" title="Permanent link">#</a></h3>
+<p>The unit's settings page shall work over USB from Chrome or Edge, and over Wi-Fi from the unit itself.</p>
+<p><em>Why:</em> One page is simpler to learn and to keep.</p>
+<ul>
+<li>A setting changed over USB is still there after a restart. (BN-13)</li>
+<li>The page opens over Wi-Fi. (BN-15)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="ir-005-commands-over-usb">IR-005: Commands over USB<a class="headerlink" href="#ir-005-commands-over-usb" title="Permanent link">#</a></h3>
+<p>The unit shall accept text commands of up to 96 characters over USB serial, and shall answer each with one line of JSON.</p>
+<p><em>Why:</em> The page and scripts use the same commands.</p>
+<ul>
+<li>Commands are read correctly, and one that is too long is refused once. (PC-09)</li>
+</ul>
+<p>Priority: high. Checked by: test, passed on a PC.</p>
+<h2 id="sn-009-keeps-working-and-shows-its-faults">SN-009: Keeps working and shows its faults<a class="headerlink" href="#sn-009-keeps-working-and-shows-its-faults" title="Permanent link">#</a></h2>
+<p>As the user, I want the unit to recover by itself, and to tell me when a part has failed.</p>
+<p><em>Why:</em> Proposed during the design: the user did not ask for it in these words.</p>
+<h3 id="fr-021-survives-a-silent-radar">FR-021: Survives a silent radar<a class="headerlink" href="#fr-021-survives-a-silent-radar" title="Permanent link">#</a></h3>
+<p>When the LD2412 sends nothing for 10 seconds, the unit shall report the fault ld2412 and shall take room occupancy from the radar's OUT pin.</p>
+<p><em>Why:</em> The lights keep working with a broken serial wire.</p>
+<ul>
+<li>The fault shows within 10 s, and the room still follows OUT. (BN-04)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h3 id="fr-022-brings-a-silent-radar-back">FR-022: Brings a silent radar back<a class="headerlink" href="#fr-022-brings-a-silent-radar-back" title="Permanent link">#</a></h3>
+<p>The unit shall end an unfinished radar set-up at start-up, so that readings return after a restart.</p>
+<p><em>Why:</em> A power cut during set-up could leave the radar silent.</p>
+<ul>
+<li>A silent radar is brought back, and then left alone. (PC-04)</li>
+</ul>
+<p>Priority: high. Checked by: test, passed on a PC.</p>
+<h3 id="fr-023-reports-a-lost-sensor">FR-023: Reports a lost sensor<a class="headerlink" href="#fr-023-reports-a-lost-sensor" title="Permanent link">#</a></h3>
+<p>When an I2C sensor stops answering, the unit shall report a fault within 30 seconds, keep the last value, and clear the fault within 30 seconds of the sensor's return.</p>
+<p><em>Why:</em> A loose cable should be easy to find.</p>
+<ul>
+<li>The fault appears and goes in time. (BN-08)</li>
+</ul>
+<p>Priority: medium. Checked by: test, not started.</p>
+<h3 id="or-001-runs-for-a-day">OR-001: Runs for a day<a class="headerlink" href="#or-001-runs-for-a-day" title="Permanent link">#</a></h3>
+<p>The unit shall run for 24 hours on its circuit board without a restart or a fault.</p>
+<p><em>Why:</em> It is on all the time.</p>
+<ul>
+<li>24 hours without a restart or a fault. (BD-07)</li>
+</ul>
+<p>Priority: high. Checked by: test, not started.</p>
+<h2 id="sn-010-keeps-my-home-private">SN-010: Keeps my home private<a class="headerlink" href="#sn-010-keeps-my-home-private" title="Permanent link">#</a></h2>
+<p>As the user, I want strangers kept out of the unit, and nothing about my home in the public project.</p>
+<p><em>Why:</em> Proposed during the design, when the Wi-Fi mode and the public project were chosen.</p>
+<h3 id="sr-001-password-on-every-request">SR-001: Password on every request<a class="headerlink" href="#sr-001-password-on-every-request" title="Permanent link">#</a></h3>
+<p>In Wi-Fi mode, the unit shall refuse every web request that does not carry its password.</p>
+<p><em>Why:</em> The page can change settings and shows who is in.</p>
+<ul>
+<li>Only the right password is accepted, and with none set nobody gets in. (PC-11)</li>
+<li>A wrong password gives 401 on a real unit. (BN-15)</li>
+</ul>
+<p>Priority: critical. Checked by: test, not started.</p>
+<h3 id="sr-002-never-repeats-the-wi-fi-password">SR-002: Never repeats the Wi-Fi password<a class="headerlink" href="#sr-002-never-repeats-the-wi-fi-password" title="Permanent link">#</a></h3>
+<p>The unit shall not show the home Wi-Fi password in any reply.</p>
+<p><em>Why:</em> A reply may be copied or seen by others.</p>
+<ul>
+<li>No reply repeats the password. (PC-11)</li>
+</ul>
+<p>Priority: critical. Checked by: test, passed on a PC.</p>
+<h3 id="sr-003-radar-bluetooth-is-off">SR-003: Radar Bluetooth is off<a class="headerlink" href="#sr-003-radar-bluetooth-is-off" title="Permanent link">#</a></h3>
+<p>The unit shall turn off the LD2412's own Bluetooth unless radar_bluetooth is 1. The default shall be 0.</p>
+<p><em>Why:</em> Anyone nearby could otherwise change the radar.</p>
+<ul>
+<li>The default is off. (PC-08)</li>
+<li>The radar set-up sends the setting. (PC-03)</li>
+</ul>
+<p>Priority: medium. Checked by: test, passed on a PC.</p>
+<h3 id="sr-004-no-details-of-a-real-home">SR-004: No details of a real home<a class="headerlink" href="#sr-004-no-details-of-a-real-home" title="Permanent link">#</a></h3>
+<p>The public project shall hold no recordings, device names, Wi-Fi details, pairing codes or times of day from a real home.</p>
+<p><em>Why:</em> The project is public.</p>
+<ul>
+<li>A search of each change finds none.</li>
+</ul>
+<p>Priority: critical. Checked by: inspection, not started.</p>
+        <nav class="nt-docs-turn" aria-label="Previous and next page">
+          <a rel="prev" href="../rules/"><span>Previous</span>Home Assistant rules</a>
+          <a rel="next" href="../ld2412/"><span>Next</span>LD2412 messages</a>
+        </nav>
+      </article>
+      <aside class="nt-docs-toc" aria-label="On this page"><div class="nt-kicker">On this page</div><ul>
+  <li><a href="#sn-001-lights-follow-the-people-in-the-room">SN-001: Lights follow the people in the room</a><ul>
+  <li><a href="#fr-001-room-turns-on-at-the-first-target">FR-001: Room turns on at the first target</a></li>
+  <li><a href="#fr-002-room-holds-before-it-turns-off">FR-002: Room holds before it turns off</a></li>
+  <li><a href="#fr-003-ignored-distance-band">FR-003: Ignored distance band</a></li>
+  <li><a href="#fr-004-reads-radar-messages-safely">FR-004: Reads radar messages safely</a></li>
+  <li><a href="#pr-001-holds-someone-sitting-still">PR-001: Holds someone sitting still</a></li>
+  <li><a href="#pr-002-holds-someone-lying-still">PR-002: Holds someone lying still</a></li>
+  <li><a href="#pr-003-ignores-an-empty-room-with-a-fan">PR-003: Ignores an empty room with a fan</a></li>
+  <li><a href="#pr-004-distance-accuracy">PR-004: Distance accuracy</a></li>
+</ul></li>
+  <li><a href="#sn-002-mirror-light-when-someone-sits-down">SN-002: Mirror light when someone sits down</a><ul>
+  <li><a href="#fr-005-close-turns-on-after-a-delay">FR-005: Close turns on after a delay</a></li>
+  <li><a href="#fr-006-close-turns-off-after-a-delay">FR-006: Close turns off after a delay</a></li>
+  <li><a href="#fr-007-learns-the-seat-distance">FR-007: Learns the seat distance</a></li>
+  <li><a href="#fr-008-close-occupancy-is-a-saved-choice">FR-008: Close occupancy is a saved choice</a></li>
+  <li><a href="#pr-005-detects-sitting-down">PR-005: Detects sitting down</a></li>
+  <li><a href="#pr-006-ignores-walking-past">PR-006: Ignores walking past</a></li>
+  <li><a href="#pr-007-works-with-a-second-person-in-bed">PR-007: Works with a second person in bed</a></li>
+</ul></li>
+  <li><a href="#sn-003-know-the-air-and-light-in-the-room">SN-003: Know the air and light in the room</a><ul>
+  <li><a href="#fr-009-corrects-for-the-heat-of-the-case">FR-009: Corrects for the heat of the case</a></li>
+  <li><a href="#fr-010-refuses-to-learn-too-early">FR-010: Refuses to learn too early</a></li>
+  <li><a href="#fr-011-checks-sensor-data">FR-011: Checks sensor data</a></li>
+  <li><a href="#fr-012-light-level">FR-012: Light level</a></li>
+  <li><a href="#fr-013-co2-level">FR-013: CO2 level</a></li>
+  <li><a href="#phr-001-two-separate-air-paths">PHR-001: Two separate air paths</a></li>
+  <li><a href="#pr-008-temperature-and-humidity-accuracy">PR-008: Temperature and humidity accuracy</a></li>
+</ul></li>
+  <li><a href="#sn-004-works-with-my-smart-home">SN-004: Works with my smart home</a><ul>
+  <li><a href="#con-001-the-unit-reports-home-assistant-decides">CON-001: The unit reports, Home Assistant decides</a></li>
+  <li><a href="#fr-014-one-radio-mode-at-a-time">FR-014: One radio mode at a time</a></li>
+  <li><a href="#fr-015-makes-its-own-wi-fi-when-needed">FR-015: Makes its own Wi-Fi when needed</a></li>
+  <li><a href="#ir-001-matter-endpoints">IR-001: Matter endpoints</a></li>
+  <li><a href="#ir-002-web-api">IR-002: Web API</a></li>
+  <li><a href="#pr-009-stays-connected">PR-009: Stays connected</a></li>
+  <li><a href="#pr-010-reports-in-time-beside-busy-wi-fi">PR-010: Reports in time beside busy Wi-Fi</a></li>
+  <li><a href="#pr-011-the-page-does-not-hold-up-sensing">PR-011: The page does not hold up sensing</a></li>
+</ul></li>
+  <li><a href="#sn-005-one-design-built-several-times">SN-005: One design, built several times</a><ul>
+  <li><a href="#con-002-one-board-and-one-firmware">CON-002: One board and one firmware</a></li>
+  <li><a href="#fr-016-finds-and-remembers-its-modules">FR-016: Finds and remembers its modules</a></li>
+  <li><a href="#ir-003-plug-in-modules">IR-003: Plug-in modules</a></li>
+  <li><a href="#phr-002-two-cases">PHR-002: Two cases</a></li>
+</ul></li>
+  <li><a href="#sn-006-i-can-build-it-myself">SN-006: I can build it myself</a><ul>
+  <li><a href="#con-003-powered-from-the-esp32-board">CON-003: Powered from the ESP32 board</a></li>
+  <li><a href="#con-004-solder-by-hand">CON-004: Solder by hand</a></li>
+  <li><a href="#con-005-parts-a-uk-buyer-can-get">CON-005: Parts a UK buyer can get</a></li>
+  <li><a href="#cr-001-licence-of-borrowed-ideas">CR-001: Licence of borrowed ideas</a></li>
+</ul></li>
+  <li><a href="#sn-007-stands-by-itself-and-is-easy-to-press">SN-007: Stands by itself and is easy to press</a><ul>
+  <li><a href="#phr-003-stays-upright-when-the-cable-is-pulled">PHR-003: Stays upright when the cable is pulled</a></li>
+  <li><a href="#phr-004-button-can-be-pressed-in-the-case">PHR-004: Button can be pressed in the case</a></li>
+  <li><a href="#phr-005-radar-window">PHR-005: Radar window</a></li>
+  <li><a href="#phr-006-logo">PHR-006: Logo</a></li>
+</ul></li>
+  <li><a href="#sn-008-easy-to-set-up-and-change">SN-008: Easy to set up and change</a><ul>
+  <li><a href="#con-006-updates-by-usb">CON-006: Updates by USB</a></li>
+  <li><a href="#fr-017-settings-are-checked-and-saved">FR-017: Settings are checked and saved</a></li>
+  <li><a href="#fr-018-button-actions">FR-018: Button actions</a></li>
+  <li><a href="#fr-019-light-shows-the-button-is-held">FR-019: Light shows the button is held</a></li>
+  <li><a href="#fr-020-clears-the-pairing-and-nothing-else">FR-020: Clears the pairing and nothing else</a></li>
+  <li><a href="#ir-004-one-settings-page-for-both-routes">IR-004: One settings page for both routes</a></li>
+  <li><a href="#ir-005-commands-over-usb">IR-005: Commands over USB</a></li>
+</ul></li>
+  <li><a href="#sn-009-keeps-working-and-shows-its-faults">SN-009: Keeps working and shows its faults</a><ul>
+  <li><a href="#fr-021-survives-a-silent-radar">FR-021: Survives a silent radar</a></li>
+  <li><a href="#fr-022-brings-a-silent-radar-back">FR-022: Brings a silent radar back</a></li>
+  <li><a href="#fr-023-reports-a-lost-sensor">FR-023: Reports a lost sensor</a></li>
+  <li><a href="#or-001-runs-for-a-day">OR-001: Runs for a day</a></li>
+</ul></li>
+  <li><a href="#sn-010-keeps-my-home-private">SN-010: Keeps my home private</a><ul>
+  <li><a href="#sr-001-password-on-every-request">SR-001: Password on every request</a></li>
+  <li><a href="#sr-002-never-repeats-the-wi-fi-password">SR-002: Never repeats the Wi-Fi password</a></li>
+  <li><a href="#sr-003-radar-bluetooth-is-off">SR-003: Radar Bluetooth is off</a></li>
+  <li><a href="#sr-004-no-details-of-a-real-home">SR-004: No details of a real home</a></li>
+</ul></li>
+</ul></aside>
+    </div>
+    <footer class="nt-docs-foot">Documents and firmware: MIT. Hardware design: CERN-OHL-P-2.0.</footer>
+  </main>
+  <dialog class="nt-dialog nt-docs-search" id="nt-search" aria-label="Search">
+    <label class="nt-sr-only" for="nt-search-input">Search these pages</label>
+    <input class="nt-input" id="nt-search-input" type="search" placeholder="Search these pages" autocomplete="off" spellcheck="false">
+    <p class="nt-hint" id="nt-search-state" role="status">Type a word or two.</p>
+    <div id="nt-search-results"></div>
+    <div class="nt-dialog-actions"><button type="button" class="nt-btn" data-nt-close>Close</button></div>
+  </dialog>
+</body>
+</html>
