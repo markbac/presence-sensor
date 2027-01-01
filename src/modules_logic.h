@@ -5,13 +5,16 @@
 #include <string>
 #include <vector>
 
-enum Module : uint8_t { LD2412 = 1, LD2450 = 2, SHT41 = 4, BH1750 = 8, VL53L1X = 16, SCD41 = 32 };
+enum Module : uint8_t { LD2412 = 1, LD2450 = 2, SHT41 = 4, BH1750 = 8, VL53L1X = 16, SCD41 = 32, LD2420 = 64 };
+
+// The radar that watches the room. An LD2420 may take the place of the LD2412 (ADR-022).
+inline uint8_t radarOf(uint8_t list) { return list & LD2420 ? LD2420 : LD2412; }
 
 // As shown by the status command, for modules and faults.
 inline std::vector<std::string> moduleNames(uint8_t list) {
-  static constexpr const char *kNames[] = {"ld2412", "ld2450", "sht41", "bh1750", "vl53l1x", "scd41"};
+  static constexpr const char *kNames[] = {"ld2412", "ld2450", "sht41", "bh1750", "vl53l1x", "scd41", "ld2420"};
   std::vector<std::string> out;
-  for (int bit = 0; bit < 6; ++bit)
+  for (int bit = 0; bit < 7; ++bit)
     if (list & (1 << bit)) out.push_back(kNames[bit]);
   return out;
 }
@@ -27,9 +30,8 @@ struct ModulePlan {
 
 // saved is 0 when nothing was ever saved. A saved list never changes here, only by the rescan command.
 inline ModulePlan planModules(uint8_t saved, uint8_t found) {
-  static constexpr uint8_t kRequired = LD2412 | SHT41;
   if (saved) return {true, false, saved, static_cast<uint8_t>(saved & ~found)};
-  uint8_t missing = kRequired & ~found;
+  uint8_t missing = (radarOf(found) | SHT41) & ~found;
   return {missing == 0, missing == 0, found, missing};
 }
 

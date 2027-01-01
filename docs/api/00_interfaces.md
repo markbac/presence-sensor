@@ -105,7 +105,7 @@ The first line answers `set`, the second `get close_cm`, and the third `get`, wh
 | `spread` | The learn readings varied too much, or there were fewer than 20 |
 | `radar` | The LD2412 is not answering |
 | `network` | Matter commands were sent in Wi-Fi mode |
-| `modules` | `rescan` did not find both the LD2412 and the SHT41. The saved list is kept |
+| `modules` | `rescan` did not find both a radar and the SHT41. The saved list is kept |
 | `warmup` | `learn temp` was sent before the unit had run for 2 hours, or the chip is not warm enough |
 
 ## Status
@@ -281,6 +281,47 @@ A command is `FD FC FB FA`, a 2-byte length, a 2-byte command, its data, and `04
 - Every change is sent between `FF` and `FE`. The step and Bluetooth changes need `A3` afterwards.
 - An ignored band sets both thresholds to 100 for its steps.
 - The module's own timeout is set to 5 seconds, and OUT is high when someone is present.
+
+# LD2420 messages
+
+The LD2420 can take the LD2412's place on the breadboard (ADR-022). 115200 baud, 8 data bits, no parity, 1 stop bit, for module firmware 1.5.3 and newer. The layouts come from ESPHome's `ld2420` component and are *to check* against a real module.
+
+## Reading
+
+| Byte | Content |
+|---|---|
+| 0 to 3 | `F4 F3 F2 F1` |
+| 4 to 5 | `23 00`, which is 35. An LD2412 reading never has this length |
+| 6 | 1 someone is there, 0 nobody |
+| 7 to 8 | Distance, cm |
+| 9 to 40 | Energy of 16 steps, 2 bytes each. Not used |
+| 41 to 44 | `F8 F7 F6 F5` |
+
+Before it is set up, the module sends lines of text instead: `ON`, `OFF` and `Range 123`. The unit reads those too, and then sets it up.
+
+The unit reports the person as a still target with energy 0, because the module does not say whether they move.
+
+## Commands
+
+Commands and replies have the same form as the LD2412's.
+
+| Command | Data | Does |
+|---|---|---|
+| `FF` | `02 00` | Opens configuration |
+| `07` | pairs of a 2-byte register and a 4-byte value | Sets registers |
+| `12` | `00 00 04 00 00 00` | Sends readings as above, not as text |
+| `FE` | none | Closes configuration |
+
+| Register | Holds |
+|---|---|
+| `00`, `01` | First and last step in use, from 0. Each step is 70 cm |
+| `04` | Timeout in seconds. The unit sets 5 |
+| `10` to `1F` | Level that starts presence, for each step |
+| `20` to `2F` | Level that keeps presence, for each step |
+
+- `move_threshold` scales the starting levels and `still_threshold` the keeping levels. At their defaults of 40 and 30 the maker's levels apply, and half the number gives half the level.
+- Steps in the ignored band get 1000000, which no energy reaches.
+- `radar_step_cm` and `radar_bluetooth` do nothing here.
 
 # LD2450 messages
 

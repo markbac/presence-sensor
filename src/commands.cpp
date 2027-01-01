@@ -121,7 +121,7 @@ void learnClose(const Reply &reply) {
   bool started = Unit::learnClose([reply](const LearnResult &result) {
     if (result.ok) return set("close_cm", std::to_string(result.closeCm), reply);
     std::string error = result.error;
-    if (error == "radar") refuse(reply, "radar", "The LD2412 is not answering");
+    if (error == "radar") refuse(reply, "radar", "The radar is not answering");
     else if (error == "range") refuse(reply, "range", "The seat is more than 300 cm away");
     else refuse(reply, "spread", "The distance varied too much, or nobody was seen. Sit still and try again");
   });
@@ -143,13 +143,13 @@ void learnTemp(const std::string &text, const Reply &reply) {
 
 void rescan(const Reply &reply) {
   if (Unit::rescan()) replyOk(reply, true);
-  else refuse(reply, "modules", "The LD2412 and SHT41 must both answer. The saved list was kept");
+  else refuse(reply, "modules", "The radar and SHT41 must both answer. The saved list was kept");
 }
 
 bool matterRuns(const Reply &reply) {
   if (Node::running()) return true;
   if (Unit::state().network != "thread") refuse(reply, "network", "Matter runs only in thread mode");
-  else refuse(reply, "modules", "Matter starts when the LD2412 and SHT41 have both answered");
+  else refuse(reply, "modules", "Matter starts when the radar and SHT41 have both answered");
   return false;
 }
 

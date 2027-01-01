@@ -20,6 +20,7 @@ bool Radar::latest(RadarReading &) { return false; }
 bool Radar::silent() { return false; }
 bool Radar::outPin() { return false; }
 bool Radar::found2412() { return true; }
+bool Radar::found2420() { return false; }
 bool Radar::found2450() { return false; }
 bool Radar::configure(const Settings &) { return true; }
 bool Radar::setupFailed() { return false; }

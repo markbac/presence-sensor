@@ -2,7 +2,7 @@
 
 Do this before you order a board or print a case. It answers the question that matters most: does the radar see you when you sit or lie still, in your own room?
 
-You need the XIAO, the LD2412, an SHT41 or SHT40, a breadboard, wires and a 100 uF capacitor.
+You need the XIAO, a radar (the LD2412, or the LD2420 to compare), an SHT41 or SHT40, a breadboard, wires and a 100 uF capacitor.
 
 A Waveshare ESP32-C6-DEV-KIT-N8 can stand in for the XIAO here. It has the same chip, but it does not fit the circuit board or the cases, and two of its wires go to other pins.
 
@@ -47,6 +47,25 @@ The drawing shows the XIAO. The names are the ones printed on each board.
 On the Waveshare board, leave the pins marked TX and RX empty. Its own USB chip uses them.
 
 Put the capacitor close to the radar.
+
+### With an LD2420 instead
+
+The LD2420 is easy to buy in the UK, so you can start with it, or [compare the two](../design/decisions/022-ld2420-for-comparison.md). Use one at a time. The unit finds out which one is fitted.
+
+!!! danger "3.3 V only"
+    The LD2420 takes 3.3 V. The 5V pin can destroy it.
+
+| LD2420 pin | XIAO | Waveshare |
+|---|---|---|
+| 1, 3V3 | 3V3 | 3V3 |
+| 2, GND | GND | G |
+| 3, OT1 (sends) | D7 | 20 |
+| 4, RX | D6 | 18 |
+| 5, OT2 (someone is there) | D0 | 0 |
+
+Put the capacitor across 3V3 and GND instead. This order is for module firmware 1.5.3 or newer. Older modules swap pins 3 and 5 and use another speed, and they do not work here.
+
+After you swap radars, choose **Find modules** on the settings page. Then restart the unit, and pair it again if it uses Matter. The circuit board and the cases take only the LD2412.
 
 ## See it work
 

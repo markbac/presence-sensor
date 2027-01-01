@@ -24,7 +24,7 @@ sequenceDiagram
   App->>NVS: Load settings
   App->>Mod: Probe modules (2 s)
   Mod->>NVS: Read the saved list
-  alt No saved list, LD2412 and SHT41 found
+  alt No saved list, radar and SHT41 found
     Mod->>NVS: Save what was found
   else No saved list, a required module missing
     Mod-->>App: Stay unpaired, report the fault
@@ -132,11 +132,11 @@ flowchart LR
 
 | Failure | What the unit does |
 |---|---|
-| LD2412 sends nothing for 10 s | Uses the OUT pin for the room, lets close presence time out, reports a fault |
+| The radar sends nothing for 10 s | Uses the OUT pin for the room, lets close presence time out, reports a fault |
 | SHT41 or BH1750 stops answering | Keeps the last value, reports a fault, tries again every 30 s |
 | Saved module missing at start-up | Keeps its endpoint, reports a fault |
 | Thread lost | Keeps sensing; the Matter library reconnects |
-| The unit restarts while it is setting up the LD2412 | Closes the module's configuration at the start, so that readings return |
+| The unit restarts while it is setting up the radar | Closes the module's configuration at the start, so that readings return |
 | Home Wi-Fi lost | Tries every 15 s, and makes its own Wi-Fi after a minute |
 | A radar message with an impossible distance or energy | Drops it. The limits are 1200 cm and 100 |
 | Setting out of range | Refuses it and keeps the old value |

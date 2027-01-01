@@ -65,6 +65,7 @@ One set for each unit, small or large. Each also needs about 130 g of plain PETG
 | Part | Number | Stockist | Price |
 |---|---|---|---|
 | Waveshare ESP32-C6-DEV-KIT-N8, if you do not have a XIAO yet ([board](https://docs.waveshare.com/ESP32-C6-DEV-KIT-N8), [circuit](https://files.waveshare.com/wiki/ESP32-C6-DEV-KIT-N8/ESP32-C6-DEV-KIT-N8-Schematic.pdf)). It does not fit the circuit board | 1 | Amazon UK, in a pack of 2 | See the shop |
+| HLK-LD2420 radar, to compare with the LD2412 or to start without it ([manual](https://www.elemon.com.ar/images/productos/hojas-de-datos/radar-modulos/hlk-ld2420.pdf)). It does not fit the circuit board | 1 | [The Pi Hut](https://thepihut.com/products/ld2420-24ghz-human-presence-sensor), £3.99 delivery | £3.50 |
 | Breadboard, 400 points | 1 | [Switch Electronics](https://www.switchelectronics.co.uk/products/400-point-solderless-pcb-breadboard) | £1.52 |
 | Jumper wires, male to female, pack of 40 | 1 | [Switch Electronics](https://www.switchelectronics.co.uk/products/40pcs-dupont-male-to-female-10cm-jumper-wire-connectors) | £1.53 |
 | Cable, JST-SH to four pins, 150 mm | 1 | [SB Components](https://shop.sb-components.co.uk/products/stemma-qt-qwiic-jst-sh-4-pin-to-premium-male-headers-cable-150mm) | £1.14 |
@@ -93,7 +94,7 @@ The factory takes these from its own stock, so you do not buy them. You still bu
 
 ## Check before you pay
 
-- **No UK shop was found with the LD2412.** It comes from China in one to two weeks, so order it first. The nearest radar sold from the UK is the LD2410C, but this design does not support it.
+- **No UK shop was found with the LD2412.** It comes from China in one to two weeks, so order it first. The LD2420 is sold in the UK and works on the breadboard, but it does not fit the circuit board or the cases.
 - Both radars have look-alikes with other pins. The names must be exactly **LD2412** and **LD2450**.
 - The XIAO must be the **C6**. The C3 and S3 have no Thread radio.
 - Get the LD2412 as a bare module. Solder pins to it if it comes without.

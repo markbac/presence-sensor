@@ -1,0 +1,98 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d169-8d6c-7c56-85b6-72597884b2d3
+id: CON-008
+parentId: 01a2d13f-e094-7628-a51a-93d980008d4f
+title: A second radar to compare
+version: 1.0.0
+content:
+  description: The firmware shall accept an HLK-LD2420 in place of the LD2412 on the breadboard, with the same wires to 
+    the chip, and find out by itself which one is fitted.
+  rationale: The LD2420 is sold in the UK, and the LD2412 is not. Comparing them shows whether the design can use it.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: The firmware tells the two radars apart, and sets up the one that is fitted.
+  links:
+  - system: test_management
+    type: test_case
+    ref: PC-14
+    title: An LD2420 in place of the LD2412
+  uid: 01a2d169-8d6b-7f7e-8a53-79bc814a4846
+- id: AC-2
+  text: The LD2420 is compared with the LD2412 for distance, sitting still and lying still.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-19
+    title: The two radars compared
+  uid: 01a2d169-8d6c-734c-a2d5-73da946b3f40
+status: draft
+priority: medium
+req_type: constraint
+domain: firmware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Constraint confirmed with the owner
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-022
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:7fd0d7a64fd334f8c857f3651ef1efc4b37b4ab5b2d9a0f3bb6823e5bbb020b8
+created: '2027-01-01T13:21:25Z'
+last_modified: '2027-01-01T13:21:25Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T13:21:25Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

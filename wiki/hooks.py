@@ -41,7 +41,7 @@ PICTURES |= {"hardware/pcb/images/board-top.png": "images/board-front.png",
 # The interface document is one file with a chapter for each interface. The wiki gives each a page.
 CHAPTERS = {
     "Interfaces": "index", "Matter": "matter", "Serial console": "commands", "Web page and API": "web-api",
-    "LD2412 messages": "ld2412", "LD2450 messages": "ld2450", "Home Assistant rules": "rules",
+    "LD2412 messages": "ld2412", "LD2420 messages": "ld2420", "LD2450 messages": "ld2450", "Home Assistant rules": "rules",
 }
 # Sentences that make sense in the printed document only.
 REPLACE = {

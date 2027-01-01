@@ -42,7 +42,7 @@ The unit looks for its modules for 2 seconds and saves what it finds.
 
 ```mermaid title="The first start"
 flowchart LR
-  a["Power on"] --> b{"LD2412 and SHT41<br/>found?"}
+  a["Power on"] --> b{"Radar and SHT41<br/>found?"}
   b -->|"Yes"| c["Saves the list<br/>of modules"] --> d["Ready to pair"]
   b -->|"No"| e["Shows a fault and<br/>stays unpaired"]
 ```

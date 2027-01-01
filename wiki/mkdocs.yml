@@ -75,6 +75,7 @@ nav:
       - Home Assistant rules: reference/rules.md
       - Requirements: reference/requirements.md
       - LD2412 messages: reference/ld2412.md
+      - LD2420 messages: reference/ld2420.md
       - LD2450 messages: reference/ld2450.md
       - Test cases: reference/test-cases.md
       - Glossary: reference/glossary.md
@@ -107,3 +108,4 @@ nav:
           - "019 A free-standing case that holds its cable": design/decisions/019-free-standing-case.md
           - "020 Parts a UK builder can buy cheaply": design/decisions/020-parts-a-uk-builder-can-buy.md
           - 021 Second board: design/decisions/021-a-second-board-for-the-breadboard.md
+          - 022 LD2420 to compare: design/decisions/022-ld2420-for-comparison.md

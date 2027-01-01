@@ -4,8 +4,8 @@ Each case has a number, what to do and what must happen. The PC cases run by the
 
 | Group | Cases | State |
 |---|---|---|
-| PC: logic, on a computer | PC-01 to PC-13 | Pass |
-| BN: on the bench | BN-01 to BN-18 | Not run, needs parts |
+| PC: logic, on a computer | PC-01 to PC-14 | Pass |
+| BN: on the bench | BN-01 to BN-19 | Not run, needs parts |
 | AC: in the room | AC-01 to AC-09 | Not run, needs parts |
 | BD: circuit board | BD-01 to BD-08 | Not run, needs the board |
 | CS: case | CS-01 to CS-10 | Not run, needs a print |
@@ -38,6 +38,7 @@ Run `bash test/run.sh`. It needs only a C++ compiler, and takes a few seconds. I
 | PC-11 | Wi-Fi falls back to the unit's own network, and a password is never repeated | `test_wifi_logic.cpp` |
 | PC-12 | Only one radio mode starts, and a mode change waits for the restart | `test_unit.cpp` |
 | PC-13 | The pins for the XIAO match the circuit board, and those for the Waveshare board are free on it | `test_pins.cpp` |
+| PC-14 | An LD2420 is told from an LD2412, set up, read, and set up again after it loses power | `test_ld2420.cpp` |
 
 ## BN: on the bench
 
@@ -48,7 +49,7 @@ Wire the parts as shown for the breadboard. Commands are typed in the settings p
 | BN-01 | Compare the 5V and GND names on the radar with the wiring table, before power | They match |
 | BN-02 | Measure the USB current with the radar running | Below 700 mA |
 | BN-03 | Send `watch on`, and walk to 1, 2 and 4 m | Each distance is within 0.5 m |
-| BN-04 | Unplug the radar's TX wire | `status` shows the fault `ld2412` within 10 s, and the room still follows OUT |
+| BN-04 | Unplug the radar's TX wire | `status` shows the fault `ld2412` (or `ld2420`) within 10 s, and the room still follows OUT |
 | BN-05 | Hold a flat 0.8 mm print in front of the radar, at 6 mm | The readings do not change |
 | BN-06 | Compare temperature and humidity with a thermometer and hygrometer you trust, after `learn` | Within 0.5 °C and 5 % |
 | BN-07 | Cover the light sensor completely | `lux` is 0, with no error |
@@ -63,6 +64,7 @@ Wire the parts as shown for the breadboard. Commands are typed in the settings p
 | BN-16 | Switch the home Wi-Fi off for 2 minutes, then on | The unit's own Wi-Fi appears, then goes away |
 | BN-17 | Load the page on a phone while `watch on` runs | No gap between readings is over 0.5 s |
 | BN-18 | Hold the button for 10 s in each mode | Only the network details are cleared |
+| BN-19 | Fit an LD2420 in place of the LD2412, choose **Find modules**, and repeat BN-03, AC-01 and AC-02 | `status` lists `ld2420`, and the results are at least as good as the LD2412's |
 
 With the optional CO2 sensor, also check that it reads 400 to 500 ppm by an open window, and that the 3V3 pin never falls below 3.1 V.
 

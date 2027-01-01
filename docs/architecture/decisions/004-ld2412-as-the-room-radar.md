@@ -16,6 +16,7 @@ The room sensor must hold presence for someone sitting or lying still, and repor
 |---|---|---|
 | **HLK-LD2412** | Distance for moving and still people; up to 9 m; 5 V; small | Distance in steps; no direction |
 | HLK-LD2410C | Cheaper; widely used | Up to about 5 m |
+| HLK-LD2420 | Sold in the UK; about £3.50; 6 m for small movements | Added later. One distance only; not proven with still people; 3.3 V. Compared on the breadboard (ADR-022) |
 | HLK-LD2450 | Position of three people | Weak with still people beyond about 2 m |
 | DFRobot C4001 | Good at holding a seated person in the maker's test | No documented distance for a still person; shortest maximum range 2.4 m; larger |
 | HLK-LD6004 | 3D zones; ignored areas for fans | Needs its own 3.3 V supply (ADR-002); still range not stated |

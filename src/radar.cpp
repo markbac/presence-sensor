@@ -12,10 +12,16 @@ constexpr int kTries = 3, kBytesPerPoll = 256;
 
 bool started = false;
 
+enum class Kind : uint8_t { Unknown, Ld2412, Ld2420 };  // on the first port
+Kind kind = Kind::Unknown;
+
 Ld2412Parser parser2412;
+Ld2420Parser parser2420;
+Ld2420TextParser text2420;
+bool energySeen = false;  // the LD2420 has obeyed its set-up
 Ld2412ReplyParser replies;
 RadarReading reading{};
-bool fresh = false, seen2412 = false;
+bool fresh = false;
 uint32_t lastReadingMs = 0, wokenMs = 0;
 
 Ld2450Parser parser2450;
@@ -54,7 +60,7 @@ void closeConfiguration() {
 
 void startSetup() {
   bool full = appliedStepCm != wanted.radar_step_cm || appliedBluetooth != wanted.radar_bluetooth;
-  job.commands = radarSetup(wanted, full);
+  job.commands = kind == Kind::Ld2420 ? ld2420Setup(wanted) : radarSetup(wanted, full);
   if (full) appliedStepCm = appliedBluetooth = -1;  // until it has finished
   job.stepCm = wanted.radar_step_cm;
   job.bluetooth = wanted.radar_bluetooth;
@@ -71,7 +77,7 @@ void failSetup() {
   job.failedMs = millis();
   appliedStepCm = appliedBluetooth = -1;
   closeConfiguration();
-  Serial.println("# radar: the LD2412 did not accept its settings");
+  Serial.println("# radar: it did not accept its settings");
 }
 
 void onReply(const CommandReply &reply) {
@@ -83,7 +89,7 @@ void onReply(const CommandReply &reply) {
   restarting = reply.command == 0xA3;
   appliedStepCm = job.stepCm;
   appliedBluetooth = job.bluetooth;
-  Serial.println("# radar: LD2412 set up");
+  Serial.println(kind == Kind::Ld2420 ? "# radar: LD2420 set up" : "# radar: LD2412 set up");
 }
 
 void pollSetup() {
@@ -95,7 +101,22 @@ void pollSetup() {
   }
   // Settings often change several at a time, so they are sent together, and never to a module that is restarting.
   if (changed && !job.active && !restarting && now - changedMs >= kGroupMs) startSetup();
-  if (job.failed && !job.active && seen2412 && millis() - job.failedMs >= kRetryMs) startSetup();
+  if (job.failed && !job.active && kind != Kind::Unknown && millis() - job.failedMs >= kRetryMs) startSetup();
+}
+
+// True when this byte completes a reading. Both kinds of radar are listened for until one has answered.
+bool readByte(uint8_t b) {
+  if (kind != Kind::Ld2420 && parser2412.feed(b, reading)) {
+    if (kind == Kind::Unknown) kind = Kind::Ld2412, changed = true;
+    return true;
+  }
+  if (kind == Kind::Ld2412) return false;
+  bool energy = parser2420.feed(b, reading), text = text2420.feed(b, reading);
+  if (!energy && !text) return false;
+  // Text after energy frames means that the module lost its set-up, for example in a short power cut.
+  if (kind == Kind::Unknown || (text && energySeen)) kind = Kind::Ld2420, changed = true;
+  energySeen = energy;
+  return true;
 }
 
 }  // namespace
@@ -117,13 +138,10 @@ void Radar::poll() {
     uint8_t b = Serial1.read();
     CommandReply reply;
     if (replies.feed(b, reply)) onReply(reply);
-    if (!parser2412.feed(b, reading)) continue;
+    if (!readByte(b)) continue;
     fresh = true;
     lastReadingMs = millis();
     restarting = false;
-    if (seen2412) continue;
-    seen2412 = true;
-    startSetup();  // the first reading shows that the module is ready
   }
   for (int i = 0; i < kBytesPerPoll && Serial0.available(); ++i)
     if (parser2450.feed(Serial0.read(), targets)) seen2450 = true;
@@ -140,14 +158,15 @@ bool Radar::latest(RadarReading &out) {
 const Position *Radar::positions() { return targets; }
 bool Radar::silent() { return millis() - lastReadingMs >= kSilentMs; }
 bool Radar::outPin() { return digitalRead(kPins.radarOut); }
-bool Radar::found2412() { return seen2412; }
+bool Radar::found2412() { return kind == Kind::Ld2412; }
+bool Radar::found2420() { return kind == Kind::Ld2420; }
 bool Radar::found2450() { return seen2450; }
 bool Radar::setupFailed() { return job.failed; }
 
 bool Radar::configure(const Settings &s) {
   if (!started) return false;
   wanted = s;
-  changed = seen2412;  // otherwise the first reading starts it
+  changed = kind != Kind::Unknown;  // otherwise the first reading starts it
   changedMs = millis();
   return true;
 }

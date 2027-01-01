@@ -39,6 +39,7 @@ uint32_t learnStartMs = 0;
 uint8_t findModules() {
   uint8_t found = Climates::probe();
   if (Radar::found2412()) found |= LD2412;
+  if (Radar::found2420()) found |= LD2420;
   if (Radar::found2450()) found |= LD2450;
   return found;
 }
@@ -161,7 +162,7 @@ void Unit::poll() {
 Unit::State Unit::state() {
   State s{runningNetwork, room, isClose, radar, plan.list, {}, Climates::values(live)};
   uint8_t missing = plan.ready ? Climates::faults() : plan.faults;
-  if (Radar::silent()) missing |= LD2412;
+  if (Radar::silent()) missing |= radarOf(plan.list);
   s.faults = moduleNames(missing);
   if (Radar::setupFailed()) s.faults.push_back("radar_setup");
   if (!wifi.stored) s.faults.push_back("storage");
@@ -177,7 +178,7 @@ bool Unit::apply(const Settings &changed) {
     Store::save(live);
     return false;
   }
-  bool radarChanged = radarSetup(live, true) != radarSetup(changed, true);
+  bool radarChanged = radarSetup(live, true) != radarSetup(changed, true) || ld2420Setup(live) != ld2420Setup(changed);
   live = changed;
   if (radarChanged) Radar::configure(live);
   return true;

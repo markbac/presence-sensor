@@ -12,7 +12,7 @@ workspace "Presence sensor" "The C4 model of the modular mmWave presence sensor:
 
         sensor = softwareSystem "Presence sensor" "Reports room presence, closeness, temperature, humidity and light level over Matter." {
             firmware = container "Sensor firmware" "Reads the modules, decides presence and publishes it." "C++17, Arduino-ESP32 3.3.12" {
-                radarLink = component "Radar link" "Owns both radar serial ports. Turns bytes into readings and sends settings to the LD2412." "UART"
+                radarLink = component "Radar link" "Owns both radar serial ports. Turns bytes into readings and sends settings to the LD2412, or to an LD2420 on a breadboard." "UART"
                 climate = component "Climate and light" "Reads the SHT41 and BH1750 and corrects for the heat of the case." "I2C"
                 modules = component "Module list" "Finds the fitted modules, remembers them, and reports faults." "C++"
                 presence = component "Presence logic" "Turns readings into room and close occupancy. No hardware calls, tested on the PC." "C++"
