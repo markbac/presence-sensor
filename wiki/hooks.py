@@ -217,7 +217,7 @@ INTRO = [
 
 
 def add_design(text):
-    """Adds to the page of the Groma plugin what it does not show: the links to the design, the diagrams, and a map for each need."""
+    """Adds an introduction and a map for each need to the page of the Groma plugin, and keeps its design links in the wiki."""
     page, items = "reference/requirements.md", groma_items()
     needs = [i for i in items if i["req_type"] == "stakeholder_need"]
     if bare := [i["id"] for i in items if not design_links(i)]:
@@ -226,32 +226,26 @@ def add_design(text):
     counts = (f"What the sensor must do: {len(needs)} needs, and {len(items) - len(needs)} requirements that meet them. "
               f"{passed} are covered by tests that pass on a PC. The others have not been checked yet.")
 
-    def extra(item):
-        links = []
-        for link in design_links(item):
-            target, anchor = design_page(link["ref"])
-            target = posixpath.relpath(target, posixpath.dirname(page)) if target else link["ref"].partition("#")[0]
-            links.append(f"[{link['title']}]({target}{'#' + anchor if anchor else ''})")
-        out = ["**Design:** " + ", ".join(links), ""]
-        if picture := (item["content"].get("extended_description") or "").strip():
-            out += [picture, ""]
-        return out + (need_map(item, [i for i in items if i.get("parentId") == item["uid"]]) if item in needs else [])
+    def in_wiki(match):
+        target, anchor = design_page(match[1])
+        return f"]({posixpath.relpath(target, posixpath.dirname(page))}{'#' + anchor if anchor else ''})" if target else match[0]
 
-    by_anchor = {item["id"].lower(): item for item in items}
+    by_anchor = {need["id"].lower(): need for need in needs}
     out, waiting = [], []
     for line in text.split("\n"):
         heading = re.match(r"#+ .*\{#([a-z0-9-]+)\}$", line)
-        # After the description and the reason, and before the acceptance criteria or the line of facts.
-        if waiting and (heading or line.startswith(("**Acceptance criteria**", "**Priority:**"))):
+        # After the description and the reason, and before what follows them.
+        if waiting and (heading or line.startswith(("**Acceptance criteria**", "**Links**", "**Priority:**"))):
             out, waiting = out + waiting, []
         out.append(line)
         if line.startswith("# "):
             out += ["", counts, *INTRO]
         if heading and heading[1] in by_anchor:
-            waiting = extra(by_anchor.pop(heading[1]))
+            need = by_anchor.pop(heading[1])
+            waiting = need_map(need, [i for i in items if i.get("parentId") == need["uid"]])
     if by_anchor or waiting:
-        raise PluginError(f"wiki/hooks.py: the Groma plugin's page has no place for {sorted(by_anchor) or 'the last item'}")
-    return "\n".join(out)
+        raise PluginError(f"wiki/hooks.py: the Groma plugin's page has no place for the map of {sorted(by_anchor) or 'the last need'}")
+    return re.sub(rf"\]\(<({re.escape(GITHUB)}[^>]+)>\)", in_wiki, "\n".join(out))
 
 
 def requirements_behind():

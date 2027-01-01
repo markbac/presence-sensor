@@ -20,7 +20,7 @@ theme:
 hooks: [hooks.py]
 plugins:
   - search
-  - groma:                 # the requirements page; hooks.py adds the design links and diagrams
+  - groma:                 # the requirements page; hooks.py adds a map for each need
       repo: ..
       page: reference/requirements.md
   - neutralino-diagrams:
