@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-app-type="docs" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Test cases - Presence sensor</title>
+  <meta name="description" content="Build a mmWave presence sensor with temperature and humidity, for Matter or Wi-Fi.">
+  <link rel="canonical" href="https://markbac.github.io/presence-sensor/reference/test-cases/">
+  <meta name="nt-app-version" content="0.1.0">
+  <meta name="nt-app-date" content="2027-01-01">
+  <meta name="nt-app-info" content="https://github.com/markbac/presence-sensor">
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../nt/nt.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <script src="../../nt/nt.js"></script>
+  <script src="../../js/docs.js" defer></script>
+</head>
+<body class="nt-shell-page nt-docs" data-nt-nav="side">
+  <a class="nt-docs-skip" href="#content">Skip to the text</a>
+  <header class="nt-top">
+    <div class="nt-header">
+      <a class="nt-brand" href="../..">
+        <span class="nt-app-logo" aria-hidden="true"><img src="../../assets/logo.svg" alt=""></span>
+        <span class="nt-brand-app">Presence sensor</span>
+      </a>
+      <div class="nt-spacer"></div>
+      <div class="nt-actions">
+        <button type="button" class="nt-docs-find" data-nt-find aria-label="Search" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nt-hide-sm">Search</span><kbd class="nt-hide-sm">/</kbd></button>
+        <a class="nt-btn nt-btn-ghost nt-hide-sm" href="https://github.com/markbac/presence-sensor">GitHub</a>
+        <button type="button" class="nt-icon-btn" data-nt-appearance aria-label="Appearance" title="Appearance">◐</button>
+        <button type="button" class="nt-icon-btn nt-suite-mark" data-nt-about aria-label="About" title="About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 25V7l5.1 5.6M23.5 7v18l-5.1-5.6"/><circle cx="16" cy="16" r="3.4"/><ellipse cx="16" cy="16" rx="13.4" ry="5" transform="rotate(-24 16 16)" stroke="var(--nt-accent)" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+    <nav class="nt-nav" aria-label="Pages">
+<a href="../..">Home</a>
+<div class="nt-kicker">Build</div><a href="../../build/">Choose a build</a><a href="../../build/parts/">Parts to buy</a><a href="../../build/breadboard/">Try it on a breadboard</a><a href="../../build/board/">Circuit board</a><a href="../../build/case/">Case</a>
+<div class="nt-kicker">Set up</div><a href="../../setup/">Load the firmware</a><a href="../../setup/matter/">Thread and Matter</a><a href="../../setup/wifi/">Wi-Fi</a><a href="../../setup/tune/">Tune it</a>
+<div class="nt-kicker">Use</div><a href="../../use/">Where to put it</a><a href="../../use/button/">The button</a><a href="../../use/lights/">Light rules</a><a href="../../use/problems/">Fix a problem</a>
+<div class="nt-kicker">Reference</div><a href="../">Interfaces</a><a href="../matter/">Matter</a><a href="../commands/">Commands and settings</a><a href="../web-api/">Web page and API</a><a href="../rules/">Home Assistant rules</a><a href="../ld2412/">LD2412 messages</a><a href="../ld2450/">LD2450 messages</a><a href="./" aria-current="page">Test cases</a><a href="../glossary/">Glossary</a>
+<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a><a href="../../design/decisions/020-parts-a-uk-builder-can-buy/">020 Parts a UK builder can buy cheaply</a></details>
+
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="nt-docs-columns nt-docs-with-toc">
+      <article class="nt-docs-text">
+        <div class="nt-kicker">Reference</div>
+        <details class="nt-docs-toc-small"><summary>On this page</summary><ul>
+  <li><a href="#pc-logic">PC: logic</a></li>
+  <li><a href="#bn-on-the-bench">BN: on the bench</a></li>
+  <li><a href="#ac-in-the-room">AC: in the room</a></li>
+  <li><a href="#bd-circuit-board">BD: circuit board</a></li>
+  <li><a href="#cs-case">CS: case</a></li>
+</ul></details>
+        <h1 id="test-cases">Test cases<a class="headerlink" href="#test-cases" title="Permanent link">#</a></h1>
+<p>Each case has a number, what to do and what must happen. The PC cases run by themselves. The others need real parts.</p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Group</th>
+<th>Cases</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC: logic, on a computer</td>
+<td>PC-01 to PC-12</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>BN: on the bench</td>
+<td>BN-01 to BN-18</td>
+<td>Not run, needs parts</td>
+</tr>
+<tr>
+<td>AC: in the room</td>
+<td>AC-01 to AC-09</td>
+<td>Not run, needs parts</td>
+</tr>
+<tr>
+<td>BD: circuit board</td>
+<td>BD-01 to BD-08</td>
+<td>Not run, needs the board</td>
+</tr>
+<tr>
+<td>CS: case</td>
+<td>CS-01 to CS-10</td>
+<td>Not run, needs a print</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="nt-diagram"><div class="nt-diagram-art" role="img" aria-label="The order to test in"><svg id="de828f97dd8be" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 869.062px; min-width:504px; background-color: transparent;" viewBox="0 0 869.0625 204" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#de828f97dd8be{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:var(--nt-text);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#de828f97dd8be .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#de828f97dd8be .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#de828f97dd8be .error-icon{fill:var(--nt-subtle);}#de828f97dd8be .error-text{fill:var(--nt-text);stroke:var(--nt-text);}#de828f97dd8be .edge-thickness-normal{stroke-width:1px;}#de828f97dd8be .edge-thickness-thick{stroke-width:3.5px;}#de828f97dd8be .edge-pattern-solid{stroke-dasharray:0;}#de828f97dd8be .edge-thickness-invisible{stroke-width:0;fill:none;}#de828f97dd8be .edge-pattern-dashed{stroke-dasharray:3;}#de828f97dd8be .edge-pattern-dotted{stroke-dasharray:2;}#de828f97dd8be .marker{fill:var(--nt-muted);stroke:var(--nt-muted);}#de828f97dd8be .marker.cross{stroke:var(--nt-muted);}#de828f97dd8be svg{font-family:Arial,Helvetica,sans-serif;font-size:15px;}#de828f97dd8be p{margin:0;}#de828f97dd8be .label{font-family:Arial,Helvetica,sans-serif;color:var(--nt-text);}#de828f97dd8be .cluster-label text{fill:var(--nt-text);}#de828f97dd8be .cluster-label span{color:var(--nt-text);}#de828f97dd8be .cluster-label span p{background-color:transparent;}#de828f97dd8be .label text,#de828f97dd8be span{fill:var(--nt-text);color:var(--nt-text);}#de828f97dd8be .node rect,#de828f97dd8be .node circle,#de828f97dd8be .node ellipse,#de828f97dd8be .node polygon,#de828f97dd8be .node path{fill:var(--nt-accent-soft);stroke:var(--nt-accent);stroke-width:1px;}#de828f97dd8be .rough-node .label text,#de828f97dd8be .node .label text,#de828f97dd8be .image-shape .label,#de828f97dd8be .icon-shape .label{text-anchor:middle;}#de828f97dd8be .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#de828f97dd8be .rough-node .label,#de828f97dd8be .node .label,#de828f97dd8be .image-shape .label,#de828f97dd8be .icon-shape .label{text-align:center;}#de828f97dd8be .node.clickable{cursor:pointer;}#de828f97dd8be .root .anchor path{fill:var(--nt-muted)!important;stroke-width:0;stroke:var(--nt-muted);}#de828f97dd8be .arrowheadPath{fill:#020305;}#de828f97dd8be .edgePath .path{stroke:var(--nt-muted);stroke-width:1px;}#de828f97dd8be .flowchart-link{stroke:var(--nt-muted);fill:none;}#de828f97dd8be .edgeLabel{background-color:var(--nt-surface);text-align:center;}#de828f97dd8be .edgeLabel p{background-color:var(--nt-surface);}#de828f97dd8be .edgeLabel rect{opacity:0.5;background-color:var(--nt-surface);fill:var(--nt-surface);}#de828f97dd8be .labelBkg{background-color:rgba(253, 252, 250, 0.5);}#de828f97dd8be .cluster rect{fill:var(--nt-subtle);stroke:var(--nt-border-strong);stroke-width:1px;}#de828f97dd8be .cluster text{fill:var(--nt-text);}#de828f97dd8be .cluster span{color:var(--nt-text);}#de828f97dd8be div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,Helvetica,sans-serif;font-size:12px;background:var(--nt-subtle);border:1px solid var(--nt-border-strong);border-radius:2px;pointer-events:none;z-index:100;}#de828f97dd8be .flowchartTitleText{text-anchor:middle;font-size:18px;fill:var(--nt-text);}#de828f97dd8be rect.text{fill:none;stroke-width:0;}#de828f97dd8be .icon-shape,#de828f97dd8be .image-shape{background-color:var(--nt-surface);text-align:center;}#de828f97dd8be .icon-shape p,#de828f97dd8be .image-shape p{background-color:var(--nt-surface);padding:2px;}#de828f97dd8be .icon-shape .label rect,#de828f97dd8be .image-shape .label rect{opacity:0.5;background-color:var(--nt-surface);fill:var(--nt-surface);}#de828f97dd8be .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#de828f97dd8be .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#de828f97dd8be .node .neo-node{stroke:var(--nt-accent);}#de828f97dd8be [data-look="neo"].node rect,#de828f97dd8be [data-look="neo"].cluster rect,#de828f97dd8be [data-look="neo"].node polygon{stroke:url(#de828f97dd8be-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#de828f97dd8be [data-look="neo"].swimlane.cluster rect{filter:none;}#de828f97dd8be [data-look="neo"].node path{stroke:url(#de828f97dd8be-gradient);stroke-width:1px;}#de828f97dd8be [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#de828f97dd8be [data-look="neo"].node .neo-line path{stroke:var(--nt-accent);filter:none;}#de828f97dd8be [data-look="neo"].node circle{stroke:url(#de828f97dd8be-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#de828f97dd8be [data-look="neo"].node circle .state-start{fill:#000000;}#de828f97dd8be [data-look="neo"].icon-shape .icon{fill:url(#de828f97dd8be-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#de828f97dd8be [data-look="neo"].icon-shape .icon-neo path{stroke:url(#de828f97dd8be-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#de828f97dd8be :root{--mermaid-font-family:Arial,Helvetica,sans-serif;}</style><g><marker id="de828f97dd8be_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="de828f97dd8be_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="de828f97dd8be_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="de828f97dd8be_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="de828f97dd8be_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="de828f97dd8be_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="de828f97dd8be_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="de828f97dd8be_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="de828f97dd8be_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="de828f97dd8be_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="de828f97dd8be_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="de828f97dd8be_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M86.859,102L91.026,102C95.193,102,103.526,102,111.193,102C118.859,102,125.859,102,129.359,102L132.859,102" id="de828f97dd8be-L_pc_bn_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_pc_bn_0" data-points="W3sieCI6ODYuODU5Mzc1LCJ5IjoxMDJ9LHsieCI6MTExLjg1OTM3NSwieSI6MTAyfSx7IngiOjEzNi44NTkzNzUsInkiOjEwMn1d" data-look="classic" marker-end="url(#de828f97dd8be_flowchart-v2-pointEnd)"/><path d="M225.734,102L229.901,102C234.068,102,242.401,102,250.068,102C257.734,102,264.734,102,268.234,102L271.734,102" id="de828f97dd8be-L_bn_ac_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_bn_ac_0" data-points="W3sieCI6MjI1LjczNDM3NSwieSI6MTAyfSx7IngiOjI1MC43MzQzNzUsInkiOjEwMn0seyJ4IjoyNzUuNzM0Mzc1LCJ5IjoxMDJ9XQ==" data-look="classic" marker-end="url(#de828f97dd8be_flowchart-v2-pointEnd)"/><path d="M398.781,74.376L410.613,69.063C422.445,63.751,446.109,53.125,474.182,47.813C502.255,42.5,534.737,42.5,550.978,42.5L567.219,42.5" id="de828f97dd8be-L_ac_bd_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ac_bd_0" data-points="W3sieCI6Mzk4Ljc4MTI1LCJ5Ijo3NC4zNzU3NTE2ODAyMjYzOX0seyJ4Ijo0NjkuNzczNDM3NSwieSI6NDIuNX0seyJ4Ijo1NzEuMjE4NzUsInkiOjQyLjV9XQ==" data-look="classic" marker-end="url(#de828f97dd8be_flowchart-v2-pointEnd)"/><path d="M700.922,42.5L710.164,42.5C719.406,42.5,737.891,42.5,750.633,42.5C763.375,42.5,770.375,42.5,773.875,42.5L777.375,42.5" id="de828f97dd8be-L_bd_cs_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_bd_cs_0" data-points="W3sieCI6NzAwLjkyMTg3NSwieSI6NDIuNX0seyJ4Ijo3NTYuMzc1LCJ5Ijo0Mi41fSx7IngiOjc4MS4zNzUsInkiOjQyLjV9XQ==" data-look="classic" marker-end="url(#de828f97dd8be_flowchart-v2-pointEnd)"/><path d="M398.781,129.624L410.613,134.937C422.445,140.249,446.109,150.875,469.107,156.187C492.104,161.5,514.435,161.5,525.6,161.5L536.766,161.5" id="de828f97dd8be-L_ac_stop_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ac_stop_0" data-points="W3sieCI6Mzk4Ljc4MTI1LCJ5IjoxMjkuNjI0MjQ4MzE5NzczNn0seyJ4Ijo0NjkuNzczNDM3NSwieSI6MTYxLjV9LHsieCI6NTQwLjc2NTYyNSwieSI6MTYxLjV9XQ==" data-look="classic" marker-end="url(#de828f97dd8be_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_pc_bn_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_bn_ac_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(469.7734375, 42.5)"><g class="label" data-id="L_ac_bd_0" transform="translate(-26.265625, -11.25)"><foreignObject width="52.53125" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>All pass</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_bd_cs_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(469.7734375, 161.5)"><g class="label" data-id="L_ac_stop_0" transform="translate(-45.9921875, -11.25)"><foreignObject width="91.984375" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>Lying still fails</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="de828f97dd8be-flowchart-pc-0" data-look="classic" transform="translate(47.4296875, 102)"><rect class="basic label-container" style="" x="-39.4296875" y="-34.5" width="78.859375" height="69"/><g class="label" style="" transform="translate(-15.4296875, -22.5)"><rect/><foreignObject width="30.859375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>PC<br />logic</p></span></div></foreignObject></g></g><g class="node default" id="de828f97dd8be-flowchart-bn-1" data-look="classic" transform="translate(181.296875, 102)"><rect class="basic label-container" style="" x="-44.4375" y="-34.5" width="88.875" height="69"/><g class="label" style="" transform="translate(-20.4375, -22.5)"><rect/><foreignObject width="40.875" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>BN<br />bench</p></span></div></foreignObject></g></g><g class="node default" id="de828f97dd8be-flowchart-ac-2" data-look="classic" transform="translate(337.2578125, 102)"><rect class="basic label-container" style="" x="-61.5234375" y="-34.5" width="123.046875" height="69"/><g class="label" style="" transform="translate(-37.5234375, -22.5)"><rect/><foreignObject width="75.046875" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>AC<br />in the room</p></span></div></foreignObject></g></g><g class="node default" id="de828f97dd8be-flowchart-bd-4" data-look="classic" transform="translate(636.0703125, 42.5)"><rect class="basic label-container" style="" x="-64.8515625" y="-34.5" width="129.703125" height="69"/><g class="label" style="" transform="translate(-40.8515625, -22.5)"><rect/><foreignObject width="81.703125" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>BD<br />circuit board</p></span></div></foreignObject></g></g><g class="node default" id="de828f97dd8be-flowchart-cs-5" data-look="classic" transform="translate(821.21875, 42.5)"><rect class="basic label-container" style="" x="-39.84375" y="-34.5" width="79.6875" height="69"/><g class="label" style="" transform="translate(-15.84375, -22.5)"><rect/><foreignObject width="31.6875" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>CS<br />case</p></span></div></foreignObject></g></g><g class="node default" id="de828f97dd8be-flowchart-stop-7" data-look="classic" transform="translate(636.0703125, 161.5)"><rect class="basic label-container" style="" x="-95.3046875" y="-34.5" width="190.609375" height="69"/><g class="label" style="" transform="translate(-71.3046875, -22.5)"><rect/><foreignObject width="142.609375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Stop<br />choose another radar</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="de828f97dd8be-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="de828f97dd8be-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="de828f97dd8be-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--nt-accent)" stop-opacity="1"/><stop offset="100%" stop-color="var(--nt-border-strong)" stop-opacity="1"/></linearGradient></svg></div><figcaption>The order to test in</figcaption></figure>
+
+<p>Write down pass or fail, and the settings used. This project is public, so leave out names, dates and times of day.</p>
+<h2 id="pc-logic">PC: logic<a class="headerlink" href="#pc-logic" title="Permanent link">#</a></h2>
+<p>Run <code>bash test/run.sh</code>. It needs only a C++ compiler, and takes a few seconds. It stops at the first failure.</p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Case</th>
+<th>What must hold</th>
+<th>Test file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC-01</td>
+<td>The room turns on at once, holds through short gaps, and turns off after its delay. Close needs 3 seconds, so walking past does not count</td>
+<td><code>test_presence_logic.cpp</code></td>
+</tr>
+<tr>
+<td>PC-02</td>
+<td>LD2412 and LD2450 messages are read correctly, also when they are split, noisy or damaged</td>
+<td><code>test_radar_frames.cpp</code></td>
+</tr>
+<tr>
+<td>PC-03</td>
+<td>The radar set-up sends the right commands, and restarts the radar only when needed</td>
+<td><code>test_radar_setup.cpp</code></td>
+</tr>
+<tr>
+<td>PC-04</td>
+<td>A radar left silent by a restart is brought back, and is then left alone</td>
+<td><code>test_radar.cpp</code></td>
+</tr>
+<tr>
+<td>PC-05</td>
+<td>SHT41, BH1750 and SCD41 bytes become the right values, and a bad checksum changes nothing</td>
+<td><code>test_sensor_math.cpp</code></td>
+</tr>
+<tr>
+<td>PC-06</td>
+<td>The heat correction is right, has a limit, and refuses to learn too early</td>
+<td><code>test_climate_logic.cpp</code></td>
+</tr>
+<tr>
+<td>PC-07</td>
+<td>The saved module list survives a loose cable, and changes only on request</td>
+<td><code>test_modules_logic.cpp</code></td>
+</tr>
+<tr>
+<td>PC-08</td>
+<td>Settings have safe defaults, and values out of range are refused</td>
+<td><code>test_settings_logic.cpp</code></td>
+</tr>
+<tr>
+<td>PC-09</td>
+<td>Typed commands are read correctly, and one that is too long is refused once</td>
+<td><code>test_line_reader.cpp</code></td>
+</tr>
+<tr>
+<td>PC-10</td>
+<td>A short press does nothing, 3 to 10 seconds changes the mode, and over 10 seconds clears the network</td>
+<td><code>test_button_logic.cpp</code></td>
+</tr>
+<tr>
+<td>PC-11</td>
+<td>Wi-Fi falls back to the unit's own network, and a password is never repeated</td>
+<td><code>test_wifi_logic.cpp</code></td>
+</tr>
+<tr>
+<td>PC-12</td>
+<td>Only one radio mode starts, and a mode change waits for the restart</td>
+<td><code>test_unit.cpp</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bn-on-the-bench">BN: on the bench<a class="headerlink" href="#bn-on-the-bench" title="Permanent link">#</a></h2>
+<p>Wire the parts as shown for the breadboard. Commands are typed in the settings page or a serial window.</p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Case</th>
+<th>Do this</th>
+<th>It passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BN-01</td>
+<td>Compare the 5V and GND names on the radar with the wiring table, before power</td>
+<td>They match</td>
+</tr>
+<tr>
+<td>BN-02</td>
+<td>Measure the USB current with the radar running</td>
+<td>Below 700 mA</td>
+</tr>
+<tr>
+<td>BN-03</td>
+<td>Send <code>watch on</code>, and walk to 1, 2 and 4 m</td>
+<td>Each distance is within 0.5 m</td>
+</tr>
+<tr>
+<td>BN-04</td>
+<td>Unplug the radar's TX wire</td>
+<td><code>status</code> shows the fault <code>ld2412</code> within 10 s, and the room still follows OUT</td>
+</tr>
+<tr>
+<td>BN-05</td>
+<td>Hold a flat 0.8 mm print in front of the radar, at 6 mm</td>
+<td>The readings do not change</td>
+</tr>
+<tr>
+<td>BN-06</td>
+<td>Compare temperature and humidity with a thermometer and hygrometer you trust, after <code>learn</code></td>
+<td>Within 0.5 °C and 5 %</td>
+</tr>
+<tr>
+<td>BN-07</td>
+<td>Cover the light sensor completely</td>
+<td><code>lux</code> is 0, with no error</td>
+</tr>
+<tr>
+<td>BN-08</td>
+<td>Pull out the light sensor's cable, then refit it</td>
+<td>Fault <code>bh1750</code> within 30 s, and gone within 30 s of refitting</td>
+</tr>
+<tr>
+<td>BN-09</td>
+<td>Pair with Home Assistant over Thread</td>
+<td>Occupancy, temperature, humidity and light appear</td>
+</tr>
+<tr>
+<td>BN-10</td>
+<td>Set <code>close_enabled</code> to 1, restart, and pair again</td>
+<td>A second occupancy sensor appears</td>
+</tr>
+<tr>
+<td>BN-11</td>
+<td>Restart the unit, then the border router</td>
+<td>It reconnects within 5 minutes each time, without pairing</td>
+</tr>
+<tr>
+<td>BN-12</td>
+<td>Send <code>unpair confirm</code>, then <code>get</code></td>
+<td>The pairing is gone, and the settings remain</td>
+</tr>
+<tr>
+<td>BN-13</td>
+<td>Change a setting on the page over USB, and restart</td>
+<td>The new value is still there</td>
+</tr>
+<tr>
+<td>BN-14</td>
+<td>Hold the button for 5 s</td>
+<td>The light blinks, and the unit's own Wi-Fi appears</td>
+</tr>
+<tr>
+<td>BN-15</td>
+<td>Join your home Wi-Fi from the page, and restart</td>
+<td>The page opens at its <code>.local</code> name. A wrong password gives 401</td>
+</tr>
+<tr>
+<td>BN-16</td>
+<td>Switch the home Wi-Fi off for 2 minutes, then on</td>
+<td>The unit's own Wi-Fi appears, then goes away</td>
+</tr>
+<tr>
+<td>BN-17</td>
+<td>Load the page on a phone while <code>watch on</code> runs</td>
+<td>No gap between readings is over 0.5 s</td>
+</tr>
+<tr>
+<td>BN-18</td>
+<td>Hold the button for 10 s in each mode</td>
+<td>Only the network details are cleared</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the optional CO2 sensor, also check that it reads 400 to 500 ppm by an open window, and that the 3V3 pin never falls below 3.1 V.</p>
+<h2 id="ac-in-the-room">AC: in the room<a class="headerlink" href="#ac-in-the-room" title="Permanent link">#</a></h2>
+<p>These decide whether the design works. Do not order a circuit board until all of them pass.</p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Case</th>
+<th>Do this</th>
+<th>It passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-01</td>
+<td>Sit still at the mirror or desk for 30 minutes</td>
+<td>Room never turns off, nor close if it is on</td>
+</tr>
+<tr>
+<td>AC-02</td>
+<td>Lie still in bed for 60 minutes</td>
+<td>Room never turns off</td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td>Sit down in the close seat 20 times</td>
+<td>Close turns on 20 times, within 5 s</td>
+</tr>
+<tr>
+<td>AC-04</td>
+<td>Walk past the seat 20 times</td>
+<td>Close never turns on</td>
+</tr>
+<tr>
+<td>AC-05</td>
+<td>One person in bed, another in the seat</td>
+<td>Close turns on and stays on</td>
+</tr>
+<tr>
+<td>AC-06</td>
+<td>Leave the room empty for 60 minutes, with a fan on</td>
+<td>Room never turns on</td>
+</tr>
+<tr>
+<td>AC-07</td>
+<td>Leave it paired for 48 hours</td>
+<td>Thread is never lost for more than 5 minutes</td>
+</tr>
+<tr>
+<td>AC-08</td>
+<td>Run a large download over Wi-Fi nearby</td>
+<td>Reports still arrive within 2 s</td>
+</tr>
+<tr>
+<td>AC-09</td>
+<td>Use a trial mirror light rule for two days</td>
+<td>The light does what you expect</td>
+</tr>
+</tbody>
+</table></div>
+<p>If AC-02 fails after tuning, stop and go back to ADR-004.</p>
+<h2 id="bd-circuit-board">BD: circuit board<a class="headerlink" href="#bd-circuit-board" title="Permanent link">#</a></h2>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Case</th>
+<th>Do this</th>
+<th>It passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-01</td>
+<td>Lay the real modules and button on a print of the board at 100 % size, before ordering</td>
+<td>Every pin meets its hole</td>
+</tr>
+<tr>
+<td>BD-02</td>
+<td>Look at the finished board</td>
+<td>No bridges, and the long leg of each 100 uF capacitor is at <code>+</code></td>
+</tr>
+<tr>
+<td>BD-03</td>
+<td>Measure between +5V, +3V3 and GND with no modules fitted</td>
+<td>None are joined</td>
+</tr>
+<tr>
+<td>BD-04</td>
+<td>Fit only the XIAO, and connect USB</td>
+<td>5 V and 3.3 V on the test pads</td>
+</tr>
+<tr>
+<td>BD-05</td>
+<td>Fit the radar and sensors, and send <code>rescan</code></td>
+<td><code>status</code> lists every module, with no faults</td>
+</tr>
+<tr>
+<td>BD-06</td>
+<td>Press the button</td>
+<td>The light shows through for as long as you hold it</td>
+</tr>
+<tr>
+<td>BD-07</td>
+<td>Run for 24 hours</td>
+<td>No restarts and no faults</td>
+</tr>
+<tr>
+<td>BD-08</td>
+<td>Repeat BN-02, BN-03 and BN-09</td>
+<td>Same results as on the breadboard</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cs-case">CS: case<a class="headerlink" href="#cs-case" title="Permanent link">#</a></h2>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Case</th>
+<th>Do this</th>
+<th>It passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CS-01</td>
+<td>Measure the sockets, the USB plug and the cable before you print</td>
+<td>Sockets 8.5 mm high; the plug fits a 9 x 23 mm opening; the cable is 3 to 5 mm thick</td>
+</tr>
+<tr>
+<td>CS-02</td>
+<td>Print the small cover, and repeat BN-03 through it</td>
+<td>The distances stay the same</td>
+</tr>
+<tr>
+<td>CS-03</td>
+<td>Fit the board and close the cover</td>
+<td>No part is pressed or bent</td>
+</tr>
+<tr>
+<td>CS-04</td>
+<td>Press the button cap 20 times</td>
+<td>It clicks and returns each time</td>
+</tr>
+<tr>
+<td>CS-05</td>
+<td>Press the button without holding the case</td>
+<td>The unit does not tip</td>
+</tr>
+<tr>
+<td>CS-06</td>
+<td>Pull the cable slowly, level and then up and back</td>
+<td>The unit slides, and does not tip</td>
+</tr>
+<tr>
+<td>CS-07</td>
+<td>Shake the unit gently</td>
+<td>Nothing rattles, and the washers stay put</td>
+</tr>
+<tr>
+<td>CS-08</td>
+<td>Run for 3 hours with the cover on</td>
+<td>The corrected temperature is within 0.5 °C of a trusted thermometer</td>
+</tr>
+<tr>
+<td>CS-09</td>
+<td>Large case: shine a light at the window, then cover it</td>
+<td><code>lux</code> rises, then falls</td>
+</tr>
+<tr>
+<td>CS-10</td>
+<td>With an LD2450: compare its distances with the cover on and off</td>
+<td>They stay the same</td>
+</tr>
+</tbody>
+</table></div>
+        <p class="nt-docs-edit"><a href="https://github.com/markbac/presence-sensor/edit/breadboard/docs/testing/test_cases.md">Edit this page</a></p>
+        <nav class="nt-docs-turn" aria-label="Previous and next page">
+          <a rel="prev" href="../ld2450/"><span>Previous</span>LD2450 messages</a>
+          <a rel="next" href="../glossary/"><span>Next</span>Glossary</a>
+        </nav>
+      </article>
+      <aside class="nt-docs-toc" aria-label="On this page"><div class="nt-kicker">On this page</div><ul>
+  <li><a href="#pc-logic">PC: logic</a></li>
+  <li><a href="#bn-on-the-bench">BN: on the bench</a></li>
+  <li><a href="#ac-in-the-room">AC: in the room</a></li>
+  <li><a href="#bd-circuit-board">BD: circuit board</a></li>
+  <li><a href="#cs-case">CS: case</a></li>
+</ul></aside>
+    </div>
+    <footer class="nt-docs-foot">Documents and firmware: MIT. Hardware design: CERN-OHL-P-2.0.</footer>
+  </main>
+  <dialog class="nt-dialog nt-docs-search" id="nt-search" aria-label="Search">
+    <label class="nt-sr-only" for="nt-search-input">Search these pages</label>
+    <input class="nt-input" id="nt-search-input" type="search" placeholder="Search these pages" autocomplete="off" spellcheck="false">
+    <p class="nt-hint" id="nt-search-state" role="status">Type a word or two.</p>
+    <div id="nt-search-results"></div>
+    <div class="nt-dialog-actions"><button type="button" class="nt-btn" data-nt-close>Close</button></div>
+  </dialog>
+</body>
+</html>
