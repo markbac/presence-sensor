@@ -1,0 +1,108 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-e2b8-7946-9eda-f25471126f49
+id: PHR-005
+parentId: 01a2d13f-e1f7-732a-bf4c-5d9d8595cb56
+title: Radar window
+version: 1.0.0
+content:
+  description: The case shall have a flat, solid plastic window 0.8 mm thick in front of each radar, with no metal, 
+    metallic paint or carbon fibre.
+  rationale: Thick or conducting material changes the radar readings.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: A flat print at 6 mm does not change the readings.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-05
+    title: Hold a flat 0.8 mm print in front of the radar, at 6 mm
+  uid: 01a2d13f-e2b8-7b55-a076-24d2ae14351c
+- id: AC-2
+  text: The LD2412 reads the same through the cover.
+  links:
+  - system: test_management
+    type: test_case
+    ref: CS-02
+    title: Print the small cover, and repeat BN-03 through it
+  uid: 01a2d13f-e2b8-7111-a496-955a8b026799
+- id: AC-3
+  text: An LD2450 reads the same through the cover.
+  links:
+  - system: test_management
+    type: test_case
+    ref: CS-10
+    title: 'With an LD2450: compare its distances with the cover on and off'
+  uid: 01a2d13f-e2b8-771e-87bc-11c16a715d17
+status: draft
+priority: critical
+req_type: physical
+domain: hardware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-016
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:b623f17ed5f5b8817c962bd2724afffd365337a704901a963d92c2257dc6a801
+created: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T12:35:54Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:54Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

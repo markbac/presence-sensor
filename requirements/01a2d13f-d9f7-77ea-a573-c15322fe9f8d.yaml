@@ -1,0 +1,100 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-d9f7-77ea-a573-c15322fe9f8d
+id: PR-008
+parentId: 01a2d13f-d9ab-7377-b40f-313cb2541b75
+title: Temperature and humidity accuracy
+version: 1.0.0
+content:
+  description: After learn temp, the unit shall report the room temperature to within 0.5 °C, and the relative humidity 
+    to within 5 %, of a trusted instrument.
+  rationale: The case is warmer than the room, so the raw values are not good enough.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: Within the limits on the breadboard.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-06
+    title: Compare temperature and humidity with a thermometer and hygrometer you trust, after `learn`
+  uid: 01a2d13f-d9f7-7ab0-b247-677616287b8f
+- id: AC-2
+  text: Temperature within 0.5 °C after 3 hours in the closed case.
+  links:
+  - system: test_management
+    type: test_case
+    ref: CS-08
+    title: Run for 3 hours with the cover on
+  uid: 01a2d13f-d9f7-74cc-8ed0-4b010a94e31a
+status: draft
+priority: high
+req_type: performance
+domain: system
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Measured result recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/superpowers/specs/2026-12-28-presence-sensor-design.md; ADR-012
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:495ca635e9f1fd1305e30189ec41bc3d702d457c3a2366888e4e9b1d4bfed30f
+created: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T12:35:52Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:52Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

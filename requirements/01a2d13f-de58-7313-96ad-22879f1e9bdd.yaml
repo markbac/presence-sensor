@@ -1,0 +1,91 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-de58-7313-96ad-22879f1e9bdd
+id: PR-011
+parentId: 01a2d13f-dbfd-7975-abee-7aa031bf2923
+title: The page does not hold up sensing
+version: 1.0.0
+content:
+  description: In Wi-Fi mode, the gap between radar readings shall stay at 0.5 seconds or less while a page loads.
+  rationale: A slow phone must not delay a light.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: No longer gap in watch on.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-17
+    title: Load the page on a phone while `watch on` runs
+  uid: 01a2d13f-de58-7cc0-931b-3ccdc0e3a078
+status: draft
+priority: medium
+req_type: performance
+domain: firmware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Measured result recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-015
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:90c7de1a67d0ea5bda3921c56665667bed64e68a1841134772cc3ffa886a7dba
+created: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T12:35:53Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:53Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

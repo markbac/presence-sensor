@@ -8,6 +8,7 @@ import posixpath
 import re
 from pathlib import Path
 
+import yaml
 from mkdocs.exceptions import PluginError
 from mkdocs.structure.files import File
 
@@ -24,6 +25,8 @@ PAGES = {
     "docs/api/00_interfaces.md": "reference/index.md",
     "docs/testing/test_cases.md": "reference/test-cases.md",
     "docs/glossary.yml": "reference/glossary.md",
+    "requirements": "reference/requirements.md",
+    "hardware/parts.md": "build/parts.md",
     "hardware/pcb/README.md": "build/board.md",
     "hardware/enclosure/README.md": "build/case.md",
     "hardware/pcb": "build/board.md",
@@ -45,8 +48,8 @@ REPLACE = {
     "docs/architecture/00_introduction.md": [
         ("The serial, web, radar and Matter interfaces are in the interface specification, `docs/api`. ",
          "The serial, web, radar and Matter interfaces are in the [reference](../reference/index.md). "),
-        ("The agreed requirements are in `docs/superpowers/specs/2026-12-28-presence-sensor-design.md`.",
-         f"The agreed requirements are in the [design specification]({GITHUB}docs/superpowers/specs/2026-12-28-presence-sensor-design.md)."),
+        ("The design as first agreed is in `docs/superpowers/specs/2026-12-28-presence-sensor-design.md`.",
+         f"The design as first agreed is in the [design specification]({GITHUB}docs/superpowers/specs/2026-12-28-presence-sensor-design.md)."),
         ("The C4 chapters that follow are generated from `docs/architecture/workspace.dsl`. Change the model, not those chapters.\n",
          "The [C4 model](c4.md) shows the parts and how they talk to each other.\n"),
     ],
@@ -155,6 +158,31 @@ def glossary():
     return "# Glossary\n\n| Term | Meaning |\n|---|---|\n" + "\n".join(f"| {term} | {meaning} |" for term, meaning in words)
 
 
+def requirements():
+    """One page from the Groma files in requirements/, each need followed by the requirements under it."""
+    items = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in (REPO / "requirements").glob("*.yaml")]
+    items = sorted((i for i in items if not i.get("deleted")), key=lambda i: i["id"])
+    passed = sum(i["verification"]["status"] == "passed" for i in items)
+    needs = [i for i in items if i["req_type"] == "stakeholder_need"]
+    lost = [i["id"] for i in items if i not in needs and i.get("parentId") not in {n["uid"] for n in needs}]
+    if lost:
+        raise PluginError(f"wiki/hooks.py: these requirements are not under a need: {lost}")
+    out = ["# Requirements", "", f"What the sensor must do: {len(needs)} needs, and {len(items) - len(needs)} requirements that meet them. "
+           f"{passed} are covered by tests that pass on a PC. The others have not been checked yet.", "",
+           "This page is made from the [Groma](https://github.com/markbac/groma) files in the project, so change them there. "
+           "The numbers such as AC-01 are [test cases](test-cases.md).", ""]
+    for need in needs:
+        out += [f"## {need['id']}: {need['title']}", "", need["content"]["description"], "", f"*Why:* {need['content']['rationale']}", ""]
+        for item in (i for i in items if i["parentId"] == need["uid"]):
+            state = "passed on a PC" if item["verification"]["status"] == "passed" else item["verification"]["status"].replace("_", " ")
+            out += [f"### {item['id']}: {item['title']}", "", item["content"]["description"], "", f"*Why:* {item['content']['rationale']}", ""]
+            for rule in item["acceptance_criteria"]:
+                cases = ", ".join(link["ref"] for link in rule["links"])
+                out.append(f"- {rule['text']}" + (f" ({cases})" if cases else ""))
+            out += ["", f"Priority: {item['priority']}. Checked by: {item['verification_method']}, {state}.", ""]
+    return "\n".join(out)
+
+
 def on_files(files, config):
     def add(page, text, source=None):
         made = File.generated(config, page, content=relink(text, source, page) if source else text)
@@ -176,6 +204,7 @@ def on_files(files, config):
         add(f"design/decisions/{path.name}", decision(path), source)
     add("design/decisions/index.md", decision_index())
     add("reference/glossary.md", glossary())
+    add("reference/requirements.md", requirements())
     add("design/c4.md", c4_page())
     for source, picture in PICTURES.items():
         if source.startswith("docs/"):

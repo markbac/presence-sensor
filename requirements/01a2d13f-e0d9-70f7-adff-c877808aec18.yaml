@@ -1,0 +1,102 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-e0d9-70f7-adff-c877808aec18
+id: CON-003
+parentId: 01a2d13f-e094-7628-a51a-93d980008d4f
+title: Powered from the ESP32 board
+version: 1.0.0
+content:
+  description: One USB-C cable on the XIAO shall power the whole unit, which shall have no other supply or regulator and
+    shall draw less than 700 mA.
+  rationale: The builder does not want to make a power supply.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: Less than 700 mA with the radar running.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-02
+    title: Measure the USB current with the radar running
+  uid: 01a2d13f-e0d9-7cb8-9c10-3eae6f8dc2d6
+- id: AC-2
+  text: No supply pins are joined, and both voltages are right.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BD-03
+    title: Measure between +5V, +3V3 and GND with no modules fitted
+  - system: test_management
+    type: test_case
+    ref: BD-04
+    title: Fit only the XIAO, and connect USB
+  uid: 01a2d13f-e0d9-79f9-aedb-e08701fee743
+status: draft
+priority: critical
+req_type: constraint
+domain: hardware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Constraint confirmed with the owner
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-002
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:35b9ab0fac0677aac6ff026905d25c991994eb0bece2c316cddab17c235010d3
+created: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T12:35:54Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:54Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

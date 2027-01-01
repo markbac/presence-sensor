@@ -1,0 +1,92 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-d5ed-7517-b69e-f0884dc1c74a
+id: PR-001
+parentId: 01a2d13f-d4ba-79e5-963c-bbeaf188a108
+title: Holds someone sitting still
+version: 1.0.0
+content:
+  description: The unit shall report the room as occupied for the whole of 30 minutes while a person sits still at the 
+    desk or mirror.
+  rationale: This is the main job of the sensor.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: No change to empty in 30 minutes.
+  links:
+  - system: test_management
+    type: test_case
+    ref: AC-01
+    title: Sit still at the mirror or desk for 30 minutes
+  uid: 01a2d13f-d5ed-75f1-aa5f-089d3de2c215
+status: draft
+priority: critical
+req_type: performance
+domain: system
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Measured result recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/superpowers/specs/2026-12-28-presence-sensor-design.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:a0ca6ff126cd37660133d7c52785b7504eeec23f0beddc2a590095d903d7134d
+created: '2027-01-01T12:35:51Z'
+last_modified: '2027-01-01T12:35:51Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:51Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

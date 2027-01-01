@@ -1,0 +1,80 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-d9ab-7377-b40f-313cb2541b75
+id: SN-003
+parentId:
+title: Know the air and light in the room
+version: 1.0.0
+content:
+  description: As the user, I want the temperature and humidity of the room, and light level or CO2 where I fit those 
+    sensors.
+  rationale: The unit is in the room already, so it can report these as well.
+  extended_description: ''
+acceptance_criteria: []
+status: draft
+priority: high
+req_type: stakeholder_need
+domain: business
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist: []
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/superpowers/specs/2026-12-28-presence-sensor-design.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: demonstration
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:10eb0f8342598323182e1b75394ee28357a7e121c3da9aaab36be1cbb7dda1ce
+created: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T12:35:52Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:52Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

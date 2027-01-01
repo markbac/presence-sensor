@@ -1,0 +1,85 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-e574-7b88-a34a-4afc773c6b6d
+id: CON-006
+parentId: 01a2d13f-e353-7be1-833d-37ea5f511a59
+title: Updates by USB
+version: 1.0.0
+content:
+  description: Version 1 shall be updated by USB, and the firmware image shall fit in one 3 MB slot.
+  rationale: Matter over Thread does not fit twice in 4 MB.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: The build reports an image below 3 MB.
+  links: []
+  uid: 01a2d13f-e574-7bb8-9c18-d02cc22ba9bf
+status: draft
+priority: medium
+req_type: constraint
+domain: firmware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Constraint confirmed with the owner
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-011
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: analysis
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:ce6c91e60d887968eec19e669d379a16d55a409daf29610d3e192b2b7ec35ab9
+created: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T12:35:55Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:55Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

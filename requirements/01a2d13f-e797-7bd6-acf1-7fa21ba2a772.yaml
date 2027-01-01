@@ -1,0 +1,99 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-e797-7bd6-acf1-7fa21ba2a772
+id: SR-002
+parentId: 01a2d13f-e714-776f-bd57-718134afa948
+title: Never repeats the Wi-Fi password
+version: 1.0.0
+content:
+  description: The unit shall not show the home Wi-Fi password in any reply.
+  rationale: A reply may be copied or seen by others.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: No reply repeats the password.
+  links:
+  - system: test_management
+    type: test_case
+    ref: PC-11
+    title: Wi-Fi falls back to the unit's own network, and a password is never repeated
+  uid: 01a2d13f-e797-725b-9cb4-ab316434f07e
+status: draft
+priority: critical
+req_type: security
+domain: security
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Security review completed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/api/00_interfaces.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: passed
+  verified_date: '2027-01-01T00:00:00Z'
+  note: PC-11 passed on a PC with test/run.sh. Not run on a real unit.
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:fce7f432246c14b5d9423fd7ed6cbf62b723153c012fa2ff6ea91291b719c7b0
+created: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T12:35:55Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:55Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T12:35:55Z'
+  modified_by: groma
+  summary: PC test result.
+  commit_sha:
+  change_ref:

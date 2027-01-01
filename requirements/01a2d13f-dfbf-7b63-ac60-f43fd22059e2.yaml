@@ -1,0 +1,100 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-dfbf-7b63-ac60-f43fd22059e2
+id: IR-003
+parentId: 01a2d13f-df05-792a-8a08-2fc689e52699
+title: Plug-in modules
+version: 1.0.0
+content:
+  description: Each module shall connect by a plug or socket. The radars shall use sockets on the board, and the I2C 
+    sensors a 4-pin JST-SH plug in the Qwiic order.
+  rationale: A module can be swapped or added without soldering it to the board.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: The names on the radar match the wiring table.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-01
+    title: Compare the 5V and GND names on the radar with the wiring table, before power
+  uid: 01a2d13f-dfbf-79dc-a00c-c38b976baa8b
+- id: AC-2
+  text: Every fitted module is found.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BD-05
+    title: Fit the radar and sensors, and send `rescan`
+  uid: 01a2d13f-dfbf-76a2-add5-0fbbf31e4c32
+status: draft
+priority: high
+req_type: interface
+domain: hardware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Interface partners agreed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-001, ADR-010
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:4e491c87d665971b7ce51e959c909d40c165f687139c0155225b9d405a3cb60f
+created: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T12:35:53Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:53Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

@@ -153,6 +153,8 @@ The radars use about 210 mA on average with both fitted. The maker asks for a su
 
 ## Parts
 
+The [parts list](https://github.com/markbac/presence-sensor/blob/breadboard/hardware/parts.md) gives the data sheet, a UK stockist and the price of each.
+
 | Ref | Part | Small | Large |
 |---|---|---|---|
 | U1 | Seeed XIAO ESP32-C6 and two rows of 7 sockets, 2.54 mm, 8.5 mm high | 1 | 1 |

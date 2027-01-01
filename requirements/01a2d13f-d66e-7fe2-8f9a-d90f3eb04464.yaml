@@ -1,0 +1,92 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-d66e-7fe2-8f9a-d90f3eb04464
+id: PR-003
+parentId: 01a2d13f-d4ba-79e5-963c-bbeaf188a108
+title: Ignores an empty room with a fan
+version: 1.0.0
+content:
+  description: The unit shall report the room as empty for the whole of 60 minutes while the room is empty and a fan 
+    runs.
+  rationale: A false trigger would turn on lights in an empty room.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: No change to occupied in 60 minutes.
+  links:
+  - system: test_management
+    type: test_case
+    ref: AC-06
+    title: Leave the room empty for 60 minutes, with a fan on
+  uid: 01a2d13f-d66e-7452-97f0-9fa79e3a1be0
+status: draft
+priority: high
+req_type: performance
+domain: system
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Measured result recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/superpowers/specs/2026-12-28-presence-sensor-design.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:1f76aff7e67cce49c0677749399f06edd562fd43ae45f395c602463b9a86ca49
+created: '2027-01-01T12:35:51Z'
+last_modified: '2027-01-01T12:35:51Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:51Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

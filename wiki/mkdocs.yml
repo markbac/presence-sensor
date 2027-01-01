@@ -73,6 +73,7 @@ nav:
       - Commands and settings: reference/commands.md
       - Web page and API: reference/web-api.md
       - Home Assistant rules: reference/rules.md
+      - Requirements: reference/requirements.md
       - LD2412 messages: reference/ld2412.md
       - LD2450 messages: reference/ld2450.md
       - Test cases: reference/test-cases.md

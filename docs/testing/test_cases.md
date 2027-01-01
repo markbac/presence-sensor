@@ -1,6 +1,6 @@
 # Test cases
 
-Each case has a number, what to do and what must happen. The PC cases run by themselves. The others need real parts.
+Each case has a number, what to do and what must happen. The PC cases run by themselves. The others need real parts. Each case belongs to one or more [requirements](../../requirements).
 
 | Group | Cases | State |
 |---|---|---|
@@ -25,7 +25,7 @@ Run `bash test/run.sh`. It needs only a C++ compiler, and takes a few seconds. I
 
 | Case | What must hold | Test file |
 |---|---|---|
-| PC-01 | The room turns on at once, holds through short gaps, and turns off after its delay. Close needs 3 seconds, so walking past does not count | `test_presence_logic.cpp` |
+| PC-01 | The room turns on at once, holds through short gaps, and turns off after its delay. Close needs 3 seconds, so walking past does not count. The seat distance is learnt only from steady readings | `test_presence_logic.cpp` |
 | PC-02 | LD2412 and LD2450 messages are read correctly, also when they are split, noisy or damaged | `test_radar_frames.cpp` |
 | PC-03 | The radar set-up sends the right commands, and restarts the radar only when needed | `test_radar_setup.cpp` |
 | PC-04 | A radar left silent by a restart is brought back, and is then left alone | `test_radar.cpp` |

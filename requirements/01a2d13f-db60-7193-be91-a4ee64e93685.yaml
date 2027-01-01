@@ -1,0 +1,97 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-db60-7193-be91-a4ee64e93685
+id: FR-013
+parentId: 01a2d13f-d9ab-7377-b40f-313cb2541b75
+title: CO2 level
+version: 1.0.0
+content:
+  description: With an SCD41 fitted, the unit shall report CO2 in ppm and an air quality level.
+  rationale: It tells people when to open a window.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: Sensor bytes become the right value.
+  links:
+  - system: test_management
+    type: test_case
+    ref: PC-05
+    title: SHT41, BH1750 and SCD41 bytes become the right values, and a bad checksum changes nothing
+  uid: 01a2d13f-db60-7fdc-9186-00a0dcf94d0e
+- id: AC-2
+  text: The sensor reads 400 to 500 ppm by an open window.
+  links: []
+  uid: 01a2d13f-db60-7dbd-87a3-93b8139148c3
+status: draft
+priority: low
+req_type: functional
+domain: firmware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Verification method executed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-013
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:24999cc40e2c8594bd89aaf755053f164a3b9b0f79f97e8f404b250bea844de6
+created: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T12:35:52Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:52Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

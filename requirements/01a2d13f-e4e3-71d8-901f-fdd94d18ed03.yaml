@@ -1,0 +1,102 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-e4e3-71d8-901f-fdd94d18ed03
+id: FR-019
+parentId: 01a2d13f-e353-7be1-833d-37ea5f511a59
+title: Light shows the button is held
+version: 1.0.0
+content:
+  description: The light on the XIAO shall blink from 3 seconds and stay on from 10 seconds while the button is held, 
+    and shall be off at all other times.
+  rationale: The user can tell when to let go, and a bedroom stays dark.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: The light follows the length of the press.
+  links:
+  - system: test_management
+    type: test_case
+    ref: PC-10
+    title: A short press does nothing, 3 to 10 seconds changes the mode, and over 10 seconds clears the network
+  uid: 01a2d13f-e4e3-763c-beeb-10d5c5abb102
+- id: AC-2
+  text: The light shows through the case.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BD-06
+    title: Press the button
+  uid: 01a2d13f-e4e3-73b1-885e-c777ba05edd1
+status: draft
+priority: medium
+req_type: functional
+domain: firmware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Verification method executed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/architecture/04_firmware.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:23365861377aba64019b0674b8a5d8195cde79fe52fa7b5b51648dec8a1dbadb
+created: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T12:35:55Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:55Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

@@ -1,0 +1,79 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-e5c1-723d-bbb8-4063390c0780
+id: SN-009
+parentId:
+title: Keeps working and shows its faults
+version: 1.0.0
+content:
+  description: As the user, I want the unit to recover by itself, and to tell me when a part has failed.
+  rationale: 'Proposed during the design: the user did not ask for it in these words.'
+  extended_description: ''
+acceptance_criteria: []
+status: draft
+priority: high
+req_type: stakeholder_need
+domain: business
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist: []
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/architecture/04_firmware.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: demonstration
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:b97610887d509c878f6b9eba9ca40e1b2dfa1b53a96b71755b7efacd7bf0afdf
+created: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T12:35:55Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:55Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

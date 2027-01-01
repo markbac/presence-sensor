@@ -1,0 +1,26 @@
+schema_version: 1.0.0
+type: product
+tool_version: 0.9.0
+uid: 01a2d13d-4837-72be-8f8c-183c07ad24f4
+id: presence-sensor
+title: Presence sensor
+version: 1.0.0
+content:
+  description: ''
+modules: []
+root_requirements:
+- uid: 01a2d13f-d4ba-79e5-963c-bbeaf188a108
+- uid: 01a2d13f-d778-79aa-93b6-174caddcc098
+- uid: 01a2d13f-d9ab-7377-b40f-313cb2541b75
+- uid: 01a2d13f-dbfd-7975-abee-7aa031bf2923
+- uid: 01a2d13f-df05-792a-8a08-2fc689e52699
+- uid: 01a2d13f-e094-7628-a51a-93d980008d4f
+- uid: 01a2d13f-e1f7-732a-bf4c-5d9d8595cb56
+- uid: 01a2d13f-e353-7be1-833d-37ea5f511a59
+- uid: 01a2d13f-e5c1-723d-bbb8-4063390c0780
+- uid: 01a2d13f-e714-776f-bd57-718134afa948
+display_order: []
+content_hash: sha256:babbdf6bb5df84ea3f2c24ee2e8a1091fbdf935ddb3052bfca99ef94e87979f6
+created: '2027-01-01T12:33:04Z'
+last_modified: '2027-01-01T12:35:55Z'
+history: []

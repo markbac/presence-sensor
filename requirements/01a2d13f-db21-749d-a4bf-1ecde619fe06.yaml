@@ -1,0 +1,102 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-db21-749d-a4bf-1ecde619fe06
+id: FR-012
+parentId: 01a2d13f-d9ab-7377-b40f-313cb2541b75
+title: Light level
+version: 1.0.0
+content:
+  description: With a BH1750 fitted, the unit shall report the light level, and shall report 0 lux in its own status 
+    when the sensor is covered.
+  rationale: Home Assistant can then tell when it is dark.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: A covered sensor reads 0, without an error.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-07
+    title: Cover the light sensor completely
+  uid: 01a2d13f-db21-7db9-8b0d-e3f8125d6199
+- id: AC-2
+  text: The reading rises and falls behind the window of the large case.
+  links:
+  - system: test_management
+    type: test_case
+    ref: CS-09
+    title: 'Large case: shine a light at the window, then cover it'
+  uid: 01a2d13f-db21-7ef2-b9c4-1080386f0144
+status: draft
+priority: medium
+req_type: functional
+domain: firmware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Verification method executed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/superpowers/specs/2026-12-28-presence-sensor-design.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:9213db8280ed699484797aad0fc577e4f1a3ecc1fc7aeddf7fdb374c3c9e8654
+created: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T12:35:52Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:52Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

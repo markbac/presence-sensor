@@ -43,7 +43,7 @@ The logo is 0.5 mm deep. For a second colour, change the filament at that height
 | Stick-on rubber feet, 10 x 3 mm | 4 | 4 |
 | USB-C cable with a right-angle plug, 3 to 5 mm thick | 1 | 1 |
 
-Any steel that fills the foot will do. A lighter foot tips more easily.
+Stockists are in the [parts list](../parts.md#to-build-the-case). Any steel that fills the foot will do. A lighter foot tips more easily.
 
 The cable must leave the plug along its wide side, so that it points down when plugged in.
 

@@ -1,0 +1,80 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-e353-7be1-833d-37ea5f511a59
+id: SN-008
+parentId:
+title: Easy to set up and change
+version: 1.0.0
+content:
+  description: As the user, I want to set the unit up from a web page, over USB or Wi-Fi, and to change its mode with a 
+    button.
+  rationale: No special program should be needed.
+  extended_description: ''
+acceptance_criteria: []
+status: draft
+priority: high
+req_type: stakeholder_need
+domain: business
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist: []
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-009, ADR-015
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: demonstration
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:c180740a1b50af38ed150a3e383b7d05b6a84bb7253aecdbeab0897a0b9a2539
+created: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T12:35:54Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:54Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

@@ -1,0 +1,100 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-dc70-7b77-be8f-835588c80b28
+id: IR-001
+parentId: 01a2d13f-dbfd-7975-abee-7aa031bf2923
+title: Matter endpoints
+version: 1.0.0
+content:
+  description: In Thread mode, the unit shall offer room occupancy, temperature and humidity as Matter endpoints, and 
+    light, close occupancy and air quality when they are fitted or turned on.
+  rationale: Home Assistant finds them by itself.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: The fitted sensors appear in Home Assistant.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-09
+    title: Pair with Home Assistant over Thread
+  uid: 01a2d13f-dc70-79b9-81df-5a55566789e0
+- id: AC-2
+  text: The same is true on the circuit board.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BD-08
+    title: Repeat BN-02, BN-03 and BN-09
+  uid: 01a2d13f-dc70-721a-a5ac-4eb630f1f3e5
+status: draft
+priority: critical
+req_type: interface
+domain: comms
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Interface partners agreed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/api/00_interfaces.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:70fc62b376fbf989f874259a314eb7a12ff3b6d9fd3f9c66b761fedd4e777915
+created: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T12:35:53Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:53Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

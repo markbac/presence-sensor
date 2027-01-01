@@ -1,0 +1,98 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-e11d-7b34-ac87-427a3ef2c767
+id: CON-004
+parentId: 01a2d13f-e094-7628-a51a-93d980008d4f
+title: Solder by hand
+version: 1.0.0
+content:
+  description: A builder shall be able to complete the board with through-hole parts only. The same board shall also 
+    suit a factory that fits the small parts.
+  rationale: Both kinds of builder use one design.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: Every pin meets its hole on a paper print.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BD-01
+    title: Lay the real modules and button on a print of the board at 100 % size, before ordering
+  uid: 01a2d13f-e11d-73a1-afe0-8bf8b558917a
+- id: AC-2
+  text: The finished board has no bridges, and its capacitors are the right way round.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BD-02
+    title: Look at the finished board
+  uid: 01a2d13f-e11d-7d72-82fc-f950c608b2fe
+status: draft
+priority: high
+req_type: constraint
+domain: manufacture
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Constraint confirmed with the owner
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-018
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:cad14442f326af3fb37d86169c7791f1f548bb036180fcf7c206c9d986ff9951
+created: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T12:35:54Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:54Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

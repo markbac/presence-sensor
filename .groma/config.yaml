@@ -1,0 +1,84 @@
+schema_version: 1.0.0
+repo_id: presence-sensor
+repo_title: Presence sensor
+repo_description: ''
+git:
+  default_branch: main
+  commit_name: Requirements Tool
+  commit_email: groma@example.com
+  sign_commits: false
+  post_commit_hook: true
+ui:
+  default_product: presence-sensor
+  theme: dark
+export:
+  output_dir: exports/
+  jsx:
+    component_name: RequirementsViewer
+    include_principles: true
+    include_tbds: true
+  markdown:
+    flavor: mkdocs
+    split_by: domain
+  csv:
+    delimiter: ','
+    include_fields:
+    - id
+    - title
+    - status
+    - priority
+    - req_type
+    - domain
+    - owner
+    - verification_method
+    - verification.status
+    - approval.status
+    - parentId
+validation:
+  require_rationale_for_approved: true
+  require_ac_for_approved: true
+  require_owner: true
+  warn_on_missing_test_ref: true
+  warn_on_pending_decisions_in_approved: true
+  max_history_entries: 20
+workflow:
+  initial: draft
+  states:
+  - id: draft
+    label: Draft
+    colour: '#8b949e'
+    description: Work in progress. Not yet ready for review.
+    terminal: false
+  - id: in_review
+    label: In Review
+    colour: '#d29922'
+    description: Submitted for review. Awaiting reviewer sign-off.
+    terminal: false
+  - id: reviewed
+    label: Reviewed
+    colour: '#1f6feb'
+    description: Review complete. Awaiting formal approval.
+    terminal: false
+  - id: approved
+    label: Approved
+    colour: '#238636'
+    description: Formally approved. Acceptance criteria required.
+    terminal: false
+  - id: deprecated
+    label: Deprecated
+    colour: '#da3633'
+    description: No longer applicable. Retained for traceability.
+    terminal: true
+  transitions:
+    draft:
+    - in_review
+    in_review:
+    - reviewed
+    - draft
+    reviewed:
+    - approved
+    - in_review
+    approved:
+    - deprecated
+    - in_review
+    deprecated: []

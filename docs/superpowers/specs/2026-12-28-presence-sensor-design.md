@@ -1,6 +1,7 @@
 # Modular presence sensor: design
 
-Date: 2026-12-28. Status: approved.
+Date: 2026-12-28. Status: approved. The numbered requirements made from it are in
+`requirements`, in Groma format, and are the ones to keep up to date.
 
 ## Intent
 

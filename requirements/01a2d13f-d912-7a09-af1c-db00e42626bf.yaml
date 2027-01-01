@@ -1,0 +1,101 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-d912-7a09-af1c-db00e42626bf
+id: FR-007
+parentId: 01a2d13f-d778-79aa-93b6-174caddcc098
+title: Learns the seat distance
+version: 1.0.0
+content:
+  description: On the command learn close, the unit shall measure the seat for 10 seconds and set close_cm from it. It 
+    shall refuse when the readings vary too much or are fewer than 20.
+  rationale: The user should not need a tape measure.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: A steady seat gives a distance. Scattered or too few readings are refused.
+  links:
+  - system: test_management
+    type: test_case
+    ref: PC-01
+    title: The room turns on at once, holds through short gaps, and turns off after its delay. Close needs 3 seconds, so
+      walking pa
+  uid: 01a2d13f-d911-71b4-96fc-4a729bd0bd33
+status: draft
+priority: medium
+req_type: functional
+domain: firmware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Verification method executed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/api/00_interfaces.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: passed
+  verified_date: '2027-01-01T00:00:00Z'
+  note: PC-01 passed on a PC with test/run.sh. Not run on a real unit.
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:5e615212a7ade4f26c74d613ee3a7a8738ce32f7eab04d76cff901242419b380
+created: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T12:35:52Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:52Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T12:35:52Z'
+  modified_by: groma
+  summary: PC test result.
+  commit_sha:
+  change_ref:

@@ -1,0 +1,75 @@
+domain:
+- business
+- system
+- firmware
+- hardware
+- software
+- security
+- safety
+- comms
+- data
+- ux
+- compliance
+- manufacture
+- identity
+discipline:
+- FW
+- HW
+- Sys
+- SW
+- Mfg
+- ID
+- QA
+- Sec
+team:
+- firmware
+- hardware
+- systems
+- software
+- security
+- product
+- qa
+- manufacture
+owner: []
+safety_class:
+- SIL-1
+- SIL-2
+- SIL-3
+- SIL-4
+- ASIL-A
+- ASIL-B
+- ASIL-C
+- ASIL-D
+- QM
+- DAL-A
+- DAL-B
+- DAL-C
+- DAL-D
+- DAL-E
+- Class-A
+- Class-B
+- Class-C
+tags:
+- critical-path
+- security
+- regulatory
+- nfr
+- ota
+- deferred
+nfr_keys:
+- latency_ms
+- throughput_kbps
+- sampling_rate_hz
+- accuracy_degc
+- accuracy_rh_pct
+- accuracy_hpa
+- power_mw
+- battery_life_hours
+- startup_time_ms
+- setup_time_minutes
+- range_m
+- mtbf_hours
+- mass_g
+- ip_rating
+id_domain: {}
+estimate_unit: days

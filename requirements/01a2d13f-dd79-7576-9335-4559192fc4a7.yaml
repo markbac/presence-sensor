@@ -1,0 +1,102 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-dd79-7576-9335-4559192fc4a7
+id: FR-015
+parentId: 01a2d13f-dbfd-7975-abee-7aa031bf2923
+title: Makes its own Wi-Fi when needed
+version: 1.0.0
+content:
+  description: In Wi-Fi mode, the unit shall make its own Wi-Fi when no home network is saved, or when the home network 
+    has been away for 60 seconds.
+  rationale: The page must stay within reach.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: The choice between home and own Wi-Fi is right.
+  links:
+  - system: test_management
+    type: test_case
+    ref: PC-11
+    title: Wi-Fi falls back to the unit's own network, and a password is never repeated
+  uid: 01a2d13f-dd79-7c48-9142-4d8afa57e879
+- id: AC-2
+  text: The unit's own Wi-Fi appears when the home Wi-Fi goes, and ends when it returns.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-16
+    title: Switch the home Wi-Fi off for 2 minutes, then on
+  uid: 01a2d13f-dd79-75ae-bba3-56029189e327
+status: draft
+priority: high
+req_type: functional
+domain: comms
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Verification method executed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-015
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:48f1822fd53979d0bf935a1f5dedfcd4b42519006c87f14493503d274a0c09a9
+created: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T12:35:53Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:53Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

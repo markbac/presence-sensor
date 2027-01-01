@@ -1,0 +1,80 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-d4ba-79e5-963c-bbeaf188a108
+id: SN-001
+parentId:
+title: Lights follow the people in the room
+version: 1.0.0
+content:
+  description: As the user, I want to know when a room has someone in it, also when they sit or lie still, so that the 
+    lights can follow.
+  rationale: A light that goes off on someone who is sitting still is the main failure to avoid.
+  extended_description: ''
+acceptance_criteria: []
+status: draft
+priority: critical
+req_type: stakeholder_need
+domain: business
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist: []
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/superpowers/specs/2026-12-28-presence-sensor-design.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: demonstration
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:f3415a3e2ebd51f1b668a50e859e64beab2596e8a69713b125b4ca7207d031a6
+created: '2027-01-01T12:35:51Z'
+last_modified: '2027-01-01T12:35:51Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:51Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

@@ -1,0 +1,96 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-dba3-7816-be6b-bef31d472ab5
+id: PHR-001
+parentId: 01a2d13f-d9ab-7377-b40f-313cb2541b75
+title: Two separate air paths
+version: 1.0.0
+content:
+  description: The case shall ventilate the radar bay and the sensor bay separately, each with at least 300 mm2 of open 
+    slots.
+  rationale: Heat from the radar and processor must not reach the temperature sensor.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: The slot area of each bay, measured in the model, is at least 300 mm2.
+  links: []
+  uid: 01a2d13f-dba3-7c11-8c1a-fbf5dce83ec2
+- id: AC-2
+  text: The temperature is right in the closed case.
+  links:
+  - system: test_management
+    type: test_case
+    ref: CS-08
+    title: Run for 3 hours with the cover on
+  uid: 01a2d13f-dba3-7d7a-9154-cce08157a73d
+status: draft
+priority: high
+req_type: physical
+domain: hardware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-012
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:b7528e9bb50ed5348bcfabdf67b4a19f5637c37ccaa81046726fcfd5969a2c14
+created: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T12:35:52Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:52Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

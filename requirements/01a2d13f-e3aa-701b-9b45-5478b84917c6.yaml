@@ -1,0 +1,99 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-e3aa-701b-9b45-5478b84917c6
+id: IR-004
+parentId: 01a2d13f-e353-7be1-833d-37ea5f511a59
+title: One settings page for both routes
+version: 1.0.0
+content:
+  description: The unit's settings page shall work over USB from Chrome or Edge, and over Wi-Fi from the unit itself.
+  rationale: One page is simpler to learn and to keep.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: A setting changed over USB is still there after a restart.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-13
+    title: Change a setting on the page over USB, and restart
+  uid: 01a2d13f-e3aa-7b34-ac3c-11aecd637e79
+- id: AC-2
+  text: The page opens over Wi-Fi.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-15
+    title: Join your home Wi-Fi from the page, and restart
+  uid: 01a2d13f-e3aa-76e0-915d-4fed9b7a421b
+status: draft
+priority: high
+req_type: interface
+domain: ux
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Interface partners agreed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-015
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:6ad7eb92070e64113995eabd97feda216515261c02dcf056c2483a8ce00bb380
+created: '2027-01-01T12:35:54Z'
+last_modified: '2027-01-01T12:35:54Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:54Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

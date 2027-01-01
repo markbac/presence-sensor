@@ -1,0 +1,90 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-df69-7443-9f85-4c38acc50a2d
+id: CON-002
+parentId: 01a2d13f-df05-792a-8a08-2fc689e52699
+title: One board and one firmware
+version: 1.0.0
+content:
+  description: Every unit shall use the same circuit board and the same firmware image, whichever modules and case it 
+    has.
+  rationale: Fewer things to make, test and keep.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: One board and one image serve both example builds.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BD-05
+    title: Fit the radar and sensors, and send `rescan`
+  uid: 01a2d13f-df69-7e84-9454-b45761ec3ec6
+status: draft
+priority: critical
+req_type: constraint
+domain: hardware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Constraint confirmed with the owner
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-001, ADR-007
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:9144cfedb22940e08983a1411a098ede024c824a6f4538b14831ca256f0bbbd7
+created: '2027-01-01T12:35:53Z'
+last_modified: '2027-01-01T12:35:53Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:53Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

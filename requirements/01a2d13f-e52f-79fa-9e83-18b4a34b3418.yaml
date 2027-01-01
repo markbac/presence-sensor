@@ -1,0 +1,93 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-e52f-79fa-9e83-18b4a34b3418
+id: FR-020
+parentId: 01a2d13f-e353-7be1-833d-37ea5f511a59
+title: Clears the pairing and nothing else
+version: 1.0.0
+content:
+  description: On the command unpair confirm, the unit shall clear its Matter pairing and keep its settings.
+  rationale: A unit can move to another home system without being set up again.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: The pairing is gone, and the settings remain.
+  links:
+  - system: test_management
+    type: test_case
+    ref: BN-12
+    title: Send `unpair confirm`, then `get`
+  uid: 01a2d13f-e52f-75a7-82f0-ef2e839dcc94
+status: draft
+priority: medium
+req_type: functional
+domain: firmware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Verification method executed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: docs/api/00_interfaces.md
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: not_started
+  verified_date:
+  note: ''
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:e22fc3281d51f254b99f9a22301145b149dc0e4efce9312f448067e98dd31380
+created: '2027-01-01T12:35:55Z'
+last_modified: '2027-01-01T12:35:55Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:55Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:

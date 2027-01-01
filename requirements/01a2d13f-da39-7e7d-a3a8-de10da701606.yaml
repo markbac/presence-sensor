@@ -1,0 +1,100 @@
+schema_version: 1.0.0
+type: requirement
+tool_version: 0.9.0
+uid: 01a2d13f-da39-7e7d-a3a8-de10da701606
+id: FR-009
+parentId: 01a2d13f-d9ab-7377-b40f-313cb2541b75
+title: Corrects for the heat of the case
+version: 1.0.0
+content:
+  description: The unit shall correct temperature for its own heat with the chip temperature, shall recalculate humidity
+    for the corrected temperature, and shall never take off more than 6 °C.
+  rationale: The heat follows how hot the processor runs.
+  extended_description: ''
+acceptance_criteria:
+- id: AC-1
+  text: The correction, the humidity and the limit are right.
+  links:
+  - system: test_management
+    type: test_case
+    ref: PC-06
+    title: The heat correction is right, has a limit, and refuses to learn too early
+  uid: 01a2d13f-da39-7766-ac5c-ede6fcbf70f5
+status: draft
+priority: high
+req_type: functional
+domain: firmware
+feature:
+discipline:
+owner: markbac
+assignee:
+component:
+allocated_to: []
+tags: []
+iteration:
+estimate:
+estimate_unit:
+dor_checklist: []
+dod_checklist:
+- item: Acceptance criteria met
+  checked: false
+- item: Verification method executed
+  checked: false
+- item: Verification evidence recorded
+  checked: false
+attributes: {}
+custom_fields: {}
+nfr: {}
+constraints: []
+assumptions: []
+relationships: []
+links: []
+attachments: []
+risk: none
+safety_related: false
+safety_classification:
+safety_standard:
+asil_level:
+dal_level:
+mitigates_hazard:
+source_document: ADR-012
+legal_compliance_status:
+compliance_rationale:
+target_release:
+target_milestone:
+release_status: unassigned
+planned_start_date:
+planned_completion_date:
+verification_method: test
+verification:
+  status: passed
+  verified_date: '2027-01-01T00:00:00Z'
+  note: PC-06 passed on a PC with test/run.sh. Not run on a real unit.
+approval:
+  status: draft
+  approved_by:
+  approved_date:
+review:
+  last_reviewed:
+  reviewers: []
+  note: ''
+implementation:
+  status: not_started
+  branch:
+content_hash: sha256:74b568111867f849713bcf8ff2e15513d16d1b7c9faa0b0bc8c8d67328a091b9
+created: '2027-01-01T12:35:52Z'
+last_modified: '2027-01-01T12:35:52Z'
+deleted: false
+history:
+- version: 1.0.0
+  date: '2027-01-01T12:35:52Z'
+  modified_by: groma
+  summary: Initial draft.
+  commit_sha:
+  change_ref:
+- version: 1.0.0
+  date: '2027-01-01T12:35:52Z'
+  modified_by: groma
+  summary: PC test result.
+  commit_sha:
+  change_ref:

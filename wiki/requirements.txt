@@ -1,4 +1,4 @@
 mkdocs==1.6.1
 pymdown-extensions>=10
-# The theme, copied from the Neutralino UI kit. Also needs Graphviz, and Mermaid CLI with Chrome or Edge.
+# The theme, a copy of github.com/markbac/neutralino-mkdocs. Also needs Graphviz, and Mermaid CLI with Chrome or Edge.
 ./wiki/nt/mkdocs-theme

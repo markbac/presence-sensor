@@ -2,7 +2,7 @@
 
 Do this before you order a board or print a case. It answers the question that matters most: does the radar see you when you sit or lie still, in your own room?
 
-You need the XIAO, the LD2412, the SHT41, a breadboard, wires and a 100 uF capacitor.
+You need the XIAO, the LD2412, an SHT41 or SHT40, a breadboard, wires and a 100 uF capacitor.
 
 ## Wire it
 

@@ -24,6 +24,8 @@ Run `KICAD=/path/to/KiCad ./build.sh` in Git Bash. It takes about a minute. Chan
 
 Pin names are taken from the same list as the wiring. The logo sits on the bare patch at the XIAO's antenna.
 
+Every part, with its data sheet and a UK stockist, is in the [parts list](../parts.md).
+
 ## Before you order
 
 1. Lay the real LD2412 and LD2450 on a print of the board at 100 % size, and check that every pin meets its hole.
