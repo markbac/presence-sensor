@@ -205,50 +205,52 @@ def need_map(need, items):
     return [f'```dot title="From need to design: {need["title"]}"', *out, "}", "```", ""]
 
 
-def requirements():
-    """One page from the Groma files in requirements/, each need followed by the requirements under it."""
-    page = "reference/requirements.md"
-    items = groma_items()
-    passed = sum(i["verification"]["status"] == "passed" for i in items)
+INTRO = [
+    "",
+    "This page is made from the [Groma](https://github.com/markbac/groma) files in the project, so change them there. "
+    "Each need starts with a map: the need, its requirements, and the design that answers them. "
+    "The numbers such as PC-01 are [test cases](test-cases.md).", "",
+    '```dot title="How everything is linked"',
+    'digraph chain { rankdir=LR; ranksep=0.8; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, margin="0.2,0.12"]; edge [fontname="Helvetica", fontsize=10];',
+    'n [label="Need", fillcolor="#85bbf0"]; r [label="Requirement", fillcolor="#eef4fb"]; d [label="Design chapter\\nor decision", fillcolor="#dcefe6"]; t [label="Test case", fillcolor="#f7ecd0"];',
+    'n -> r [label="met by"]; r -> d [label="answered by"]; r -> t [label="checked by"]; }', "```", ""]
+
+
+def add_design(text):
+    """Adds to the page of the Groma plugin what it does not show: the links to the design, the diagrams, and a map for each need."""
+    page, items = "reference/requirements.md", groma_items()
     needs = [i for i in items if i["req_type"] == "stakeholder_need"]
-    lost = [i["id"] for i in items if i not in needs and i.get("parentId") not in {n["uid"] for n in needs}]
-    if lost:
-        raise PluginError(f"wiki/hooks.py: these requirements are not under a need: {lost}")
     if bare := [i["id"] for i in items if not design_links(i)]:
         raise PluginError(f"wiki/hooks.py: these requirements have no link to the design: {bare}")
+    passed = sum(i["verification"]["status"] == "passed" for i in items)
+    counts = (f"What the sensor must do: {len(needs)} needs, and {len(items) - len(needs)} requirements that meet them. "
+              f"{passed} are covered by tests that pass on a PC. The others have not been checked yet.")
 
-    def design(item):
+    def extra(item):
         links = []
         for link in design_links(item):
             target, anchor = design_page(link["ref"])
             target = posixpath.relpath(target, posixpath.dirname(page)) if target else link["ref"].partition("#")[0]
             links.append(f"[{link['title']}]({target}{'#' + anchor if anchor else ''})")
-        return "Design: " + ", ".join(links) + "."
+        out = ["**Design:** " + ", ".join(links), ""]
+        if picture := (item["content"].get("extended_description") or "").strip():
+            out += [picture, ""]
+        return out + (need_map(item, [i for i in items if i.get("parentId") == item["uid"]]) if item in needs else [])
 
-    def picture(item):
-        text = (item["content"].get("extended_description") or "").strip()
-        return [text, ""] if text else []
-
-    out = ["# Requirements", "", f"What the sensor must do: {len(needs)} needs, and {len(items) - len(needs)} requirements that meet them. "
-           f"{passed} are covered by tests that pass on a PC. The others have not been checked yet.", "",
-           "This page is made from the [Groma](https://github.com/markbac/groma) files in the project, so change them there. "
-           "Each need starts with a map: the need, its requirements, and the design that answers them. "
-           "The numbers such as AC-01 are [test cases](test-cases.md).", "",
-           '```dot title="How everything is linked"',
-           'digraph chain { rankdir=LR; ranksep=0.8; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, margin="0.2,0.12"]; edge [fontname="Helvetica", fontsize=10];',
-           'n [label="Need", fillcolor="#85bbf0"]; r [label="Requirement", fillcolor="#eef4fb"]; d [label="Design chapter\\nor decision", fillcolor="#dcefe6"]; t [label="Test case", fillcolor="#f7ecd0"];',
-           'n -> r [label="met by"]; r -> d [label="answered by"]; r -> t [label="checked by"]; }', "```", ""]
-    for need in needs:
-        under = [i for i in items if i["parentId"] == need["uid"]]
-        out += [f"## {need['id']}: {need['title']}", "", need["content"]["description"], "", f"*Why:* {need['content']['rationale']}", "",
-                design(need), "", *picture(need), *need_map(need, under)]
-        for item in under:
-            state = "passed on a PC" if item["verification"]["status"] == "passed" else item["verification"]["status"].replace("_", " ")
-            out += [f"### {item['id']}: {item['title']}", "", item["content"]["description"], "", f"*Why:* {item['content']['rationale']}", "", *picture(item)]
-            for rule in item["acceptance_criteria"]:
-                cases = ", ".join(link["ref"] for link in rule["links"])
-                out.append(f"- {rule['text']}" + (f" ({cases})" if cases else ""))
-            out += ["", design(item), "", f"Priority: {item['priority']}. Checked by: {item['verification_method']}, {state}.", ""]
+    by_anchor = {item["id"].lower(): item for item in items}
+    out, waiting = [], []
+    for line in text.split("\n"):
+        heading = re.match(r"#+ .*\{#([a-z0-9-]+)\}$", line)
+        # After the description and the reason, and before the acceptance criteria or the line of facts.
+        if waiting and (heading or line.startswith(("**Acceptance criteria**", "**Priority:**"))):
+            out, waiting = out + waiting, []
+        out.append(line)
+        if line.startswith("# "):
+            out += ["", counts, *INTRO]
+        if heading and heading[1] in by_anchor:
+            waiting = extra(by_anchor.pop(heading[1]))
+    if by_anchor or waiting:
+        raise PluginError(f"wiki/hooks.py: the Groma plugin's page has no place for {sorted(by_anchor) or 'the last item'}")
     return "\n".join(out)
 
 
@@ -264,7 +266,7 @@ def requirements_behind():
     for page, rows in found.items():
         where = posixpath.relpath("reference/requirements.md", posixpath.dirname(page))
         out[page] = "\n\n## Requirements\n\nThis page answers these requirements:\n\n" + "\n".join(
-            f"- [{i}: {title}]({where}#{slug(f'{i}: {title}')})" for i, title in rows.items()) + "\n"
+            f"- [{i}: {title}]({where}#{i.lower()})" for i, title in rows.items()) + "\n"
     return out
 
 
@@ -291,7 +293,8 @@ def on_files(files, config):
         add(f"design/decisions/{path.name}", decision(path), source)
     add("design/decisions/index.md", decision_index())
     add("reference/glossary.md", glossary())
-    add("reference/requirements.md", requirements())
+    page = files.get_file_from_path("reference/requirements.md")     # made by the Groma plugin, which runs before this
+    page.content_string = add_design(page.content_string)
     add("design/c4.md", c4_page())
     for source, picture in PICTURES.items():
         if source.startswith("docs/"):

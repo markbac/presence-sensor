@@ -20,6 +20,9 @@ theme:
 hooks: [hooks.py]
 plugins:
   - search
+  - groma:                 # the requirements page; hooks.py adds the design links and diagrams
+      repo: ..
+      page: reference/requirements.md
   - neutralino-diagrams:
       cache_dir: ../build/diagrams
       colours:               # the colours in the dot sources, and what they become here
