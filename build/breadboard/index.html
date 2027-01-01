@@ -39,7 +39,7 @@
 <div class="nt-kicker">Set up</div><a href="../../setup/">Load the firmware</a><a href="../../setup/matter/">Thread and Matter</a><a href="../../setup/wifi/">Wi-Fi</a><a href="../../setup/tune/">Tune it</a>
 <div class="nt-kicker">Use</div><a href="../../use/">Where to put it</a><a href="../../use/button/">The button</a><a href="../../use/lights/">Light rules</a><a href="../../use/problems/">Fix a problem</a>
 <div class="nt-kicker">Reference</div><a href="../../reference/">Interfaces</a><a href="../../reference/matter/">Matter</a><a href="../../reference/commands/">Commands and settings</a><a href="../../reference/web-api/">Web page and API</a><a href="../../reference/rules/">Home Assistant rules</a><a href="../../reference/requirements/">Requirements</a><a href="../../reference/ld2412/">LD2412 messages</a><a href="../../reference/ld2450/">LD2450 messages</a><a href="../../reference/test-cases/">Test cases</a><a href="../../reference/glossary/">Glossary</a>
-<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a><a href="../../design/decisions/020-parts-a-uk-builder-can-buy/">020 Parts a UK builder can buy cheaply</a></details>
+<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a><a href="../../design/decisions/020-parts-a-uk-builder-can-buy/">020 Parts a UK builder can buy cheaply</a><a href="../../design/decisions/021-a-second-board-for-the-breadboard/">021 Second board</a></details>
 
     </nav>
   </header>
@@ -55,6 +55,7 @@
         <h1 id="try-it-on-a-breadboard">Try it on a breadboard<a class="headerlink" href="#try-it-on-a-breadboard" title="Permanent link">#</a></h1>
 <p>Do this before you order a board or print a case. It answers the question that matters most: does the radar see you when you sit or lie still, in your own room?</p>
 <p>You need the XIAO, the LD2412, an SHT41 or SHT40, a breadboard, wires and a 100 uF capacitor.</p>
+<p>A Waveshare ESP32-C6-DEV-KIT-N8 can stand in for the XIAO here. It has the same chip, but it does not fit the circuit board or the cases, and two of its wires go to other pins.</p>
 <h2 id="wire-it">Wire it<a class="headerlink" href="#wire-it" title="Permanent link">#</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">Check 5V and GND on your radar first</p>
@@ -135,56 +136,68 @@
 </svg>
 </div><figcaption>Breadboard wiring</figcaption></figure>
 
+<p>The drawing shows the XIAO. The names are the ones printed on each board.</p>
 <div class="nt-table-wrap"><table class="nt-table">
 <thead>
 <tr>
 <th>XIAO</th>
+<th>Waveshare</th>
 <th>Goes to</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>5V</td>
+<td>5V</td>
 <td>LD2412 5V, and the long leg of the capacitor</td>
 </tr>
 <tr>
 <td>GND</td>
+<td>G</td>
 <td>LD2412 GND, SHT41 GND, and the short leg of the capacitor</td>
 </tr>
 <tr>
 <td>D6</td>
+<td><strong>18</strong></td>
 <td>LD2412 RX</td>
 </tr>
 <tr>
 <td>D7</td>
+<td><strong>20</strong></td>
 <td>LD2412 TX</td>
 </tr>
 <tr>
 <td>D0</td>
+<td>0</td>
 <td>LD2412 OUT</td>
 </tr>
 <tr>
+<td>3V3</td>
 <td>3V3</td>
 <td>SHT41 power. Leave the LD2412's own 3.3 V pin empty</td>
 </tr>
 <tr>
 <td>D4</td>
+<td>22</td>
 <td>SHT41 SDA</td>
 </tr>
 <tr>
 <td>D5</td>
+<td>23</td>
 <td>SHT41 SCL</td>
 </tr>
 <tr>
 <td>D8</td>
+<td>19</td>
 <td>A push button to GND, if you want one</td>
 </tr>
 </tbody>
 </table></div>
+<p>On the Waveshare board, leave the pins marked TX and RX empty. Its own USB chip uses them.</p>
 <p>Put the capacitor close to the radar.</p>
 <h2 id="see-it-work">See it work<a class="headerlink" href="#see-it-work" title="Permanent link">#</a></h2>
 <ol>
-<li><a href="../../setup/">Load the firmware</a>.</li>
+<li><a href="../../setup/">Load the firmware</a>. The Waveshare board needs its own command.</li>
 <li>Open the <a href="../../settings/">settings page</a> in Chrome or Edge, choose <strong>Connect</strong>, and pick the unit.</li>
 <li>Walk to 1, 2 and 4 m from the radar. The distance shown should be within 0.5 m each time.</li>
 <li>Measure the current from the USB plug. It should stay below 700 mA.</li>

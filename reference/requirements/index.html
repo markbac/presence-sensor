@@ -39,7 +39,7 @@
 <div class="nt-kicker">Set up</div><a href="../../setup/">Load the firmware</a><a href="../../setup/matter/">Thread and Matter</a><a href="../../setup/wifi/">Wi-Fi</a><a href="../../setup/tune/">Tune it</a>
 <div class="nt-kicker">Use</div><a href="../../use/">Where to put it</a><a href="../../use/button/">The button</a><a href="../../use/lights/">Light rules</a><a href="../../use/problems/">Fix a problem</a>
 <div class="nt-kicker">Reference</div><a href="../">Interfaces</a><a href="../matter/">Matter</a><a href="../commands/">Commands and settings</a><a href="../web-api/">Web page and API</a><a href="../rules/">Home Assistant rules</a><a href="./" aria-current="page">Requirements</a><a href="../ld2412/">LD2412 messages</a><a href="../ld2450/">LD2450 messages</a><a href="../test-cases/">Test cases</a><a href="../glossary/">Glossary</a>
-<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a><a href="../../design/decisions/020-parts-a-uk-builder-can-buy/">020 Parts a UK builder can buy cheaply</a></details>
+<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a><a href="../../design/decisions/020-parts-a-uk-builder-can-buy/">020 Parts a UK builder can buy cheaply</a><a href="../../design/decisions/021-a-second-board-for-the-breadboard/">021 Second board</a></details>
 
     </nav>
   </header>
@@ -96,6 +96,7 @@
   <li><a href="#con-003-powered-from-the-esp32-board">CON-003: Powered from the ESP32 board</a></li>
   <li><a href="#con-004-solder-by-hand">CON-004: Solder by hand</a></li>
   <li><a href="#con-005-parts-a-uk-buyer-can-get">CON-005: Parts a UK buyer can get</a></li>
+  <li><a href="#con-007-a-second-board-for-the-breadboard">CON-007: A second board for the breadboard</a></li>
   <li><a href="#cr-001-licence-of-borrowed-ideas">CR-001: Licence of borrowed ideas</a></li>
 </ul></li>
   <li><a href="#sn-007-stands-by-itself-and-is-easy-to-press">SN-007: Stands by itself and is easy to press</a><ul>
@@ -127,7 +128,7 @@
 </ul></li>
 </ul></details>
         <h1 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">#</a></h1>
-<p>What the sensor must do: 10 needs, and 57 requirements that meet them. 15 are covered by tests that pass on a PC. The others have not been checked yet.</p>
+<p>What the sensor must do: 10 needs, and 58 requirements that meet them. 15 are covered by tests that pass on a PC. The others have not been checked yet.</p>
 <p>This page is made from the <a href="https://github.com/markbac/groma">Groma</a> files in the project, so change them there. The numbers such as AC-01 are <a href="../test-cases/">test cases</a>.</p>
 <h2 id="sn-001-lights-follow-the-people-in-the-room">SN-001: Lights follow the people in the room<a class="headerlink" href="#sn-001-lights-follow-the-people-in-the-room" title="Permanent link">#</a></h2>
 <p>As the user, I want to know when a room has someone in it, also when they sit or lie still, so that the lights can follow.</p>
@@ -424,6 +425,14 @@
 <li>The sockets and the cable have the sizes the case needs. (CS-01)</li>
 </ul>
 <p>Priority: high. Checked by: inspection, not started.</p>
+<h3 id="con-007-a-second-board-for-the-breadboard">CON-007: A second board for the breadboard<a class="headerlink" href="#con-007-a-second-board-for-the-breadboard" title="Permanent link">#</a></h3>
+<p>The firmware shall also build for the Waveshare ESP32-C6-DEV-KIT-N8, for the breadboard tests, with pins that are free on that board.</p>
+<p><em>Why:</em> Testing can start before a XIAO arrives.</p>
+<ul>
+<li>The pins for each board are free on it, and none is used twice. (PC-13)</li>
+<li>Distances are right on the breadboard with this board. (BN-03)</li>
+</ul>
+<p>Priority: medium. Checked by: test, not started.</p>
 <h3 id="cr-001-licence-of-borrowed-ideas">CR-001: Licence of borrowed ideas<a class="headerlink" href="#cr-001-licence-of-borrowed-ideas" title="Permanent link">#</a></h3>
 <p>The project shall contain no files from FeatureNAB/mmWave-Sensor.</p>
 <p><em>Why:</em> Its licence, CC BY-NC-SA 4.0, does not fit this project's open licences.</p>
@@ -640,6 +649,7 @@
   <li><a href="#con-003-powered-from-the-esp32-board">CON-003: Powered from the ESP32 board</a></li>
   <li><a href="#con-004-solder-by-hand">CON-004: Solder by hand</a></li>
   <li><a href="#con-005-parts-a-uk-buyer-can-get">CON-005: Parts a UK buyer can get</a></li>
+  <li><a href="#con-007-a-second-board-for-the-breadboard">CON-007: A second board for the breadboard</a></li>
   <li><a href="#cr-001-licence-of-borrowed-ideas">CR-001: Licence of borrowed ideas</a></li>
 </ul></li>
   <li><a href="#sn-007-stands-by-itself-and-is-easy-to-press">SN-007: Stands by itself and is easy to press</a><ul>
