@@ -135,6 +135,8 @@ digraph i2c {
 | 5V | - | +5V | J1, J2 |
 | 3V3 | - | +3V3 | J3 to J6 |
 
+A Waveshare ESP32-C6-DEV-KIT-N8 can be used on a breadboard, with the LD2412 on GPIO 18 (TX) and 20 (RX). The circuit board takes only the XIAO (ADR-021).
+
 Nets are named from the radar's side: `RAD1_RX` is the line the LD2412 listens on. GPIO 3 and 14 are inside the XIAO and select its antenna. The board definition `seeed_xiao_esp32c6` sets both low, which selects the built-in antenna.
 
 ## Power

@@ -7,6 +7,7 @@
 
 #include "climate_logic.h"
 #include "modules_logic.h"
+#include "pins.h"
 #include "sensor_math.h"
 
 namespace {
@@ -145,7 +146,7 @@ void openBus() {
   static bool open = false;
   if (open) return;
   open = true;
-  Wire.begin(SDA, SCL, 100000);
+  Wire.begin(kPins.sda, kPins.scl, 100000);
   Wire.setTimeOut(20);  // a stuck bus must not hold up the loop
 }
 

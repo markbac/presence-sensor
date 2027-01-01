@@ -4,7 +4,7 @@ Each case has a number, what to do and what must happen. The PC cases run by the
 
 | Group | Cases | State |
 |---|---|---|
-| PC: logic, on a computer | PC-01 to PC-12 | Pass |
+| PC: logic, on a computer | PC-01 to PC-13 | Pass |
 | BN: on the bench | BN-01 to BN-18 | Not run, needs parts |
 | AC: in the room | AC-01 to AC-09 | Not run, needs parts |
 | BD: circuit board | BD-01 to BD-08 | Not run, needs the board |
@@ -37,6 +37,7 @@ Run `bash test/run.sh`. It needs only a C++ compiler, and takes a few seconds. I
 | PC-10 | A short press does nothing, 3 to 10 seconds changes the mode, and over 10 seconds clears the network | `test_button_logic.cpp` |
 | PC-11 | Wi-Fi falls back to the unit's own network, and a password is never repeated | `test_wifi_logic.cpp` |
 | PC-12 | Only one radio mode starts, and a mode change waits for the restart | `test_unit.cpp` |
+| PC-13 | The pins for the XIAO match the circuit board, and those for the Waveshare board are free on it | `test_pins.cpp` |
 
 ## BN: on the bench
 

@@ -64,6 +64,7 @@ One set for each unit, small or large. Each also needs about 130 g of plain PETG
 
 | Part | Number | Stockist | Price |
 |---|---|---|---|
+| Waveshare ESP32-C6-DEV-KIT-N8, if you do not have a XIAO yet ([board](https://docs.waveshare.com/ESP32-C6-DEV-KIT-N8), [circuit](https://files.waveshare.com/wiki/ESP32-C6-DEV-KIT-N8/ESP32-C6-DEV-KIT-N8-Schematic.pdf)). It does not fit the circuit board | 1 | Amazon UK, in a pack of 2 | See the shop |
 | Breadboard, 400 points | 1 | [Switch Electronics](https://www.switchelectronics.co.uk/products/400-point-solderless-pcb-breadboard) | £1.52 |
 | Jumper wires, male to female, pack of 40 | 1 | [Switch Electronics](https://www.switchelectronics.co.uk/products/40pcs-dupont-male-to-female-10cm-jumper-wire-connectors) | £1.53 |
 | Cable, JST-SH to four pins, 150 mm | 1 | [SB Components](https://shop.sb-components.co.uk/products/stemma-qt-qwiic-jst-sh-4-pin-to-premium-male-headers-cable-150mm) | £1.14 |

@@ -7,13 +7,13 @@
 #include "button_logic.h"
 #include "matter_node.h"
 #include "net.h"
+#include "pins.h"
 #include "radar.h"
 #include "radar_setup.h"
 #include "store.h"
 
 namespace {
 
-constexpr uint8_t kButtonPin = D8;  // to GND
 constexpr uint32_t kFirstValuesMs = 3000;
 constexpr uint32_t kProbeMs = 2000, kProbeAgainMs = 5000, kLearnMs = 10000;
 constexpr float kMuchHeatC = 3.0f;
@@ -24,6 +24,7 @@ Access wifi;
 ModulePlan plan{};
 uint32_t probeAtMs = 0, sensorsStartedMs = 0;
 HoldButton button;
+bool lightOn = false;
 
 RoomPresence roomLogic;
 ClosePresence closeLogic;
@@ -84,10 +85,15 @@ void clearNetwork() {
   ESP.restart();
 }
 
+void setLight(bool on) {
+  lightOn = on;
+  digitalWrite(LED_BUILTIN, on == kPins.lightOnHigh ? HIGH : LOW);
+}
+
 void pollButton() {
   uint32_t now = millis();
-  HoldButton::Press press = button.update(digitalRead(kButtonPin) == LOW, now);
-  digitalWrite(LED_BUILTIN, button.light(now) ? LOW : HIGH);  // the light is on when the pin is low
+  HoldButton::Press press = button.update(digitalRead(kPins.button) == LOW, now);
+  if (button.light(now) != lightOn) setLight(!lightOn);  // only on a change: a colour light takes time to write
   if (press == HoldButton::Press::SwitchMode) switchMode();
   if (press == HoldButton::Press::Clear) clearNetwork();
 }
@@ -122,9 +128,9 @@ void Unit::begin() {
   live = Store::load();
   runningNetwork = live.network;
   wifi = Store::access();
-  pinMode(kButtonPin, INPUT_PULLUP);
+  pinMode(kPins.button, INPUT_PULLUP);
   pinMode(LED_BUILTIN, OUTPUT);
-  digitalWrite(LED_BUILTIN, HIGH);  // off. It has no effect before pinMode
+  setLight(false);  // it has no effect before pinMode
   if (!matterWanted()) Net::begin(live, wifi);
   Radar::begin(live);
   uint8_t saved = Store::modules();

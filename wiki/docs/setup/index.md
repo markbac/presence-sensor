@@ -26,9 +26,15 @@ You do this once for each unit, with a USB cable. There is no update over the ai
     pio run -t upload
     ```
 
-4. Open the [settings page](../settings/index.html) in Chrome or Edge and choose **Connect**. The live readings appear.
+    For a Waveshare ESP32-C6-DEV-KIT-N8 on a breadboard, use this instead:
 
-If the upload cannot find the unit, hold **BOOT** on the XIAO while you plug it in, and try again.
+    ```bash
+    pio run -e waveshare -t upload
+    ```
+
+4. Open the [settings page](../settings/index.html) in Chrome or Edge and choose **Connect**. The live readings appear. A Waveshare board shows up on the computer as two ports, and the page offers only the right one.
+
+If the upload cannot find the unit, hold **BOOT** on the board while you plug it in, and try again.
 
 ## First start
 

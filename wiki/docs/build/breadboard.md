@@ -4,6 +4,8 @@ Do this before you order a board or print a case. It answers the question that m
 
 You need the XIAO, the LD2412, an SHT41 or SHT40, a breadboard, wires and a 100 uF capacitor.
 
+A Waveshare ESP32-C6-DEV-KIT-N8 can stand in for the XIAO here. It has the same chip, but it does not fit the circuit board or the cases, and two of its wires go to other pins.
+
 ## Wire it
 
 !!! danger "Check 5V and GND on your radar first"
@@ -28,23 +30,27 @@ digraph bb {
 }
 ```
 
-| XIAO | Goes to |
-|---|---|
-| 5V | LD2412 5V, and the long leg of the capacitor |
-| GND | LD2412 GND, SHT41 GND, and the short leg of the capacitor |
-| D6 | LD2412 RX |
-| D7 | LD2412 TX |
-| D0 | LD2412 OUT |
-| 3V3 | SHT41 power. Leave the LD2412's own 3.3 V pin empty |
-| D4 | SHT41 SDA |
-| D5 | SHT41 SCL |
-| D8 | A push button to GND, if you want one |
+The drawing shows the XIAO. The names are the ones printed on each board.
+
+| XIAO | Waveshare | Goes to |
+|---|---|---|
+| 5V | 5V | LD2412 5V, and the long leg of the capacitor |
+| GND | G | LD2412 GND, SHT41 GND, and the short leg of the capacitor |
+| D6 | **18** | LD2412 RX |
+| D7 | **20** | LD2412 TX |
+| D0 | 0 | LD2412 OUT |
+| 3V3 | 3V3 | SHT41 power. Leave the LD2412's own 3.3 V pin empty |
+| D4 | 22 | SHT41 SDA |
+| D5 | 23 | SHT41 SCL |
+| D8 | 19 | A push button to GND, if you want one |
+
+On the Waveshare board, leave the pins marked TX and RX empty. Its own USB chip uses them.
 
 Put the capacitor close to the radar.
 
 ## See it work
 
-1. [Load the firmware](../setup/index.md).
+1. [Load the firmware](../setup/index.md). The Waveshare board needs its own command.
 2. Open the [settings page](../settings/index.html) in Chrome or Edge, choose **Connect**, and pick the unit.
 3. Walk to 1, 2 and 4 m from the radar. The distance shown should be within 0.5 m each time.
 4. Measure the current from the USB plug. It should stay below 700 mA.

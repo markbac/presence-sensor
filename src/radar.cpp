@@ -2,11 +2,11 @@
 
 #include <Arduino.h>
 
+#include "pins.h"
 #include "radar_setup.h"
 
 namespace {
 
-constexpr uint8_t kOutPin = D0, kTx2450 = D2, kRx2450 = D3, kTx2412 = D6, kRx2412 = D7;
 constexpr uint32_t kSilentMs = 10000, kReplyMs = 500, kRetryMs = 30000, kWakeMs = 3000, kGroupMs = 300;
 constexpr int kTries = 3, kBytesPerPoll = 256;
 
@@ -102,11 +102,11 @@ void pollSetup() {
 
 void Radar::begin(const Settings &s) {
   wanted = s;
-  pinMode(kOutPin, INPUT_PULLDOWN);
+  pinMode(kPins.radarOut, INPUT_PULLDOWN);
   Serial1.setRxBufferSize(1024);
-  Serial1.begin(115200, SERIAL_8N1, kRx2412, kTx2412);
+  Serial1.begin(115200, SERIAL_8N1, kPins.radarRx, kPins.radarTx);
   Serial0.setRxBufferSize(1024);
-  Serial0.begin(256000, SERIAL_8N1, kRx2450, kTx2450);
+  Serial0.begin(256000, SERIAL_8N1, kPins.positionRx, kPins.positionTx);
   lastReadingMs = millis();
   closeConfiguration();
   started = true;
@@ -139,7 +139,7 @@ bool Radar::latest(RadarReading &out) {
 
 const Position *Radar::positions() { return targets; }
 bool Radar::silent() { return millis() - lastReadingMs >= kSilentMs; }
-bool Radar::outPin() { return digitalRead(kOutPin); }
+bool Radar::outPin() { return digitalRead(kPins.radarOut); }
 bool Radar::found2412() { return seen2412; }
 bool Radar::found2450() { return seen2450; }
 bool Radar::setupFailed() { return job.failed; }
