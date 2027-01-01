@@ -65,6 +65,10 @@
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
+         <loc>https://markbac.github.io/presence-sensor/reference/ld2420/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://markbac.github.io/presence-sensor/reference/ld2450/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
@@ -186,6 +190,10 @@
     </url>
     <url>
          <loc>https://markbac.github.io/presence-sensor/design/decisions/021-a-second-board-for-the-breadboard/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://markbac.github.io/presence-sensor/design/decisions/022-ld2420-for-comparison/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>

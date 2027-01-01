@@ -124,7 +124,7 @@ const FIELDS = {
     ["close_off_s", "Close turns off after", "seconds, 5 to 600", 5, 600]],
   radar: [
     ["range_cm", "Furthest distance", "cm, 100 to 1050", 100, 1050],
-    ["radar_step_cm", "Step size", "smaller is finer, with less range", {20: "20 cm", 50: "50 cm", 75: "75 cm"}],
+    ["radar_step_cm", "Step size", "smaller is finer, with less range. An LD2420 always uses 70 cm", {20: "20 cm", 50: "50 cm", 75: "75 cm"}],
     ["move_threshold", "Moving threshold", "0 to 100, lower is more sensitive", 0, 100],
     ["still_threshold", "Still threshold", "0 to 100, lower is more sensitive", 0, 100],
     ["ignore_from_cm", "Ignore from", "cm, such as a fan", 0, 1050],
@@ -141,7 +141,7 @@ const FIELDS = {
     ["web_password", "New page password", "10 characters or more, or empty to keep it"]]
 };
 const FAULTS = {storage: "The page password could not be stored, so it changes at the next start", radar_setup: "The radar did not accept its settings", heat: "The unit is warm inside. Improve its ventilation",
-  hot: "The chip is too hot", ld2412: "The radar (LD2412) does not answer", sht41: "The temperature sensor (SHT41) does not answer",
+  hot: "The chip is too hot", ld2412: "The radar (LD2412) does not answer", ld2420: "The radar (LD2420) does not answer", sht41: "The temperature sensor (SHT41) does not answer",
   bh1750: "The light sensor (BH1750) does not answer", scd41: "The CO2 sensor (SCD41) does not answer",
   ld2450: "The second radar (LD2450) does not answer", vl53l1x: "The laser sensor (VL53L1X) does not answer"};
 let link = null, saved = {}, passwordSet = false, failures = 0;

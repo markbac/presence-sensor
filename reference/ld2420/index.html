@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-app-type="docs" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>LD2420 messages - Presence sensor</title>
+  <meta name="description" content="Build a mmWave presence sensor with temperature and humidity, for Matter or Wi-Fi.">
+  <link rel="canonical" href="https://markbac.github.io/presence-sensor/reference/ld2420/">
+  <meta name="nt-app-version" content="0.1.0">
+  <meta name="nt-app-date" content="2027-01-01">
+  <meta name="nt-app-info" content="https://github.com/markbac/presence-sensor">
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../nt/nt.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <script src="../../nt/nt.js"></script>
+  <script src="../../js/docs.js" defer></script>
+</head>
+<body class="nt-shell-page nt-docs" data-nt-nav="side">
+  <a class="nt-docs-skip" href="#content">Skip to the text</a>
+  <header class="nt-top">
+    <div class="nt-header">
+      <a class="nt-brand" href="../..">
+        <span class="nt-app-logo" aria-hidden="true"><img src="../../assets/logo.svg" alt=""></span>
+        <span class="nt-brand-app">Presence sensor</span>
+      </a>
+      <div class="nt-spacer"></div>
+      <div class="nt-actions">
+        <button type="button" class="nt-docs-find" data-nt-find aria-label="Search" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nt-hide-sm">Search</span><kbd class="nt-hide-sm">/</kbd></button>
+        <a class="nt-btn nt-btn-ghost nt-hide-sm" href="https://github.com/markbac/presence-sensor">GitHub</a>
+        <button type="button" class="nt-icon-btn" data-nt-appearance aria-label="Appearance" title="Appearance">◐</button>
+        <button type="button" class="nt-icon-btn nt-suite-mark" data-nt-about aria-label="About" title="About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 25V7l5.1 5.6M23.5 7v18l-5.1-5.6"/><circle cx="16" cy="16" r="3.4"/><ellipse cx="16" cy="16" rx="13.4" ry="5" transform="rotate(-24 16 16)" stroke="var(--nt-accent)" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+    <nav class="nt-nav" aria-label="Pages">
+<a href="../..">Home</a>
+<div class="nt-kicker">Build</div><a href="../../build/">Choose a build</a><a href="../../build/parts/">Parts to buy</a><a href="../../build/breadboard/">Try it on a breadboard</a><a href="../../build/board/">Circuit board</a><a href="../../build/case/">Case</a>
+<div class="nt-kicker">Set up</div><a href="../../setup/">Load the firmware</a><a href="../../setup/matter/">Thread and Matter</a><a href="../../setup/wifi/">Wi-Fi</a><a href="../../setup/tune/">Tune it</a>
+<div class="nt-kicker">Use</div><a href="../../use/">Where to put it</a><a href="../../use/button/">The button</a><a href="../../use/lights/">Light rules</a><a href="../../use/problems/">Fix a problem</a>
+<div class="nt-kicker">Reference</div><a href="../">Interfaces</a><a href="../matter/">Matter</a><a href="../commands/">Commands and settings</a><a href="../web-api/">Web page and API</a><a href="../rules/">Home Assistant rules</a><a href="../requirements/">Requirements</a><a href="../ld2412/">LD2412 messages</a><a href="./" aria-current="page">LD2420 messages</a><a href="../ld2450/">LD2450 messages</a><a href="../test-cases/">Test cases</a><a href="../glossary/">Glossary</a>
+<div class="nt-kicker">Design</div><a href="../../design/">Overview</a><a href="../../design/c4/">C4 model</a><a href="../../design/hardware/">Hardware</a><a href="../../design/enclosures/">Enclosures</a><a href="../../design/firmware/">Firmware</a><details class="nt-docs-fold"><summary>Decisions</summary><a href="../../design/decisions/">All decisions</a><a href="../../design/decisions/001-plug-in-modules-on-a-carrier-board/">001 Plug-in modules on a carrier board</a><a href="../../design/decisions/002-one-usb-cable-powers-everything/">002 One USB cable powers everything</a><a href="../../design/decisions/003-matter-over-thread/">003 Matter over Thread</a><a href="../../design/decisions/004-ld2412-as-the-room-radar/">004 HLK-LD2412 as the room radar</a><a href="../../design/decisions/005-mirror-by-distance/">005 Detect the mirror seat by distance</a><a href="../../design/decisions/006-one-board-two-enclosures/">006 One board, two enclosures</a><a href="../../design/decisions/007-one-firmware-with-a-saved-module-list/">007 One firmware with a saved module list</a><a href="../../design/decisions/008-the-unit-reports-home-assistant-decides/">008 The unit reports, Home Assistant decides</a><a href="../../design/decisions/009-settings-over-usb/">009 Settings over USB serial</a><a href="../../design/decisions/010-ld2450-connector/">010 Fit an LD2450 connector, unused at first</a><a href="../../design/decisions/011-single-app-partition/">011 One 3 MB application partition</a><a href="../../design/decisions/012-ventilation-and-heat-correction/">012 Ventilation and heat correction</a><a href="../../design/decisions/013-co2-through-a-custom-endpoint/">013 CO2 as an option, no VOC sensor</a><a href="../../design/decisions/014-ideas-not-files-from-featurenab/">014 Ideas, not files, from FeatureNAB</a><a href="../../design/decisions/015-two-modes-and-a-web-page/">015 Thread mode or Wi-Fi mode, with a web page</a><a href="../../design/decisions/016-thin-cover-over-the-radar/">016 A thin cover over the radar</a><a href="../../design/decisions/017-the-board-is-made-by-a-script/">017 The board is made by a script</a><a href="../../design/decisions/018-factory-or-diy-assembly/">018 One board for factory or DIY assembly</a><a href="../../design/decisions/019-free-standing-case/">019 A free-standing case that holds its cable</a><a href="../../design/decisions/020-parts-a-uk-builder-can-buy/">020 Parts a UK builder can buy cheaply</a><a href="../../design/decisions/021-a-second-board-for-the-breadboard/">021 Second board</a><a href="../../design/decisions/022-ld2420-for-comparison/">022 LD2420 to compare</a></details>
+
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="nt-docs-columns nt-docs-with-toc">
+      <article class="nt-docs-text">
+        <div class="nt-kicker">Reference</div>
+        <details class="nt-docs-toc-small"><summary>On this page</summary><ul>
+  <li><a href="#reading">Reading</a></li>
+  <li><a href="#commands">Commands</a></li>
+</ul></details>
+        <h1 id="ld2420-messages">LD2420 messages<a class="headerlink" href="#ld2420-messages" title="Permanent link">#</a></h1>
+<p>The LD2420 can take the LD2412's place on the breadboard (ADR-022). 115200 baud, 8 data bits, no parity, 1 stop bit, for module firmware 1.5.3 and newer. The layouts come from ESPHome's <code>ld2420</code> component and are <em>to check</em> against a real module.</p>
+<h2 id="reading">Reading<a class="headerlink" href="#reading" title="Permanent link">#</a></h2>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Byte</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 3</td>
+<td><code>F4 F3 F2 F1</code></td>
+</tr>
+<tr>
+<td>4 to 5</td>
+<td><code>23 00</code>, which is 35. An LD2412 reading never has this length</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1 someone is there, 0 nobody</td>
+</tr>
+<tr>
+<td>7 to 8</td>
+<td>Distance, cm</td>
+</tr>
+<tr>
+<td>9 to 40</td>
+<td>Energy of 16 steps, 2 bytes each. Not used</td>
+</tr>
+<tr>
+<td>41 to 44</td>
+<td><code>F8 F7 F6 F5</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Before it is set up, the module sends lines of text instead: <code>ON</code>, <code>OFF</code> and <code>Range 123</code>. The unit reads those too, and then sets it up.</p>
+<p>The unit reports the person as a still target with energy 0, because the module does not say whether they move.</p>
+<h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">#</a></h2>
+<p>Commands and replies have the same form as the LD2412's.</p>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>Data</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FF</code></td>
+<td><code>02 00</code></td>
+<td>Opens configuration</td>
+</tr>
+<tr>
+<td><code>07</code></td>
+<td>pairs of a 2-byte register and a 4-byte value</td>
+<td>Sets registers</td>
+</tr>
+<tr>
+<td><code>12</code></td>
+<td><code>00 00 04 00 00 00</code></td>
+<td>Sends readings as above, not as text</td>
+</tr>
+<tr>
+<td><code>FE</code></td>
+<td>none</td>
+<td>Closes configuration</td>
+</tr>
+</tbody>
+</table></div>
+<div class="nt-table-wrap"><table class="nt-table">
+<thead>
+<tr>
+<th>Register</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00</code>, <code>01</code></td>
+<td>First and last step in use, from 0. Each step is 70 cm</td>
+</tr>
+<tr>
+<td><code>04</code></td>
+<td>Timeout in seconds. The unit sets 5</td>
+</tr>
+<tr>
+<td><code>10</code> to <code>1F</code></td>
+<td>Level that starts presence, for each step</td>
+</tr>
+<tr>
+<td><code>20</code> to <code>2F</code></td>
+<td>Level that keeps presence, for each step</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>move_threshold</code> scales the starting levels and <code>still_threshold</code> the keeping levels. At their defaults of 40 and 30 the maker's levels apply, and half the number gives half the level.</li>
+<li>Steps in the ignored band get 1000000, which no energy reaches.</li>
+<li><code>radar_step_cm</code> and <code>radar_bluetooth</code> do nothing here.</li>
+</ul>
+        <p class="nt-docs-edit"><a href="https://github.com/markbac/presence-sensor/edit/breadboard/docs/api/00_interfaces.md">Edit this page</a></p>
+        <nav class="nt-docs-turn" aria-label="Previous and next page">
+          <a rel="prev" href="../ld2412/"><span>Previous</span>LD2412 messages</a>
+          <a rel="next" href="../ld2450/"><span>Next</span>LD2450 messages</a>
+        </nav>
+      </article>
+      <aside class="nt-docs-toc" aria-label="On this page"><div class="nt-kicker">On this page</div><ul>
+  <li><a href="#reading">Reading</a></li>
+  <li><a href="#commands">Commands</a></li>
+</ul></aside>
+    </div>
+    <footer class="nt-docs-foot">Documents and firmware: MIT. Hardware design: CERN-OHL-P-2.0.</footer>
+  </main>
+  <dialog class="nt-dialog nt-docs-search" id="nt-search" aria-label="Search">
+    <label class="nt-sr-only" for="nt-search-input">Search these pages</label>
+    <input class="nt-input" id="nt-search-input" type="search" placeholder="Search these pages" autocomplete="off" spellcheck="false">
+    <p class="nt-hint" id="nt-search-state" role="status">Type a word or two.</p>
+    <div id="nt-search-results"></div>
+    <div class="nt-dialog-actions"><button type="button" class="nt-btn" data-nt-close>Close</button></div>
+  </dialog>
+</body>
+</html>
