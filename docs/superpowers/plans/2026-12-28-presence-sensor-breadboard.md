@@ -21,7 +21,7 @@ Tasks 1 to 5 need no parts. Tasks 6 to 9 can be compiled without parts, but need
 
 ## Global Constraints
 
-- `platform` is exactly `https://github.com/pioarduino/platform-espressif32/releases/download/stable/platform-espressif32.zip`. Never `espressif32` alone: that selects another platform and removes the shared framework.
+- `platform` is exactly `https://github.com/pioarduino/platform-espressif32/releases/download/55.03.312/platform-espressif32.zip`. Never `espressif32` alone: that selects another platform and removes the shared framework.
 - Board `seeed_xiao_esp32c6`, partitions `huge_app.csv`, processor 80 MHz, C++17.
 - Pins: D0 LD2412 OUT, D2/D3 TX/RX for LD2450, D4/D5 SDA/SCL, D6/D7 TX/RX for LD2412, D8 button.
 - Everything is powered from the XIAO: radars from 5V, I2C modules from 3V3.
